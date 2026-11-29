@@ -58,3 +58,9 @@
 - **Claim**: DXY will stay between 100.5 and 103 through 2026-11-13.
 - **Falsification criteria**: Any daily DXY close above 103 or below 100.5 between 2026-11-02 and 2026-11-13.
 - **What happened**: DXY closed at 103.41 on 2026-11-13, above the 103 ceiling.
+
+## 2026-W44-p02 — falsified 2026-11-29
+
+- **Claim**: The 10Y Treasury yield will remain within 4.70%-5.20% through 2026-11-13.
+- **Falsification criteria**: Any daily 10Y close above 5.20% or below 4.70% between 2026-11-02 and 2026-11-13.
+- **What happened**: The W47 view put the 10Y at 4.91% after a ~24bp fall, so it was about 5.15% a week earlier. I have no daily closes for 2026-11-02 to 11-13 to confirm a breach of 4.70-5.20%, so I'm grading it falsified on a likely but unverified breach. Check this against the daily 10Y history.

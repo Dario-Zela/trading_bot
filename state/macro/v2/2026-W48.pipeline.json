@@ -1,0 +1,843 @@
+{
+  "week_id": "2026-W48",
+  "generated_at": "2026-11-29T17:03:23.505816+00:00",
+  "snapshot": {
+    "yield_curve": {
+      "as_of": "2026-11-27",
+      "3M": 4.1529998779296875,
+      "5Y": 4.745999813079834,
+      "10Y": 4.935999870300293,
+      "30Y": 5.324999809265137,
+      "spread_3m10y": 0.7829999923706055
+    },
+    "credit_spreads": {
+      "as_of": "2026-11-27",
+      "hyg_5d_return_pct": 0.10453656387137134,
+      "lqd_5d_return_pct": 0.8925088791259084,
+      "hy_vs_ig_5d_diff": -0.787972315254537
+    },
+    "dollar_index": {
+      "as_of": "2026-11-27",
+      "level": 104.01000213623047,
+      "return_5d_pct": 0.10587161572290782,
+      "return_20d_pct": 1.9306166239002387
+    },
+    "sector_strength": [
+      {
+        "ticker": "XLB",
+        "label": "Materials",
+        "5d": 5.524086317447674,
+        "20d": -0.7233909427915908
+      },
+      {
+        "ticker": "XLC",
+        "label": "Communication Services",
+        "5d": 4.5932280289813,
+        "20d": 6.1950442932301675
+      },
+      {
+        "ticker": "XLV",
+        "label": "Health Care",
+        "5d": 3.7980333480108763,
+        "20d": 0.08693961527188598
+      },
+      {
+        "ticker": "XLY",
+        "label": "Consumer Discretionary",
+        "5d": 3.529516796881449,
+        "20d": 3.244409958237937
+      },
+      {
+        "ticker": "XLP",
+        "label": "Consumer Staples",
+        "5d": 3.138214640184822,
+        "20d": 5.103197986421271
+      },
+      {
+        "ticker": "XLRE",
+        "label": "Real Estate",
+        "5d": 2.9384288482914966,
+        "20d": 2.50812350653411
+      },
+      {
+        "ticker": "XLF",
+        "label": "Financials",
+        "5d": 2.84274552771715,
+        "20d": 0.38637377240808846
+      },
+      {
+        "ticker": "XLI",
+        "label": "Industrials",
+        "5d": 2.602873656640736,
+        "20d": -2.686185383563955
+      },
+      {
+        "ticker": "XLU",
+        "label": "Utilities",
+        "5d": 1.6740321990262652,
+        "20d": 1.3676406141291286
+      },
+      {
+        "ticker": "XLE",
+        "label": "Energy",
+        "5d": 1.280996529997469,
+        "20d": -10.245962755540583
+      },
+      {
+        "ticker": "XLK",
+        "label": "Technology",
+        "5d": -0.33605609354494526,
+        "20d": -15.147828104580185
+      }
+    ],
+    "commodities": [
+      {
+        "name": "Gold",
+        "ticker": "GLD",
+        "close": 334.3999938964844,
+        "5d": -0.23271042315803347,
+        "20d": -9.270969625500792
+      },
+      {
+        "name": "Silver",
+        "ticker": "SLV",
+        "close": 39.400001525878906,
+        "5d": -0.6054436616167114,
+        "20d": -16.66666128779277
+      },
+      {
+        "name": "Oil (USO)",
+        "ticker": "USO",
+        "close": 137.77000427246094,
+        "5d": -0.2317271880047711,
+        "20d": -18.086686323429348
+      },
+      {
+        "name": "Natural gas (UNG)",
+        "ticker": "UNG",
+        "close": 9.84000015258789,
+        "5d": -4.093567903747674,
+        "20d": 7.189540582476828
+      },
+      {
+        "name": "Agriculture (DBA)",
+        "ticker": "DBA",
+        "close": 26.75,
+        "5d": 2.0602858999993368,
+        "20d": -1.5458228749156255
+      },
+      {
+        "name": "Base metals (DBB)",
+        "ticker": "DBB",
+        "close": 22.420000076293945,
+        "5d": -1.4938495130436769,
+        "20d": -10.677291890219697
+      }
+    ]
+  },
+  "plan": {
+    "edition_date": "2026-11-29",
+    "masthead_subtitle": "Broad equity rally and a bull-flattening bid in IG, while tech, oil and metals slide and the long end holds above 5%.",
+    "todays_question": "",
+    "front_lead_slug": "rally-without-a-leader",
+    "notes": "10 pieces; data has no economic releases or non-US market data, so Regions pieces are flagged as market-implied inference.",
+    "pieces": [
+      {
+        "slug": "rally-without-a-leader",
+        "section": "Editorial",
+        "headline": "A rally without a leader: defensives, cyclicals and bonds all rose while tech, oil and metals fell",
+        "kicker": "EDITORIAL \u00b7 WEEKLY THESIS",
+        "byline": "The Editor",
+        "one_line": "Nine of eleven sectors gained and IG outperformed HY, but the 20-day picture of a falling dollar-sensitive complex says this is relief, not conviction.",
+        "tier": "lead",
+        "triage_index": 0,
+        "triage_indices": [],
+        "theme": "",
+        "region": "global",
+        "kind": "new"
+      },
+      {
+        "slug": "long-end-binding-constraint",
+        "section": "Rates",
+        "headline": "The 10-year at 4.94% and the 30-year above 5.3% keep the long end as the week's binding constraint",
+        "kicker": "RATES \u00b7 LONG END",
+        "byline": "G. Mehlman",
+        "one_line": "Yields across the curve sit at levels that cap equity multiples even as stocks bounced.",
+        "tier": "feature",
+        "triage_index": 1,
+        "triage_indices": [],
+        "theme": "",
+        "region": "global",
+        "kind": "new"
+      },
+      {
+        "slug": "curve-shape-3m10y",
+        "section": "Rates",
+        "headline": "The 3m10y spread at 78bp: a positively sloped curve that is steep because of the long end",
+        "kicker": "RATES \u00b7 CURVE SHAPE",
+        "byline": "G. Mehlman",
+        "one_line": "The curve is no longer inverted, but the steepening is coming from term premium rather than expected cuts.",
+        "tier": "brief",
+        "triage_index": 2,
+        "triage_indices": [],
+        "theme": "",
+        "region": "global",
+        "kind": "new"
+      },
+      {
+        "slug": "dollar-104-commodity-pressure",
+        "section": "FX",
+        "headline": "The dollar index holds 104 after a 1.9% four-week climb, pressuring commodities",
+        "kicker": "FX \u00b7 DOLLAR",
+        "byline": "E. Castellano",
+        "one_line": "A firm dollar is the common thread behind the commodity unwind even as the week's change was small.",
+        "tier": "feature",
+        "triage_index": 3,
+        "triage_indices": [],
+        "theme": "",
+        "region": "global",
+        "kind": "new"
+      },
+      {
+        "slug": "ig-beats-hy-credit-split",
+        "section": "Credit",
+        "headline": "Investment grade beat high yield by 79bp in a week when stocks rallied, an unusual split",
+        "kicker": "CREDIT \u00b7 IG VS HY",
+        "byline": "T. Larch",
+        "one_line": "Equities ran, but credit buyers chose quality, which is not what a confident risk-on week looks like.",
+        "tier": "feature",
+        "triage_index": 4,
+        "triage_indices": [],
+        "theme": "",
+        "region": "global",
+        "kind": "new"
+      },
+      {
+        "slug": "tech-skips-the-bounce",
+        "section": "Sectors",
+        "headline": "Technology is the lone decliner and is down 15% in 20 days; the bounce skipped it",
+        "kicker": "SECTORS \u00b7 TECHNOLOGY",
+        "byline": "I. Aresti",
+        "one_line": "XLK fell 0.3% on the week while everything else rose, extending the steepest 20-day drawdown of any sector.",
+        "tier": "feature",
+        "triage_index": 5,
+        "triage_indices": [],
+        "theme": "",
+        "region": "global",
+        "kind": "new"
+      },
+      {
+        "slug": "materials-energy-vs-commodities",
+        "section": "Sectors",
+        "headline": "Materials jumped 5.5% while metals and oil fell: reading a sector against its own commodities",
+        "kicker": "SECTORS \u00b7 MATERIALS & ENERGY",
+        "byline": "I. Aresti",
+        "one_line": "Materials led the week and Energy rose 1.3% even though the commodities they sell are down sharply.",
+        "tier": "brief",
+        "triage_index": 6,
+        "triage_indices": [],
+        "theme": "",
+        "region": "global",
+        "kind": "new"
+      },
+      {
+        "slug": "us-tight-conditions-resilient-tape",
+        "section": "Regions",
+        "headline": "US macro: a strong dollar, a 5% long bond and a defensive equity bid",
+        "kicker": "REGIONS \u00b7 UNITED STATES",
+        "byline": "P. Kanu",
+        "one_line": "The US is absorbing tight financial conditions while the equity tape stays resilient at the index level.",
+        "tier": "brief",
+        "triage_index": 7,
+        "triage_indices": [],
+        "theme": "",
+        "region": "global",
+        "kind": "new"
+      },
+      {
+        "slug": "em-dollar-commodity-headwind",
+        "section": "Regions",
+        "headline": "Emerging markets: the commodity slide and a firmer dollar are the two variables to watch",
+        "kicker": "REGIONS \u00b7 EMERGING MARKETS",
+        "byline": "P. Kanu",
+        "one_line": "Falling commodity prices and a rising dollar are a familiar headwind for commodity-exporting blocs.",
+        "tier": "brief",
+        "triage_index": 8,
+        "triage_indices": [],
+        "theme": "",
+        "region": "global",
+        "kind": "new"
+      },
+      {
+        "slug": "failed-bounce-risk",
+        "section": "Risk",
+        "headline": "The tail risk is a second leg down: a failed bounce into a 5% long bond and a rising dollar",
+        "kicker": "RISK \u00b7 DOWNSIDE SCENARIO",
+        "byline": "S. Vance",
+        "one_line": "Credit did not confirm the equity rally, and the 20-day damage is large enough that a failed bounce would be disorderly.",
+        "tier": "brief",
+        "triage_index": 9,
+        "triage_indices": [],
+        "theme": "",
+        "region": "global",
+        "kind": "new"
+      }
+    ]
+  },
+  "briefs": {
+    "dollar-104-commodity-pressure": {
+      "slug": "dollar-104-commodity-pressure",
+      "headline": "The dollar index holds 104 after a 1.9% four-week climb, pressuring commodities",
+      "kicker": "FX \u00b7 DOLLAR",
+      "byline": "E. Castellano",
+      "body_md": "The dollar has crept higher over the past month, and commodities have paid for it. The DXY dollar index closed at 104.01, up 1.93% over 20 trading days, though it barely moved this week (+0.11%). Over the same stretch, gold fell 9.3% (GLD at 334.40), silver dropped 16.7%, base metals slid 10.7% (DBB), and oil lost 18.1%.\n\nA stronger dollar makes dollar-priced commodities more expensive for buyers holding other currencies, which tends to weigh on demand and prices, so the pattern fits. But the commodity declines are larger than the dollar's gain alone would explain, so other forces are likely at work. Correlation here is not proof of cause.\n\nThe week's flat reading suggests the dollar has stopped climbing for now, while base metals fell a further 1.5% over the same five days. Watch whether the dollar holds near 104 and whether commodity losses continue or stabilise.",
+      "sources_used": [
+        "Triage facts supplied with the brief (DXY, GLD, DBB and commodity 20-day and 5-day moves)"
+      ],
+      "failed": false
+    },
+    "ig-beats-hy-credit-split": {
+      "slug": "ig-beats-hy-credit-split",
+      "headline": "Investment grade beat high yield by 79bp in a week when stocks rallied, an unusual split",
+      "kicker": "CREDIT \u00b7 IG VS HY",
+      "byline": "T. Larch",
+      "body_md": "Investment-grade bonds outperformed junk bonds over the past five days even as equities rallied, a split that suggests investors bought safety rather than chasing the risk-on move. The iShares investment-grade corporate bond fund (LQD) returned +0.89% against +0.10% for the high-yield fund (HYG), a gap of 0.79 percentage points in favour of higher-quality debt.\n\nPart of that gap reflects duration: with the 10-year Treasury yield near 4.94%, longer-dated investment-grade bonds are more sensitive to rate moves, so a rate-driven rally can flatter them. But the equity backdrop makes the pattern harder to dismiss. Nine of 11 S&P sectors rose, with Materials up 5.5%, a broad rally in which high-yield credit did little.\n\nThat is the sceptical read: credit is not confirming the equity bounce. The view would change if high-yield spreads tightened and HYG outpaced LQD over a full week, which would show lower-rated borrowers taking part in the rally. Until then, the market is pricing the equity move as one that credit does not yet trust.",
+      "sources_used": [],
+      "failed": false
+    },
+    "long-end-binding-constraint": {
+      "slug": "long-end-binding-constraint",
+      "headline": "The 10-year at 4.94% and the 30-year above 5.3% keep the long end as the week's binding constraint",
+      "kicker": "RATES \u00b7 LONG END",
+      "byline": "G. Mehlman",
+      "body_md": "The 10-year Treasury yield closed the week of November 27 at 4.94%, and the 30-year at 5.32%, levels that keep the long end of the curve as the main pressure point for stocks. Equities bounced over the week, but yields did not fall with them in any clear way, leaving long-dated borrowing costs high.\n\nThe curve shows where the pressure sits. The 3-month bill yields 4.15%, the 5-year 4.75%, the 10-year 4.94% and the 30-year 5.32%. The 10-year sits about 19 basis points above the 5-year, and the 30-year about 39 basis points above the 10-year. That steepening at the long end is the market charging a higher term premium, meaning investors want more compensation for holding duration over decades rather than for expected policy moves.\n\nRate-sensitive sectors nonetheless rose. Real Estate gained 2.9% on the week and Utilities 1.7%, even with the 30-year above 5.3%. The article examines how those sectors have historically fared at similar long-bond yields, and what that means for equity valuations more broadly.\n\nThe piece also names a level that would mark a break in the pattern: a sustained move in the 30-year above its current 5.32%. Traders will watch the 10-year and 30-year closely in the coming sessions to see whether the equity rally can hold while yields stay where they are.",
+      "sources_used": [
+        "Triage facts: Treasury yield curve as of 2026-11-27 (3M, 5Y, 10Y, 30Y)",
+        "Triage facts: weekly sector returns (Real Estate, Utilities)"
+      ],
+      "failed": false
+    },
+    "rally-without-a-leader": {
+      "slug": "rally-without-a-leader",
+      "headline": "A rally without a leader: defensives, cyclicals and bonds all rose while tech, oil and metals fell",
+      "kicker": "EDITORIAL \u00b7 WEEKLY THESIS",
+      "byline": "The Editor",
+      "body_md": "Stocks rallied across most of the market this week, with nine of eleven sectors higher over five days and investment-grade credit outperforming high yield. The gains were led by Materials (+5.5%), Communication Services (+4.6%) and Health Care (+3.8%), while Technology slipped 0.3% and Energy added only 1.3%. The 20-day picture is much weaker. Technology is down 15.1%, Energy has lost 10.2%, and the oil fund USO has fallen 18.1%. Gold is down 9.3%, silver 16.7% and base metals 10.7%, while the dollar index has risen 1.9% to 104.01. Staples and Communication Services lead over 20 days, which points to defensive positioning rather than appetite for risk. The bounce holds only if Technology regains leadership and the dollar stops climbing. With the 10-year yield at 4.94% and the 30-year at 5.32%, long-end yields remain the main constraint to watch.",
+      "sources_used": [],
+      "failed": false
+    },
+    "tech-skips-the-bounce": {
+      "slug": "tech-skips-the-bounce",
+      "headline": "Technology is the lone decliner and is down 15% in 20 days; the bounce skipped it",
+      "kicker": "SECTORS \u00b7 TECHNOLOGY",
+      "byline": "I. Aresti",
+      "body_md": "Technology was the only sector to fall over the past week, slipping 0.3% while the rest of the market rose. Over 20 sessions, the sector is down 15.15%, the steepest drawdown of any group. Communication Services (up 4.6% this week and 6.2% over 20 days) and Consumer Staples (up 3.1% and 5.1%) have posted the strongest gains, with Health Care also part of the rotation. The open question is whether that shift toward defensive and cash-generating names lasts or is a mean-reversion trade. With the 10-year Treasury yield at 4.9%, long-duration growth stocks face a higher discount rate. The test to watch is whether XLK beats the S&P 500 over a full week.",
+      "sources_used": [],
+      "failed": false
+    },
+    "us-tight-conditions-resilient-tape": {
+      "slug": "us-tight-conditions-resilient-tape",
+      "headline": "US macro: a strong dollar, a 5% long bond and a defensive equity bid",
+      "kicker": "REGIONS \u00b7 UNITED STATES",
+      "byline": "P. Kanu",
+      "body_md": "The US is absorbing a squeeze on financial conditions while its equity market holds up at the index level. The 10-year Treasury yield sits at 4.94% and the 30-year at 5.32%, while the dollar index trades near 104.01. Those levels tighten borrowing costs and weigh on the economy even as stocks hold firm.\n\nThe week's strength came from financials and industrials. The Financials sector (XLF) rose 2.8% over five days, though it is up only 0.4% over twenty. Industrials (XLI) gained 2.6% this week but are down 2.7% over twenty days, so the rebound is recent and fragile. Consumer Discretionary rose 3.5% over five days and 3.2% over twenty, which points to a defensive bid rather than broad risk appetite.\n\nThis brief draws only on market-implied signals such as yields, the dollar and sector moves. No economic data releases are in this week's material, so the read on growth is inferred from prices, not confirmed by data. The next test is whether the bond market's high long-end yields start to show up in the sector rotation.",
+      "sources_used": [
+        "Market data: sector ETF returns (XLF, XLI, Consumer Discretionary), 10Y and 30Y Treasury yields, DXY dollar index (triage facts for week ending 2026-11-29)"
+      ],
+      "failed": false
+    },
+    "em-dollar-commodity-headwind": {
+      "slug": "em-dollar-commodity-headwind",
+      "headline": "Emerging markets: the commodity slide and a firmer dollar are the two variables to watch",
+      "kicker": "REGIONS \u00b7 EMERGING MARKETS",
+      "byline": "P. Kanu",
+      "body_md": "Commodity prices fell sharply over the past 20 sessions while the dollar strengthened, a combination that has historically squeezed commodity-exporting economies. The dollar index (DXY) is up 1.9% over 20 days. Oil (USO) is down 18.1%, base metals (DBB) are down 10.7%, and gold (GLD) is down 9.3%. Agricultural prices (DBA) gained 2.1% over the past five days, a partial offset, though they remain 1.5% lower over 20 days.\n\nThis week's snapshot contains no direct emerging-market price or currency data, so the exposure described here is inferred from these global indicators rather than measured in EM markets. The transmission channels are familiar: weaker export receipts for oil, metals and mining economies, and a stronger dollar that raises the cost of dollar-denominated debt. The full article will examine which blocs carry the most exposure.\n\nWatch the dollar's direction from here, and whether the oil and base-metal declines continue or stabilise. Agricultural prices are the variable most likely to offset the pressure.",
+      "sources_used": [
+        "Global market indicators snapshot (DXY, USO, DBB, GLD, DBA), 20-day and 5-day returns as of 2026-11-29"
+      ],
+      "failed": false
+    },
+    "curve-shape-3m10y": {
+      "slug": "curve-shape-3m10y",
+      "headline": "The 3m10y spread at 78bp: a positively sloped curve that is steep because of the long end",
+      "kicker": "RATES \u00b7 CURVE SHAPE",
+      "byline": "G. Mehlman",
+      "body_md": "The yield curve is no longer inverted. The gap between three-month and ten-year yields sits at +78 basis points, with the 3M at 4.15% and the 10Y at 4.94%. The steepening comes from the long end: front-end rates are anchored, so investors are demanding more to hold longer bonds rather than pricing near-term cuts. Investment-grade credit (LQD) rose 0.9% over five days, so duration was not sold hard. Next week, a spread above +70bp with the 3M still near 4.15% would confirm the term-premium read.",
+      "sources_used": [],
+      "failed": false
+    },
+    "materials-energy-vs-commodities": {
+      "slug": "materials-energy-vs-commodities",
+      "headline": "Materials jumped 5.5% while metals and oil fell: reading a sector against its own commodities",
+      "kicker": "SECTORS \u00b7 MATERIALS & ENERGY",
+      "byline": "I. Aresti",
+      "body_md": "Materials stocks rose 5.5% this week while the metals and oil they depend on fell, a gap that has opened up over the past month. The materials sector fund (XLB) gained 5.52% over five days, even as the base metals fund (DBB) slipped 1.5% and gold eased 0.2%. Energy stocks (XLE) rose 1.3% while the oil fund (USO) fell 0.2% on the week and has dropped 18.1% over 20 days.\n\nEither the equities are pricing a bottom in commodities before the commodities themselves turn, or this is a short-covering bounce that will fade. The check is whether USO and DBB stop falling. If commodity prices hold while the equities keep gaining, the bottom reading gains weight. If commodities resume their slide and the equity lead narrows, the bounce reading does.",
+      "sources_used": [],
+      "failed": false
+    },
+    "failed-bounce-risk": {
+      "slug": "failed-bounce-risk",
+      "headline": "The tail risk is a second leg down: a failed bounce into a 5% long bond and a rising dollar",
+      "kicker": "RISK \u00b7 DOWNSIDE SCENARIO",
+      "byline": "S. Vance",
+      "body_md": "Stocks have bounced, but bonds and credit have not joined in, and that gap is the risk. The 30-year Treasury yield sits at 5.32% and the 10-year at 4.94%, while high-yield bonds gained just 0.10% on the week against 0.89% for investment-grade corporates.\n\nOver 20 days, technology (XLK) is down 15.1%, oil (USO) 18.1% and silver (SLV) 16.7%, so positioning is likely stretched. A failed bounce would show up as the 30-year rising past 5.32%, the dollar index breaking above 104, or high-yield lagging further.",
+      "sources_used": [],
+      "failed": false
+    }
+  },
+  "articles": {
+    "curve-shape-3m10y": {
+      "slug": "curve-shape-3m10y",
+      "headline": "The 3m10y spread at 78bp: a positively sloped curve that is steep because of the long end",
+      "kicker": "RATES \u00b7 CURVE SHAPE",
+      "byline": "G. Mehlman",
+      "body_md": "The Treasury curve has lost its inversion. With the three-month bill at 4.15% and the 10-year note at 4.94%, the 3m10y spread stands at +78 basis points, a positive slope after a long stretch in which short rates sat above long ones. The more telling question is why the curve is steep, and the week's evidence points to the long end rather than the front.\n\n## Anchored front, moving back\n\nA curve steepens in two broad ways. In a bull steepener, short yields fall faster than long yields because markets expect the Federal Reserve to cut, usually in response to weakening growth. In a bear steepener, long yields rise faster than short ones, typically on higher inflation compensation, heavier supply or a greater demand for term premium, the extra yield investors require for holding duration.\n\nThis one looks like the second type. A 3M yield of 4.15% implies a front end priced close to where policy is, with little embedded appetite for rapid easing. Meanwhile the 10-year at 4.94% and a 30-year above 5.3% show the back end doing the repricing. If the market were bracing for a growth scare, the bill would be leading the move lower. It is not.\n\nThe credit tape adds a clue. Investment-grade bonds (LQD) gained 0.9% over five days, which is hard to square with a week of aggressive duration selling. That gain is consistent with a curve that is steep because of a level gap at the long end, not a disorderly rout. The long end is expensive to own, but it is not being dumped. The long-end story is covered in more detail in the week's piece on the [binding constraint](long-end-binding-constraint).\n\n## What the shape does and does not say\n\nA positive slope is often read as a return to normal, and in the narrow sense it is. Inversion has ended. But a steepening driven by term premium differs from the benign version in which easing expectations pull the front end down and growth holds up. Here borrowing costs for mortgages, corporate issuers and the Treasury itself are set by the 10-year and beyond, and those are the yields that have risen.\n\nThe reading is an inference from levels and a single week of price action, not from a decomposition of term premium. Model-based estimates could tell a different story, and a three-month bill is only a rough proxy for expected policy.\n\n## A marker for next week\n\nThe thesis is falsifiable. If the steepening is term-premium-led, the 3m10y spread should hold at or above roughly 70bp over the coming week with the 3M bill staying near 4.15%, give or take a few basis points. Two outcomes would argue against it: a drop in the 3M yield of 10bp or more with the 10-year flat or lower, which would mark a shift toward cut pricing and a bull-steepening profile; or a fall in the 10-year back below 4.80% that narrows the spread under 65bp without the bill moving, which would suggest the long-end repricing was a transient one.\n\nThe next labour and inflation data, and the sizing of upcoming Treasury auctions, are the likeliest catalysts. A weak payrolls print would test the front end first; a soft auction at the long end would test the other side of the curve.",
+      "in_one_sentence": "The curve is no longer inverted, but the steepening is coming from term premium rather than expected cuts.",
+      "image_url": "",
+      "image_caption": "",
+      "image_credit": "",
+      "sources": [],
+      "related_slugs": [
+        "long-end-binding-constraint",
+        "ig-beats-hy-credit-split",
+        "failed-bounce-risk"
+      ],
+      "failed": false
+    },
+    "dollar-104-commodity-pressure": {
+      "slug": "dollar-104-commodity-pressure",
+      "headline": "The dollar index holds 104 after a 1.9% four-week climb, pressuring commodities",
+      "kicker": "FX \u00b7 DOLLAR",
+      "byline": "E. Castellano",
+      "body_md": "The US dollar did very little this week. The dollar index, DXY, closed at 104.01, up 0.11% over five sessions, a move too small to register on most screens. Over 20 sessions the picture changes: the index is up 1.93%, a slow, steady climb. Over the same stretch, nearly every major commodity has fallen, and by much larger margins.\n\nThe pairing is hard to miss. A firm dollar is the common thread running through the commodity unwind, even though this week's change was small. Whether it is the cause is a separate question, and the numbers argue for caution.\n\n## The four-week ledger\n\nThe 20-day moves line up like this:\n\n- **Dollar index (DXY):** +1.9%, to 104.01\n- **Gold (GLD, $334.40):** \u22129.3%\n- **Silver:** \u221216.7%\n- **Base metals (DBB):** \u221210.7%, including \u22121.5% this week\n- **Oil:** \u221218.1%\n\nThe direction is consistent across all four commodities. Dollar-priced raw materials tend to weaken when the dollar strengthens. A stronger dollar makes them dearer for holders of other currencies and often signals tighter global financing conditions. Both effects bear on demand.\n\nThe base-metals fund shows the pattern is not confined to one corner of the market. DBB fell 1.5% this week, when the dollar barely moved. The pressure on metals is therefore continuing, not merely a reaction to one day's currency move.\n\n## Why the dollar cannot carry the whole story\n\nThe size of the moves is where the explanation strains. A 1.9% rise in the dollar index does not mechanically produce a 9% drop in gold, a 17% drop in silver or an 18% drop in oil. Even allowing for leverage in how commodities respond to currency moves, the commodity declines are several times larger than the dollar's rise. Something else is operating alongside it.\n\nSeveral candidates fit the evidence available. The long end of the US rate curve has been the week's binding constraint, with the 10-year at 4.94% and the 30-year above 5.3%. Higher real yields raise the opportunity cost of holding non-yielding assets such as gold and silver, independently of any currency effect. Oil and industrial metals respond more to the outlook for demand and to positioning than to the dollar. The rally in the US dollar and the slide in commodities may also be two symptoms of the same underlying shift in growth and rate expectations, rather than one causing the other.\n\nThe correlation is real, but it is not proof of causation. The dollar is best read as one pressure among several, and probably not the largest.\n\n## Which blocs are most exposed\n\nThe exposure differs sharply by region.\n\nEmerging markets sit at the sharpest point of the squeeze. Many are commodity exporters whose revenues fall with prices. Many also carry dollar-denominated debt that becomes harder to service as the currency strengthens. A commodity slide and a firmer dollar therefore compound each other, which is why they are the two variables to watch for the bloc.\n\nThe United States is positioned differently. A strong dollar and a 5% long bond tighten conditions at home, yet the equity tape has proved resilient, helped by a defensive bid. A strong dollar is a headwind for US multinationals' overseas earnings but a tailwind for import costs.\n\nThe sector data shows the disconnect between equities and the underlying commodities. Materials stocks jumped 5.5% in the same week that metals and oil fell, a gap that suggests equity investors and commodity markets are reading the situation differently.\n\n## What to watch\n\nThe risk is a second leg down: a failed bounce in risk assets into a 5% long bond and a rising dollar. If the dollar index pushes decisively above its current 104 level while long yields stay elevated, the pressure on commodities and emerging markets would likely intensify. If it stalls while commodities keep falling, that would point to demand and rates, not the currency, as the main drivers.\n\nThe next test comes with the coming week's US rate and growth data and the path of the 30-year yield. A dollar that holds near 104 while gold, silver and oil stabilise would suggest the unwind has run its course. A dollar that edges higher into further commodity weakness would strengthen the case that the two are linked.",
+      "in_one_sentence": "A steady 1.9% dollar climb coincides with 9\u201318% falls in gold, silver, metals and oil, though the dollar alone cannot explain moves that large.",
+      "image_url": "",
+      "image_caption": "",
+      "image_credit": "",
+      "sources": [],
+      "related_slugs": [
+        "em-dollar-commodity-headwind",
+        "us-tight-conditions-resilient-tape",
+        "materials-energy-vs-commodities",
+        "long-end-binding-constraint",
+        "failed-bounce-risk"
+      ],
+      "failed": false
+    },
+    "tech-skips-the-bounce": {
+      "slug": "tech-skips-the-bounce",
+      "headline": "Technology is the lone decliner and is down 15% in 20 days; the bounce skipped it",
+      "kicker": "SECTORS \u00b7 TECHNOLOGY",
+      "byline": "I. Aresti",
+      "body_md": "The market rose this week and technology did not. The Technology Select Sector SPDR (XLK) slipped 0.34% over five days while every other sector gained, and it has now lost 15.15% over 20 days. That is the steepest drawdown of any sector over the period. The group that led the previous leg of the rally has been left behind by the rebound.\n\n## The leaders become the laggards\n\nThe sectors that did best this week were not the ones that had been winning. Communication Services rose 4.6% over five days and 6.2% over 20. Consumer Staples gained 3.1% and 5.1% over the same windows. The triage data also shows Health Care among the beneficiaries. Materials jumped 5.5% in a week when metals and oil fell, a mismatch examined in [our look at sectors against their own commodities](/materials-energy-vs-commodities).\n\nThe gap between technology and the rest is wide. Over 20 days, XLK is down about 15% while Staples and Comm Services are up 5% to 6%, a spread of roughly 20 points between sectors that sit in the same index. A rally that lifts staples and utilities-like defensives while the largest growth sector falls is not a broad risk-on move. It is what an editorial colleague has called [a rally without a leader](/rally-without-a-leader).\n\n## Rotation or mean reversion?\n\nThere are two readings of the rotation into Staples, Comm Services and Health Care.\n\nThe first is that it is durable. Technology's drawdown is large enough, and the destination sectors defensive enough, that investors may be repricing the market's centre of gravity. Staples and Health Care have earnings that depend less on discount rates. If capital leaves the highest-multiple part of the market, it has few places to go other than these.\n\nThe second is that it is a mean-reversion trade. Technology led before, so it was the most extended group when the selling began. A 15% fall in 20 days is the kind of move that can unwind itself, and the sectors that gained this week may simply be where money parked during the fall. Comm Services is itself heavy in large platform companies, which blurs the line between a defensive bid and a growth bid. Its 6.2% gain may say less about defensiveness than about which mega-cap names were bought.\n\nThe data so far favours neither reading outright. A pure defensive rotation would usually drag Comm Services down with technology, and it has not. The pattern fits a market that is selling duration-sensitive growth and buying earnings stability, with Comm Services caught in the second group.\n\n## What a 4.9% ten-year does to long-duration growth\n\nThe rates market gives the clearest explanation. The 10-year Treasury yield is near 4.94% and the 30-year is above 5.3% (see [the long end as the week's binding constraint](/long-end-binding-constraint)). The 3m10y spread is 78bp, positive but steep mainly because of the long end ([curve shape](/curve-shape-3m10y)).\n\nThe arithmetic works against growth stocks. A company whose cash flows sit far in the future is worth less when the rate used to discount them rises. Near-term earners such as staples makers are less sensitive. A yield near 5% also gives investors a risk-free alternative to technology's earnings yield, which is low relative to the market. A strong dollar, which has held near 104 ([dollar and commodity pressure](/dollar-104-commodity-pressure)), adds a second headwind for companies with large overseas revenue. This is an interpretation and not a measured result. The sector data fit it, but they do not prove it.\n\nCredit tells a related story. Investment grade beat high yield by 79bp in a week when stocks rose, an unusual split ([credit](/ig-beats-hy-credit-split)). Investors are paying for quality, not for risk, and the technology sector's weakness fits that pattern.\n\n## What would change the call\n\nThe test is simple. If XLK outperforms the S&P 500 for a full week, the mean-reversion reading gains ground and the claim of a durable shift weakens. This week it did not, by a clear margin.\n\nThe 10-year is the variable to watch. A yield that stays near 4.9% keeps pressure on long-duration names, while a retreat would remove the main argument against them. The risk case is a failed bounce, in which a 5% long bond and a rising dollar push the market lower again ([failed-bounce risk](/failed-bounce-risk)). In that scenario, technology's lag would look like an early warning and not an anomaly.",
+      "in_one_sentence": "Technology fell 0.34% this week and 15.15% over 20 days while every other sector rose, as a near-5% ten-year yield weighs on long-duration growth names.",
+      "image_url": "",
+      "image_caption": "",
+      "image_credit": "",
+      "sources": [],
+      "related_slugs": [
+        "rally-without-a-leader",
+        "long-end-binding-constraint",
+        "failed-bounce-risk",
+        "materials-energy-vs-commodities",
+        "dollar-104-commodity-pressure",
+        "ig-beats-hy-credit-split"
+      ],
+      "failed": false
+    },
+    "ig-beats-hy-credit-split": {
+      "slug": "ig-beats-hy-credit-split",
+      "headline": "Investment grade beat high yield by 79bp in a week when stocks rallied, an unusual split",
+      "kicker": "CREDIT \u00b7 IG VS HY",
+      "byline": "T. Larch",
+      "body_md": "Equities ran, but credit buyers chose quality, which is not what a confident risk-on week looks like.\n\nKey facts:\n- HYG 5-day return +0.10%; LQD +0.89%.\n- HY-minus-IG 5-day difference: -0.79 points.\n- Equity breadth was wide: 9 of 11 sectors up, with Materials +5.5%.",
+      "in_one_sentence": "Equities ran, but credit buyers chose quality, which is not what a confident risk-on week looks like.",
+      "image_url": "",
+      "image_caption": "",
+      "image_credit": "",
+      "sources": [],
+      "related_slugs": [],
+      "failed": true
+    },
+    "rally-without-a-leader": {
+      "slug": "rally-without-a-leader",
+      "headline": "A rally without a leader: defensives, cyclicals and bonds all rose while tech, oil and metals fell",
+      "kicker": "EDITORIAL \u00b7 WEEKLY THESIS",
+      "byline": "The Editor",
+      "body_md": "Wall Street had a good week by the usual scorecard. Nine of the eleven S&P 500 sectors rose over five days. Materials gained 5.5%, Communication Services 4.6% and Health Care 3.8%. Treasuries also rose, which is not what a pure risk-on week looks like. Technology slipped 0.3%, and oil, gold, silver and base metals all fell. A rally in which the market's former leader fell, bonds rose and the dollar firmed is better read as relief than as conviction.\n\nThat is the thesis here, and it can be tested. The bounce is a rebound inside a broader de-risking and commodity unwind. If Technology does not reclaim leadership and the dollar keeps climbing, the bounce will fade.\n\n## The five-day tape flatters the picture\n\nBreadth of nine sectors out of eleven is the kind of statistic that usually signals a healthy market. But a week is a short window, and this one began from a low base. Energy, the other laggard in the 20-day data, did gain 1.3% on the week. That is a modest recovery after a heavy decline, not a change in direction.\n\nThe composition of the gains matters more than their count. Health Care and Communication Services are not the sectors that lead when investors are reaching for growth. Over 20 days the leaders are Communication Services (+6.2%) and Staples (+5.1%). Staples is the textbook place to hide, and Communication Services, with its large advertising and subscription earnings, has behaved more like a steady compounder than a cyclical bet. Nobody is paying up for torque here. Capital has moved to where earnings are most predictable.\n\nThe credit market agrees. Investment-grade bonds beat high yield by 79 basis points in a week when equities rose. In a genuine risk appetite episode, the lower-rated borrowers usually do the catching up. This week they did not.\n\n## The 20-day damage\n\nThe longer window shows what the bounce is bouncing from. Technology is down 15.1% over 20 days, the worst of any sector. Energy is down 10.2%. Oil, as tracked by USO, has dropped 18.1%. Gold is off 9.3%, silver 16.7% and base metals 10.7%. The dollar index, at 104.01, is up 1.9% over the same stretch.\n\nThose figures belong together. A rising dollar tends to weigh on dollar-priced commodities, and a commodity complex falling this far across energy, precious and industrial metals points to something broader than any single supply story. It looks like a deleveraging and a reassessment of global growth, and the dollar's firmness adds to the pressure.\n\nThe sector data raises an obvious question. Materials rose 5.5% in a week when the metals it is meant to track fell sharply. One explanation is that equity investors are looking through the commodity slump to margins and costs. The other is that Materials is simply being swept up in a broad rebound that has little to do with its own commodity exposure. The second reading is consistent with a relief rally. A sector that rises against its own raw materials is moving with the tape rather than with its fundamentals.\n\n## The constraint at the long end\n\nUnderneath all of this sits the bond market. The 10-year Treasury yield is 4.94% and the 30-year is 5.32%. The 3-month to 10-year spread is a positive 78 basis points, so the curve is sloped upward. But the steepness comes from the long end, which is where the pressure on valuations is greatest.\n\nThat matters especially for Technology. Long-duration equities are the most sensitive to the discount rate, and a 5% long bond offers a credible alternative to paying a high multiple for distant earnings. A 15.1% slide in 20 days fits that logic. It also explains why the bounce skipped the sector. Until yields stop pressing, rebuilding leadership in growth stocks is hard.\n\nBonds rising alongside stocks this week softens the constraint without removing it. Yields at these levels leave little room for error, and a firm dollar tightens financial conditions further, particularly for emerging markets that depend on commodity revenue and dollar funding.\n\n## What would settle it\n\nThe thesis makes specific predictions, which is its value. If this is a durable recovery, Technology should stop being the exception: it should join the advance and lead it, ideally while the 10-year holds below 5%. High yield should start to outperform investment grade. The dollar should stop rising, and oil and metals should stabilise.\n\nIf instead the next weeks bring Technology still lagging, Staples and Communication Services still leading, the dollar extending past 104 and the 30-year pushing further beyond 5.3%, the nine-of-eleven breadth will look in hindsight like a pause in a downtrend. The risk worth watching is a second leg lower, with a failed bounce meeting a long bond near 5% and a stronger dollar.\n\nThe next data points are the weekly closes. The place to look first is Technology's 20-day return, which at -15.1% is the figure the bounce has to repair. The 30-year yield and the dollar index will show whether the conditions that caused the damage are easing or persisting.",
+      "in_one_sentence": "Nine of eleven sectors rose and IG beat HY, but Tech's 15% slide, a falling commodity complex and a firmer dollar make this relief, not conviction \u2014 and a testable one.",
+      "image_url": "",
+      "image_caption": "",
+      "image_credit": "",
+      "sources": [],
+      "related_slugs": [
+        "tech-skips-the-bounce",
+        "long-end-binding-constraint",
+        "dollar-104-commodity-pressure",
+        "ig-beats-hy-credit-split",
+        "materials-energy-vs-commodities",
+        "failed-bounce-risk"
+      ],
+      "failed": false
+    },
+    "long-end-binding-constraint": {
+      "slug": "long-end-binding-constraint",
+      "headline": "The 10-year at 4.94% and the 30-year above 5.3% keep the long end as the week's binding constraint",
+      "kicker": "RATES \u00b7 LONG END",
+      "byline": "G. Mehlman",
+      "body_md": "The Treasury curve ended the week in an awkward place. Stocks bounced, but the bond market did not give much back. As of Friday, 27 November, the 3-month bill yielded 4.15%, the 5-year 4.75%, the 10-year 4.94% and the 30-year 5.32%. Equities rallied broadly. The long end stayed where it was, which is the main constraint on how far that rally can run.\n\n## Where the curve sits\n\nThe shape is easy to describe. From the 3-month bill to the 10-year the curve climbs about 78bp, so it slopes upward. The slope comes mostly from the back end, though, and the steepest stretch is the first one. The 5-year sits roughly 60bp above the bill. The 10-year adds another 19bp over the 5-year. The 30-year adds about 39bp more.\n\nThat profile is not a market bracing for imminent policy easing. A curve that was pricing lower short rates would show its biggest gap between bills and the 5-year, then flatten out. This one keeps rising well past the 10-year. The pattern is consistent with a high term premium, the extra yield investors demand for holding long-dated debt instead of rolling short-term paper. The numbers alone cannot separate term premium from expectations about growth or inflation. The shape is what a market charging for duration looks like. (The related [curve-shape piece](/curve-shape-3m10y) covers the spread arithmetic in more detail.)\n\n## What 5.3% has meant for the rate-sensitive sectors\n\nReal Estate and Utilities are the sectors most often described as bond proxies. They carry heavy debt loads, and their appeal rests largely on dividend yields. When Treasuries yield more than 5%, those payouts compete with a risk-free alternative. The usual result is pressure on the sectors' valuations whenever long yields climb. In the last few years, rising long-end yields have generally coincided with weakness in both groups.\n\nThis week ran the other way. Real Estate gained 2.9% and Utilities 1.7%, with the 30-year above 5.3%. The most likely explanation is the defensive rotation visible across the tape. Defensives, cyclicals and bonds all rose together while technology, oil and metals fell (see [a rally without a leader](/rally-without-a-leader)). Money moving out of the weakest areas can lift the yield-oriented sectors without any help from rates. The gains therefore tell us less about the sectors' tolerance for 5.3% than about where investors chose to hide.\n\nThe rebound also sits on a base that is not yet repaired. Technology is the lone decliner and is down 15% over 20 days. A bounce that excludes the market's largest growth sector is a narrow one. A 30-year yield above 5.3% is the kind of discount rate that weighs most on long-duration cash flows, which is how growth equities are usually valued.\n\n## The level that would signal a break\n\nThe question is where the long end stops being a constraint and becomes a threat. Two thresholds are worth watching, and both are judgment calls, not mechanical rules.\n\nThe first is a close above 5.00% on the 10-year. It is 6bp from here, and the round number carries psychological weight. A move through it would put the benchmark rate in the same territory as the 30-year's recent highs. The second is a 30-year yield of 5.50%, about 18bp above Friday's level. A move there with the 30s-minus-10s gap widening would suggest the market is demanding more compensation for duration. That would be a bear steepening, and it would be the most hostile outcome for Real Estate, Utilities and long-duration equities generally.\n\nThe opposite signal matters as well. A fall in the 30-year back below 5.2% while stocks hold their gains would suggest the bond market is endorsing the bounce instead of competing with it.\n\nOther pieces in this edition show how those pressures might arrive. The dollar index holds 104 after a 1.9% four-week climb, which tightens financial conditions further ([dollar and commodities](/dollar-104-commodity-pressure)). The tail risk, a failed bounce into a 5% long bond and a rising dollar, is laid out in the [risk piece](/failed-bounce-risk).\n\n## What to watch\n\nThe next test is whether the 10-year can hold below 5% through the coming week's data and auctions. Weak demand for long-dated supply would push yields toward the thresholds above. A quiet auction would suggest the long end has found a floor at these levels. Until one of those happens, yields across the curve sit at levels that cap equity multiples, even as stocks bounce.",
+      "in_one_sentence": "With the 10-year at 4.94% and the 30-year at 5.32%, the long end caps equity multiples even as stocks bounce; a 10-year close above 5% or a 30-year at 5.5% would signal a break.",
+      "image_url": "",
+      "image_caption": "",
+      "image_credit": "",
+      "sources": [],
+      "related_slugs": [
+        "curve-shape-3m10y",
+        "rally-without-a-leader",
+        "dollar-104-commodity-pressure",
+        "failed-bounce-risk",
+        "tech-skips-the-bounce"
+      ],
+      "failed": false
+    },
+    "materials-energy-vs-commodities": {
+      "slug": "materials-energy-vs-commodities",
+      "headline": "Materials jumped 5.5% while metals and oil fell: reading a sector against its own commodities",
+      "kicker": "SECTORS \u00b7 MATERIALS & ENERGY",
+      "byline": "I. Aresti",
+      "body_md": "Materials were the best-performing sector of the week, and Energy rose too. Neither move had help from the raw materials the two sectors sell. The industrial-metals fund DBB fell 1.5%, gold slipped 0.2%, and the oil fund USO lost 0.2%. A sector that rises while its own commodity falls is making a claim about the future, or it is just being squeezed. The data supports both readings.\n\n## The gap in the numbers\n\nThe Materials Select Sector SPDR (XLB) gained 5.52% over five days. Its 20-day return is still a loss of 0.72%, so one week recovered almost the whole month's damage. Energy (XLE) rose 1.28% on the week and remains down 10.25% over 20 days.\n\nThe commodity side tells a different story. USO is down 18.1% over 20 days, so Energy shares have fallen roughly half as far as the crude they depend on. Natural gas is mixed. UNG dropped 4.1% this week but is up 7.2% over 20 days, which makes it the one fuel not in a month-long slide.\n\nSo the equities are not diverging from a flat commodity tape. They are rebounding from a deep one, and the rebound is much larger in Materials than in Energy.\n\n## Reading one: the sectors are pricing a bottom\n\nEquities are forward-looking, and a miner or chemical producer can start rising before the price of what it sells does. On this reading, investors are looking past a commodity slump that has already run for a month. They expect earnings to hold up better than spot prices imply, or they judge that the worst is behind them.\n\nTwo details fit. XLB's 20-day loss is small, which suggests the sector was not heavily sold in the first place. XLE's 20-day decline is far shallower than oil's, so Energy shares were already discounting some of the drop.\n\n## Reading two: a short-covering bounce\n\nThe bearish reading is that this is positioning, not conviction. The week's rally had no clear leader: defensives, cyclicals and bonds all rose together while tech, oil and metals fell (see [A rally without a leader](/rally-without-a-leader)). A broad lift of that kind can drag beaten-down sectors along regardless of what their commodities are doing.\n\nThe backdrop is not friendly to commodities. The dollar index held 104 after a 1.9% four-week climb, a strong dollar that tends to weigh on dollar-priced raw materials ([the dollar story](/dollar-104-commodity-pressure)). The 10-year yield, at 4.94%, and the 30-year, above 5.3%, keep financial conditions tight ([the long end](/long-end-binding-constraint)). If the sector gains are covering of short positions, they should fade once the squeeze runs out.\n\n## The check\n\nThe test is whether the commodities confirm the equities. If DBB and USO stop falling and XLB and XLE hold their gains, the bottom-pricing view gains credibility. If the metals and oil funds keep sliding while the sector funds give back the week, the bounce was a squeeze. A firmer dollar would favour the second outcome.\n\nA useful second marker is the relative one. XLB has recovered nearly all of its 20-day loss while DBB has not. If that gap keeps widening without a commodity move to justify it, the sector prices are running ahead of their own fundamentals. The tail-risk case, a second leg down in the broader market, would test that gap hardest ([failed-bounce risk](/failed-bounce-risk)).\n\nThe next week's commodity prices will say which reading was right.",
+      "in_one_sentence": "Materials rose 5.5% and Energy 1.3% while metals, gold and oil fell, leaving the sectors either pricing a commodity bottom or caught in a short-covering bounce.",
+      "image_url": "",
+      "image_caption": "",
+      "image_credit": "",
+      "sources": [],
+      "related_slugs": [
+        "rally-without-a-leader",
+        "dollar-104-commodity-pressure",
+        "long-end-binding-constraint",
+        "failed-bounce-risk"
+      ],
+      "failed": false
+    },
+    "em-dollar-commodity-headwind": {
+      "slug": "em-dollar-commodity-headwind",
+      "headline": "Emerging markets: the commodity slide and a firmer dollar are the two variables to watch",
+      "kicker": "REGIONS \u00b7 EMERGING MARKETS",
+      "byline": "P. Kanu",
+      "body_md": "Emerging markets are not in this week's data. The snapshot carries no price series for EM equities, currencies or sovereign debt, so nothing below is an observation of those markets. It is inference, drawn from the global indicators that have historically set the terms for them: the dollar, oil, metals and agriculture. Those indicators lean against commodity-exporting economies.\n\n## The two variables\n\nThe first is the dollar. The DXY has risen 1.93% over 20 days, a move that tightens financial conditions well beyond US borders. Emerging-market governments and companies borrow heavily in dollars, so a stronger dollar raises the local-currency cost of servicing that debt and tends to pull capital toward US assets. The second is the commodity complex, which has fallen hard. Oil, via the USO fund, is down 18.1% over 20 days. Base metals, via DBB, are down 10.7%. Gold, via GLD, is down 9.3%, and silver has dropped 16.7%.\n\nThe two moves reinforce each other. Commodities are priced in dollars, so a firmer dollar mechanically weighs on them, and weaker commodities cut the export earnings of the countries that sell them. The combination is the familiar headwind for commodity-exporting blocs: lower revenue, softer currencies and less room for central banks to ease without stoking inflation.\n\n## Where the exposure sits\n\nThe channels are not uniform. Oil exporters face the sharpest hit to fiscal and external balances, given an 18% fall. Metals producers, including the copper and iron-ore economies of Latin America and parts of Africa, are exposed to the 10.7% slide in base metals. Precious-metals miners have absorbed double-digit declines in both gold and silver.\n\nNet importers sit on the other side. Lower oil prices ease energy import bills and inflation for economies that buy rather than sell crude, which partly cushions the dollar's effect on them. Whether that cushion outweighs the funding pressure depends on how much dollar debt a given country carries, and that is not something this week's snapshot can answer.\n\nAgriculture is the one partial offset. The DBA fund rose 2.06% over five days, though it is still down 1.5% over 20. A single good week does not reverse the trend, but for food exporters it is the only commodity line pointing the right way.\n\n## What to watch\n\nThe snapshot is a thin basis for conclusions, and the transmission could be weaker than the historical pattern suggests. Three things would sharpen the picture. The first is whether the dollar's four-week climb extends or stalls, since the headwind depends on it persisting. The second is whether oil and base metals stabilise. A rebound would ease pressure on exporters faster than any policy response. The third is the long end of US rates, where yields near 5% are a competing pull on global capital. Direct EM prices, equities, currencies and sovereign spreads, would show whether markets are already pricing any of this in. Until they appear in the data, the exposure is a hypothesis built from the indicators above.",
+      "in_one_sentence": "With no EM prices in the data, the inference from a dollar up 1.9% and oil down 18% is a familiar headwind for commodity exporters, with agriculture the lone offset.",
+      "image_url": "",
+      "image_caption": "",
+      "image_credit": "",
+      "sources": [],
+      "related_slugs": [
+        "dollar-104-commodity-pressure",
+        "materials-energy-vs-commodities",
+        "long-end-binding-constraint",
+        "failed-bounce-risk"
+      ],
+      "failed": false
+    },
+    "us-tight-conditions-resilient-tape": {
+      "slug": "us-tight-conditions-resilient-tape",
+      "headline": "US macro: a strong dollar, a 5% long bond and a defensive equity bid",
+      "kicker": "REGIONS \u00b7 UNITED STATES",
+      "byline": "P. Kanu",
+      "body_md": "The US market this week looks like an economy being asked to carry heavier financing costs and mostly managing it. Ten-year Treasury yields sit at 4.94%, the 30-year at 5.32%, and the dollar index at 104.01. Equities, meanwhile, rose across most of the board.\n\nOne caveat first. This piece draws only on market-implied signals: prices, yields, sector returns. No economic releases, such as jobs, inflation or activity data, appear in this week's data. What follows is therefore a reading of what markets are pricing, not a verdict on the economy itself.\n\n## Conditions are tight\n\nA 5.3% long bond is the clearest marker. Mortgages, corporate borrowing and the discount rate applied to long-dated earnings all key off the long end, and it is the part of the curve the Federal Reserve controls least. The 3m10y spread of 78bp shows a positively sloped curve, but the slope owes more to the long end than to expectations of looser policy (see [the curve piece](/curve-shape-3m10y)).\n\nThe dollar adds to the squeeze. The index at 104.01 follows a 1.9% four-week climb, which raises the cost of dollar funding abroad and trims the translated earnings of US multinationals. Higher yields and a firmer currency are separate channels, but they push the same way.\n\n## The tape says otherwise, at the index level\n\nAgainst that backdrop, equity returns are strong. Financials gained 2.8% over five days and 0.4% over 20. Consumer Discretionary rose 3.5% on the week and 3.2% over 20 days, the steadiest of the cyclical groups.\n\nFinancials are an ambiguous signal. A steeper long end can help bank margins, and the week's gain suggests investors are not pricing a credit accident. But 0.4% over 20 days is hardly a breakout; this looks more like a bounce than a re-rating.\n\nIndustrials make the point more sharply. They gained 2.6% on the week yet remain 2.7% lower over 20 days. A one-week move that has not undone a month's loss is a recovery from a low base, not evidence of a new trend. The consumer-discretionary strength, by contrast, has held across both windows.\n\n## What the breadth does and does not show\n\nThe wider rally has no single leader: defensives, cyclicals and bonds rose together, while technology was the lone sector decline (see [the editorial](/rally-without-a-leader) and [the technology piece](/tech-skips-the-bounce)). Investment grade also beat high yield by 79bp in a week when stocks rallied, an unusual split ([credit](/ig-beats-hy-credit-split)). Taken together, these suggest investors are buying the rally while still paying for safety. That is a resilient index, not an exuberant one.\n\nThe market-only lens has limits. Yields at these levels could reflect firm growth, sticky inflation or heavy Treasury supply, and prices alone cannot distinguish between them. Sector moves of two to three points in a week can also reverse quickly.\n\n## What to watch\n\nThe test is whether the long end holds at or above 5% without the dollar extending its climb. A further rise in either would put pressure on the groups still down over 20 days, Industrials first among them ([the tail risk](/failed-bounce-risk)). The next batch of US activity and inflation releases, absent from this week's data, will show whether the economy is as comfortable with these yields as the equity tape suggests.",
+      "in_one_sentence": "The US is absorbing a 5.3% long bond and a 104 dollar while equities hold up at the index level, though Industrials remain 2.7% lower over 20 days.",
+      "image_url": "",
+      "image_caption": "",
+      "image_credit": "",
+      "sources": [],
+      "related_slugs": [
+        "long-end-binding-constraint",
+        "curve-shape-3m10y",
+        "dollar-104-commodity-pressure",
+        "rally-without-a-leader",
+        "ig-beats-hy-credit-split",
+        "tech-skips-the-bounce"
+      ],
+      "failed": false
+    },
+    "failed-bounce-risk": {
+      "slug": "failed-bounce-risk",
+      "headline": "The tail risk is a second leg down: a failed bounce into a 5% long bond and a rising dollar",
+      "kicker": "RISK \u00b7 DOWNSIDE SCENARIO",
+      "byline": "S. Vance",
+      "body_md": "The equity bounce this week had a thin foundation. Stocks rose, but the assets that normally confirm a durable recovery did not follow. High-yield credit barely moved, the long end of the Treasury curve stayed near 5%, and the dollar held its recent gains. If the bounce fails, the setup points to a second leg down.\n\n## What the bounce is standing on\n\nThe 30-year Treasury yield closed the week at 5.32% and the 10-year at 4.94%. Those are high rates of return on safe assets, and they put a floor under what investors demand from everything else. Credit offered little support to the rally. The high-yield ETF HYG gained 0.10% on the week, while its investment-grade counterpart LQD rose 0.89%. That 79 basis-point gap is an unusual split for a week in which stocks rose. It suggests buyers were reaching for quality and duration, not adding risk. (The split is examined in [Investment grade beat high yield](/ig-beats-hy-credit-split).)\n\nThe damage before the bounce was also large. Over 20 trading days the technology sector ETF XLK is down 15.1%, the oil fund USO is down 18.1% and the silver fund SLV is down 16.7%. Drawdowns of that size in sectors that many portfolios hold in size usually mean positioning is already stressed. That is an inference from price action, not a measured positioning figure, but it matters for what comes next. Crowded holders who are already hurt sell into weakness, not into strength.\n\n## What would have to happen\n\nThe bear case does not need a new shock. It needs three things to continue, and each can be checked against a number.\n\n- **Long bond:** the 30-year yield holds above 5.3% and keeps rising. A move higher would mean the long end is repricing again, not stabilising. The [binding-constraint argument](/long-end-binding-constraint) rests on exactly this level.\n- **Dollar:** the dollar index, which has held 104 after a 1.9% four-week climb, pushes decisively past it. A stronger dollar tightens financial conditions and presses on commodities and emerging markets. See [the dollar and commodity pressure](/dollar-104-commodity-pressure).\n- **Credit:** HYG lags further. A second week of high yield trailing investment grade would harden the reading that credit never confirmed the equity move.\n\nIf all three hold, the bounce looks like a pause inside a larger decline. If the 30-year slips back below 5.3%, the dollar loses 104 and HYG closes the gap with LQD, the case weakens quickly.\n\n## Why the exit could be disorderly\n\nThe exposure is concentrated. Technology is the one sector that skipped the rally ([the bounce skipped it](/tech-skips-the-bounce)), and the commodity complex is under a firmer dollar. A rally led by defensives and bonds, covered in [a rally without a leader](/rally-without-a-leader), leaves little cyclical strength to absorb selling if rates and the dollar turn against it. Holders who bought the 20-day dip have, so far, been proved wrong in the sectors that fell most.\n\nNone of this is a forecast that the bounce fails. The data is consistent with a market that is simply digesting a hard month. But the trip-wires are unambiguous: a 30-year yield rising from above 5.3%, a dollar index beyond 104, and HYG falling further behind LQD. Next week's Treasury moves and the credit tape will show quickly which reading is right.",
+      "in_one_sentence": "Credit did not confirm the equity rally, and with tech and commodities down 15-18% in 20 days, a failed bounce would likely be disorderly.",
+      "image_url": "",
+      "image_caption": "",
+      "image_credit": "",
+      "sources": [],
+      "related_slugs": [
+        "long-end-binding-constraint",
+        "dollar-104-commodity-pressure",
+        "ig-beats-hy-credit-split",
+        "tech-skips-the-bounce",
+        "rally-without-a-leader"
+      ],
+      "failed": false
+    }
+  },
+  "predictions": [
+    {
+      "id": "734ae87b-5330-421c-a0d5-12dfaa22c7c4",
+      "source": "macro",
+      "made_at": "2026-11-29T17:03:10.003752+00:00",
+      "claim": "XLK outperforms the equal-weight S&P 500 (RSP) from the 2026-11-27 close through the 2026-12-29 close, as tech mean-reverts after a 15% 20-day drawdown.",
+      "horizon": "this-month",
+      "target_date": "2026-12-29",
+      "falsification_criteria": "XLK's total return from 2026-11-27 to 2026-12-29 is lower than RSP's over the same window.",
+      "conviction": "low",
+      "source_section": "Calls",
+      "source_slug": "macro-2026-W48-calls",
+      "status": "open",
+      "graded_at": null,
+      "grading_note": "Tech is the only sector that skipped the bounce, and positioning is likely washed out after a 15% drop. Tax-loss selling should fade into year-end."
+    },
+    {
+      "id": "4e401dbe-e9a5-4dd1-abe2-3b341ab302de",
+      "source": "macro",
+      "made_at": "2026-11-29T17:03:10.003752+00:00",
+      "claim": "The 30-year Treasury yield closes below 5.50% on 2026-12-29, so the 5.32% level holds as a ceiling for the month instead of breaking out.",
+      "horizon": "this-month",
+      "target_date": "2026-12-29",
+      "falsification_criteria": "The FRED/Treasury 30Y constant-maturity yield is at or above 5.50% on 2026-12-29.",
+      "conviction": "medium",
+      "source_section": "Calls",
+      "source_slug": "macro-2026-W48-calls",
+      "status": "open",
+      "graded_at": null,
+      "grading_note": "Moving 18bp or more in a month is possible but not the base case. The week's bond rally and the IG bid show buyers are defending 5%+ long yields."
+    },
+    {
+      "id": "29a15b4e-8019-44e9-b1cc-defb79761c4d",
+      "source": "macro",
+      "made_at": "2026-11-29T17:03:10.003752+00:00",
+      "claim": "USO closes above 137.77, its 2026-11-27 level, on 2026-12-29, as oil bounces after an 18% 20-day slide.",
+      "horizon": "this-month",
+      "target_date": "2026-12-29",
+      "falsification_criteria": "USO closes at or below 137.77 on 2026-12-29.",
+      "conviction": "low",
+      "source_section": "Calls",
+      "source_slug": "macro-2026-W48-calls",
+      "status": "open",
+      "graded_at": null,
+      "grading_note": "An 18% fall in 20 days is stretched, and Energy equities held up despite the commodity drop, which suggests the sell-off is overdone. A firm dollar is the main risk to this call."
+    },
+    {
+      "id": "6149d44b-d1f1-49e5-9ee2-7ce732048844",
+      "source": "macro",
+      "made_at": "2026-11-29T17:03:10.003752+00:00",
+      "claim": "The 3m10y Treasury spread stays at or above +60bp on 2027-02-26, so the curve stays positively sloped.",
+      "horizon": "this-quarter",
+      "target_date": "2027-02-26",
+      "falsification_criteria": "The 10Y minus 3M constant-maturity spread is below 60bp on 2027-02-26.",
+      "conviction": "medium",
+      "source_section": "Calls",
+      "source_slug": "macro-2026-W48-calls",
+      "status": "open",
+      "graded_at": null,
+      "grading_note": "The steepening is driven by term premium in the long end, not by cut expectations. Even if the Fed cuts, the front end falls while the long end stays anchored."
+    },
+    {
+      "id": "3fbb1678-2a4f-4717-8389-bf8e410d9bd8",
+      "source": "macro",
+      "made_at": "2026-11-29T17:03:10.003752+00:00",
+      "claim": "GLD closes above 334.40, its 2026-11-27 level, on 2027-02-26, so gold's 9% 20-day drop proves a correction and not a trend break.",
+      "horizon": "this-quarter",
+      "target_date": "2027-02-26",
+      "falsification_criteria": "GLD closes at or below 334.40 on 2027-02-26.",
+      "conviction": "low",
+      "source_section": "Calls",
+      "source_slug": "macro-2026-W48-calls",
+      "status": "open",
+      "graded_at": null,
+      "grading_note": "The dollar-driven unwind has hit gold, silver and base metals together. Term-premium stress and fiscal worries are a durable bid for gold."
+    },
+    {
+      "id": "c2d87233-726e-4a69-ba79-760f85826f76",
+      "source": "macro",
+      "made_at": "2026-11-29T17:03:10.003752+00:00",
+      "claim": "HYG underperforms LQD over the period from 2026-11-27 to 2027-02-26, because credit's quality preference this week was the signal and equities will catch down.",
+      "horizon": "this-quarter",
+      "target_date": "2027-02-26",
+      "falsification_criteria": "HYG's total return exceeds LQD's from the 2026-11-27 close to the 2027-02-26 close.",
+      "conviction": "low",
+      "source_section": "Calls",
+      "source_slug": "macro-2026-W48-calls",
+      "status": "open",
+      "graded_at": null,
+      "grading_note": "Credit refused to confirm the equity rally. High 3M and long yields squeeze weaker borrowers, and HYG carries less duration but more default risk."
+    },
+    {
+      "id": "5db366e8-7c45-4251-88aa-e966c50b53a4",
+      "source": "macro",
+      "made_at": "2026-11-29T17:03:10.003752+00:00",
+      "claim": "The 10Y Treasury yield closes above 4.50% on 2027-05-28, as sticky term premium keeps it from retracing toward 4%.",
+      "horizon": "this-half",
+      "target_date": "2027-05-28",
+      "falsification_criteria": "The 10Y constant-maturity yield is at or below 4.50% on 2027-05-28.",
+      "conviction": "medium",
+      "source_section": "Calls",
+      "source_slug": "macro-2026-W48-calls",
+      "status": "open",
+      "graded_at": null,
+      "grading_note": "A 78bp spread with a 4.15% 3M rate means the long end is pricing supply and inflation risk, not growth fear. That needs a recession shock to reverse by 44bp or more."
+    },
+    {
+      "id": "bdbb0c84-367a-4800-98a5-ad7d760bf3f1",
+      "source": "macro",
+      "made_at": "2026-11-29T17:03:10.003752+00:00",
+      "claim": "The 30Y Treasury yield closes at or above 5.60% on at least one day between now and 2027-11-29.",
+      "horizon": "this-year",
+      "target_date": "2027-11-29",
+      "falsification_criteria": "The 30Y constant-maturity yield never closes at or above 5.60% on any trading day from 2026-11-30 through 2027-11-29.",
+      "conviction": "medium",
+      "source_section": "Calls",
+      "source_slug": "macro-2026-W48-calls",
+      "status": "open",
+      "graded_at": null,
+      "grading_note": "The 30Y is already at 5.32%, so only about 28bp more is needed over a year. Heavy supply and a persistent term premium make a test of the cycle highs likely."
+    },
+    {
+      "id": "6682ab52-9cc0-4a7b-86bf-f4c651d0da36",
+      "source": "macro",
+      "made_at": "2026-11-29T17:03:10.003752+00:00",
+      "claim": "The 10Y Treasury yield closes above 4.00% on 2028-12-29, so the move to roughly 5% is a regime shift and not a spike.",
+      "horizon": "multi-year",
+      "target_date": "2028-12-29",
+      "falsification_criteria": "The 10Y constant-maturity yield is at or below 4.00% on 2028-12-29.",
+      "conviction": "medium",
+      "source_section": "Calls",
+      "source_slug": "macro-2026-W48-calls",
+      "status": "open",
+      "graded_at": null,
+      "grading_note": "Large deficits, heavy Treasury issuance and a 3M rate above 4% leave little room for a sustained return to sub-4% yields without a recession. Yields that high would also need a large, lasting drop in term premium."
+    }
+  ],
+  "homework": [
+    {
+      "id": "66f796fb-7736-4097-a7b5-95c7e51fe0dc",
+      "source": "macro",
+      "made_at": "2026-08-30T17:05:38.378686+00:00",
+      "claim": "The quality bid in credit intensifies: HYG cumulatively underperforms LQD by 100bps or more (from -24bp now) by quarter-end.",
+      "horizon": "this-quarter",
+      "target_date": "2026-11-28",
+      "falsification_criteria": "The cumulative HY-vs-IG return gap stays tighter than -100bps (doesn't widen that far) through 2026-11-28.",
+      "conviction": "low",
+      "source_section": "Calls",
+      "source_slug": "macro-2026-W35-calls",
+      "status": "proven",
+      "graded_at": "2026-11-28T05:03:17.454300+00:00",
+      "grading_note": "HYG fell from its August month-end close of $79.71 (digrin.com) to $76.61 on 2026-11-27 (ETF snapshot), about -3.9%, while LQD went from about $105.5 (stockscan.io, Sep 4) to $104.00 (snapshot), about -1.4%, a cumulative HY-vs-IG gap of roughly -250bp against a -100bp threshold, so the falsifier was not met; the LQD start price is approximate and total-return adjustments were not applied, but neit"
+    },
+    {
+      "id": "62296bf5-c740-4799-aa0a-c67df8cab9c7",
+      "source": "macro",
+      "made_at": "2026-08-30T17:05:38.378686+00:00",
+      "claim": "Health care (XLV) underperforms the S&P 500 by at least 3 percentage points cumulative from 2026-08-28 through quarter-end, confirming this week's reversal has legs.",
+      "horizon": "this-quarter",
+      "target_date": "2026-11-28",
+      "falsification_criteria": "XLV's cumulative total return trails SPY's by less than 3pp, or XLV outperforms, over the period.",
+      "conviction": "medium",
+      "source_section": "Calls",
+      "source_slug": "macro-2026-W35-calls",
+      "status": "falsified",
+      "graded_at": "2026-11-28T05:03:03.989976+00:00",
+      "grading_note": "XLV closed about $171.16 on 2026-08-28 (StockAnalysis/Quiver Quant daily series) and $184.20 on 2026-11-27 (snapshot), a gain of about +7.6%. SPY went from $769.35 on 2026-08-28 (Yahoo Finance) to $728.32 on 2026-11-27 (snapshot), about -5.3%. XLV beat SPY by roughly 13pp, so the claimed 3pp underperformance did not happen and the falsifier (XLV outperforms) is met."
+    },
+    {
+      "id": "3e9d4e26-0376-492e-9675-1160dc803742",
+      "source": "macro",
+      "made_at": "2026-08-30T17:05:38.378686+00:00",
+      "claim": "Gold (GLD) resumes its uptrend and closes above $415 before it ever closes below $380, i.e. this week's drop is a correction, not a reversal.",
+      "horizon": "this-quarter",
+      "target_date": "2026-11-28",
+      "falsification_criteria": "GLD closes below $380 on any day prior to a close above $415.",
+      "conviction": "medium",
+      "source_section": "Calls",
+      "source_slug": "macro-2026-W35-calls",
+      "status": "falsified",
+      "graded_at": "2026-11-28T05:02:50.018251+00:00",
+      "grading_note": "GLD closed 334.40 on 2026-11-27 (ETF snapshot), far below the $415 target. Its path ran from about 409 on Aug 28 to 391.74 on Sept 16 (Schwab) to 355.45 by mid-November, so it closed below $380 with no close above $415 found after the call. I could not pull the daily closes for Sept\u2013Oct to confirm the exact crossing date, so the falsifier is inferred from the trajectory rather than a single verifi"
+    },
+    {
+      "id": "b6c798c4-fb52-441f-a875-df1f70755f5a",
+      "source": "macro",
+      "made_at": "2026-10-25T17:03:30.670131+00:00",
+      "claim": "XLK outperforms XLE over the 20 trading days to 2026-11-23, as the 12% energy run and 6.6% tech drawdown partly reverse.",
+      "horizon": "this-month",
+      "target_date": "2026-11-23",
+      "falsification_criteria": "XLE total return from 2026-10-23 close to 2026-11-23 close is greater than or equal to XLK's.",
+      "conviction": "low",
+      "source_section": "Calls",
+      "source_slug": "macro-2026-W43-calls",
+      "status": "falsified",
+      "graded_at": "2026-11-23T05:02:39.940088+00:00",
+      "grading_note": "XLE closed 69.33 on Oct 23 and 60.51 on Nov 20 (\u221212.7%), while XLK went 183.23 to 149.01 (\u221218.7%) per stockanalysis.com history pages; the falsifier (XLE return \u2265 XLK return) was already met by about 6 points through Nov 20, and the Nov 23 close could not be retrieved to confirm the final window."
+    },
+    {
+      "id": "7caa7cda-6d4f-4e25-95c3-167512c19448",
+      "source": "macro",
+      "made_at": "2026-10-25T17:03:30.670131+00:00",
+      "claim": "GLD closes above $350 on 2026-11-20 after this week's 4% drop. The metals sell-off is a real-rate wobble, not a trend break.",
+      "horizon": "this-month",
+      "target_date": "2026-11-20",
+      "falsification_criteria": "GLD closing price on 2026-11-20 is at or below $350.00.",
+      "conviction": "medium",
+      "source_section": "Calls",
+      "source_slug": "macro-2026-W43-calls",
+      "status": "falsified",
+      "graded_at": "2026-11-21T05:03:34.681739+00:00",
+      "grading_note": "GLD closed at $322.87 on 2026-11-20 per the ETF snapshot (day -3.67%, week -9.17%), well under the $350.00 falsifier threshold; web data corroborates the slide, with GLD at $352.48 on Nov 17 and a provisional $342.63\u2013$342.88 on Nov 18 (StockAnalysis and Investing.com). I could not find a dated Nov 20 close on the web, so the $322.87 figure is from the snapshot alone."
+    },
+    {
+      "id": "9495057b-5ccf-45e0-8327-accf49c6d3cd",
+      "source": "macro",
+      "made_at": "2026-08-23T17:05:58.997024+00:00",
+      "claim": "Utilities (XLU) underperform the S&P 500 by at least 8 percentage points cumulatively.",
+      "horizon": "this-quarter",
+      "target_date": "2026-11-21",
+      "falsification_criteria": "XLU total return from 2026-08-21 to 2026-11-21 trails SPY total return by less than 8pp, or XLU outperforms.",
+      "conviction": "medium",
+      "source_section": "Calls",
+      "source_slug": "macro-2026-W34-calls",
+      "status": "falsified",
+      "graded_at": "2026-11-21T05:02:44.888167+00:00",
+      "grading_note": "XLU closed at $42.77 on Aug 21 and $42.69 on Nov 20 (stockanalysis.com, price-only, about -0.2%), while SPY went from about $765.65\u2013766.03 on Aug 21 (Bloomberg L\u00ednea / Investing.com) to $689.81 on Nov 20 (stockanalysis.com), about -9.9%. XLU beat SPY by roughly 9.7pp, so the claimed 8pp underperformance is falsified."
+    },
+    {
+      "id": "2b1f916c-e8f6-4853-94b5-09c55e4d377d",
+      "source": "macro",
+      "made_at": "2026-08-23T17:05:58.997024+00:00",
+      "claim": "3m10y curve spread widens past 1.15 points as the bear steepener continues.",
+      "horizon": "this-quarter",
+      "target_date": "2026-11-21",
+      "falsification_criteria": "3m10y spread (10Y minus 3M) never exceeds 1.15 points on any date through 2026-11-21.",
+      "conviction": "medium",
+      "source_section": "Calls",
+      "source_slug": "macro-2026-W34-calls",
+      "status": "falsified",
+      "graded_at": "2026-11-21T05:02:39.027860+00:00",
+      "grading_note": "The 10y-3m spread never approached the 1.15 threshold in the sources I could check: FRED monthly averages were 0.73 (Jul), 0.80 (Aug), 0.90 (Sep), daily readings were 0.83 (Nov 13), 0.77 (Nov 17) and 0.70 (Nov 19) per FRED T10Y3M, and I found no print above 1.15 (I did not check every daily print from Aug 23 to Nov 21)."
+    },
+    {
+      "id": "3b7c0ee0-084b-4c6a-a9ce-5c4a81efe128",
+      "source": "macro",
+      "made_at": "2026-08-23T17:05:58.997024+00:00",
+      "claim": "Credit cracks: HYG underperforms LQD by 0.5pp or more on a 5-day basis at least once, ending the current calm.",
+      "horizon": "this-quarter",
+      "target_date": "2026-11-21",
+      "falsification_criteria": "The hy_vs_ig_5d_diff metric never drops below -0.50 on any weekly reading through 2026-11-21.",
+      "conviction": "low",
+      "source_section": "Calls",
+      "source_slug": "macro-2026-W34-calls",
+      "status": "proven",
+      "graded_at": "2026-11-21T05:02:22.641514+00:00",
+      "grading_note": "Using the ETF snapshot as proxy (no web lookup), HYG fell 0.79% and LQD rose 0.86% over the week to 2026-11-20, a 5-day HYG-minus-LQD gap of about -1.65pp, which clears the -0.50pp threshold. The falsifier (metric never below -0.50) is therefore not met. The metric itself is internal, so this grade rests on the proxy's magnitude, not the bot's exact series."
+    }
+  ],
+  "for_strategies_md": "**Bias for the week ahead:**\n\n- _Rates:_ Underweight long duration. The 30Y at 5.32% caps equity multiples, so favor the front end and belly of the curve.\n- _FX:_ Lean long dollar. DXY at 104 is up 1.9% over 20 days, and a firm dollar keeps pressure on commodities.\n- _Credit:_ Favor investment grade over high yield. HY lagged IG this week and did not confirm the equity bounce.\n- _Sectors:_ Lean defensive: staples, health care, utilities. Avoid technology, down 15% over 20 days. Materials and energy need commodity confirmation before adding.\n- _Regions:_ Neutral US, since the index is resilient. Underweight commodity-exporting EM while the dollar firms.\n- _Risk:_ A failed bounce with the 30Y above 5.3% and a rising dollar. Watch for HY underperformance widening.\n\n**Watchlist:** XLP, XLV, XLU, XLK, XLB, TLT, LQD, HYG, UUP, GLD, EEM, EWJ"
+}
