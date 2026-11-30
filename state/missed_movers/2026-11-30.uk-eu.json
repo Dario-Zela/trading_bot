@@ -1,0 +1,122 @@
+{
+  "date": "2026-11-30",
+  "region": "uk-eu",
+  "universes_checked": [
+    "uk_eu_blue_chips"
+  ],
+  "n_tickers_checked": 203,
+  "summary": "Held 0 of today's 10 biggest UK/EU movers.\n\n\u2022 6 upside misses \u2014 FRES.L +5%, MT.AS +5%, ANTO.L +4%, PRX.AS +4%, GLEN.L +4%. These cleared the universe screen but no strategy picked them up; the morning brief either filtered them on a catalyst/RSI/earnings rule or had nothing positive to trigger an entry.\n\n\u2022 4 downside moves (CPG.L -2%, CBK.DE -2%, KGF.L -2%, MKS.L -2%) are unreachable on a long-only basket \u2014 no mechanism to express a short or pair-trade.\n\n\u2022 Most instructive miss: FRES.L (+4.79%) \u2014 No obvious news catalyst found. Searches turned up no Fresnillo RNS or press for 2026-11-30, so this was likely a precious-metals (silver/gold) sector move. That is unconfirmed. Why we passed: Outside any active strategy's universe: FRES.L is a FTSE 100 Mexican silver/gold miner, a large-cap commodity name that no strategy includes. A sector-driven +4.8% move with no company news also gives a news-reactive strategy nothing to trigger on.",
+  "top_movers": [
+    {
+      "ticker": "FRES.L",
+      "move_pct": 4.795,
+      "close": 22.95,
+      "in_universe_of": [],
+      "was_traded_by": [],
+      "catalyst": "No obvious news catalyst found. Searches turned up no Fresnillo RNS or press for 2026-11-30, so this was likely a precious-metals (silver/gold) sector move. That is unconfirmed.",
+      "miss_reason": "Outside any active strategy's universe: FRES.L is a FTSE 100 Mexican silver/gold miner, a large-cap commodity name that no strategy includes. A sector-driven +4.8% move with no company news also gives a news-reactive strategy nothing to trigger on.",
+      "suggestion": "Add FRES.L (and peers like AAL.L and ANTO.L) to the uk-eu momentum universe as a precious-metals basket. Gate entry on a +3% daily move with volume at least 1.5x the 20-day average, so it can express gold/silver strength.",
+      "failed": false
+    },
+    {
+      "ticker": "MT.AS",
+      "move_pct": 4.731,
+      "close": 54.46,
+      "in_universe_of": [],
+      "was_traded_by": [],
+      "catalyst": "No dated news found for today. The likely driver is a European steel sector rally on tariff relief and expected price hikes (per an undated Stockopedia item), not a company-specific event.",
+      "miss_reason": "Outside any active strategy's universe: MT.AS is a large-cap Amsterdam-listed cyclical steel and materials name that no strategy includes. A sector-driven move with no earnings or M&A event also gives a news-reactive bot nothing to trigger on.",
+      "suggestion": "Add a cyclicals/materials basket (MT.AS, SSAB, Thyssenkrupp) to the momentum universe, gated by a sector-breadth rule such as at least 3 peers up more than 3% on 1.5x average volume.",
+      "failed": false
+    },
+    {
+      "ticker": "ANTO.L",
+      "move_pct": 4.396,
+      "close": 27.07,
+      "in_universe_of": [],
+      "was_traded_by": [],
+      "catalyst": "No obvious news catalyst found. Searches turned up no dated Nov 30 article, so this looks like a copper-sector or miners move. The 27.07 close also doesn't match ~3,400p quotes, so the data may be mis-scaled.",
+      "miss_reason": "Outside any active strategy's universe: ANTO.L is a FTSE 100 large-cap copper miner, so it's liquid but sits in a commodity/materials sector no strategy covers. With no company-specific news, a news-reactive bot had nothing to trigger on.",
+      "suggestion": "Add a materials/copper-miners sleeve (ANTO.L, GLEN.L, RIO.L) to the momentum-trader universe, gated on a copper-proxy move (e.g. COMEX HG +2%). Also check the price feed, since 27.07 vs ~3,400p suggests a unit error.",
+      "failed": false
+    },
+    {
+      "ticker": "PRX.AS",
+      "move_pct": 4.295,
+      "close": 31.325,
+      "in_universe_of": [],
+      "was_traded_by": [],
+      "catalyst": "No dated news found for 30 Nov. Prosus is a Tencent proxy (~25% of its value is Tencent), so the likely driver is a Chinese tech/Tencent rally, alongside its ongoing buyback. This is unconfirmed.",
+      "miss_reason": "Outside any active strategy's universe. PRX.AS is a large-cap Amsterdam-listed holding company (internet/Tencent proxy) that the UK/EU universe doesn't include. With no catalyst of its own, it would also have been a sector-beta move.",
+      "suggestion": "Add large-cap Euronext Amsterdam holding companies such as PRX.AS to the momentum universe. Or add a Tencent/HSTECH-gap proxy rule that flags PRX.AS when the Hong Kong tech index gaps up \u22652% overnight.",
+      "failed": false
+    },
+    {
+      "ticker": "GLEN.L",
+      "move_pct": 4.275,
+      "close": 4.6585,
+      "in_universe_of": [],
+      "was_traded_by": [],
+      "catalyst": "No obvious news catalyst found for 2026-11-30 \u2014 likely a sector-wide move in miners or commodities, or a continuation of earlier Rio Tinto merger or buyback news. The search turned up nothing dated today.",
+      "miss_reason": "Outside any active strategy's universe: GLEN.L is a FTSE 100 diversified miner and commodity trader, and no strategy lists it. With no company-specific news, a news-reactive filter would also have had nothing to trigger on.",
+      "suggestion": "Add FTSE 100 miners (GLEN.L, AAL.L, RIO.L, ANTO.L) to the momentum strategy's universe, gated by a \u22651.5\u00d7 20-day volume and \u2265+3% gap filter, so broad commodity-sector rallies are captured.",
+      "failed": false
+    },
+    {
+      "ticker": "STMPA.PA",
+      "move_pct": 3.858,
+      "close": 37.15,
+      "in_universe_of": [],
+      "was_traded_by": [],
+      "catalyst": "no obvious news catalyst found. Searches returned no dated STMicroelectronics news for 2026-11-30, so the +3.86% looks like a semiconductor sector or technical move.",
+      "miss_reason": "Outside any active strategy's universe: STMPA.PA is a large-cap Euronext Paris semiconductor name (about \u20ac37bn market cap) that no strategy lists. With no news trigger, a +3.9% sector-drift day also wouldn't clear a gap or news-reactive entry filter.",
+      "suggestion": "Add large-cap Euronext Paris/Amsterdam semis (STMPA.PA, ASML.AS) to the momentum universe, and require a relative-strength rank vs. the SX7E/SOX sector proxy before entry. This would catch sector-drift moves without needing a news catalyst.",
+      "failed": false
+    },
+    {
+      "ticker": "CPG.L",
+      "move_pct": -2.204,
+      "close": 35.49,
+      "in_universe_of": [],
+      "was_traded_by": [],
+      "catalyst": "no obvious news catalyst \u2014 searches found no Compass Group (CPG.L) news for 2026-11-30, so likely a technical or sector move. I couldn't confirm the move from any source.",
+      "miss_reason": "Outside any active strategy's universe: CPG.L is a large-cap UK consumer-services/catering name, and no strategy's universe includes it. A -2.2% drift with no catalyst is also below most gap or volume triggers.",
+      "suggestion": "(no actionable change \u2014 a -2.2% move with no identifiable catalyst doesn't justify widening the universe; revisit only if UK large-cap defensives become a recurring miss.)",
+      "failed": false
+    },
+    {
+      "ticker": "CBK.DE",
+      "move_pct": -1.892,
+      "close": 32.67,
+      "in_universe_of": [],
+      "was_traded_by": [],
+      "catalyst": "No obvious news catalyst found for 2026-11-30. Search turned up nothing dated today, so this looks like a sector or technical move for German banks, possibly tied to the UniCredit takeover saga.",
+      "miss_reason": "Outside any active strategy's universe: CBK.DE is a large-cap German bank listed on Xetra, and no strategy includes it. A -1.89% drift with no catalyst would also be unlikely to trip a momentum or news-reactive trigger.",
+      "suggestion": "No actionable change. This is a modest, catalyst-free decline, and the bot has no short capability. Only consider adding EU financials to the mean-reversion universe if it should cover the sector more broadly.",
+      "failed": false
+    },
+    {
+      "ticker": "KGF.L",
+      "move_pct": -1.805,
+      "close": 3.753,
+      "in_universe_of": [],
+      "was_traded_by": [],
+      "catalyst": "No obvious news catalyst found for 2026-11-30. Search returned no same-day Kingfisher news, so this is likely a sector or technical move among UK retail and housing-related names.",
+      "miss_reason": "Outside any active strategy's universe. KGF.L is a FTSE 100 DIY/home-improvement retailer, a large-cap UK name that no strategy includes. With no news catalyst, a -1.8% drift also wouldn't trigger a news-reactive entry.",
+      "suggestion": "No actionable change. A -1.8% move with no catalyst is within normal noise, and the bot has no short capability. If UK large-caps are wanted, add FTSE 100 constituents to the mean-reversion universe with a \u22652% drop trigger.",
+      "failed": false
+    },
+    {
+      "ticker": "MKS.L",
+      "move_pct": -1.711,
+      "close": 4.366,
+      "in_universe_of": [],
+      "was_traded_by": [],
+      "catalyst": "No obvious news catalyst. Searches found no M&S-specific news dated 2026-11-30, so the -1.71% looks like a technical or UK retail-sector move.",
+      "miss_reason": "Outside any active strategy's universe. MKS.L is a FTSE 100 UK general retailer, and no uk-eu strategy lists it. A -1.7% drift with no news also falls below the gap and volume triggers that momentum and news-reactive filters usually need.",
+      "suggestion": "No actionable change. A -1.7% move with no catalyst is noise, and the bot has no short capability to trade it. If UK retail is worth covering, add MKS.L to the mean-reversion universe with a \u22653% drop floor.",
+      "failed": false
+    }
+  ],
+  "generated_at": "2026-11-30T16:02:21.407684+00:00"
+}
