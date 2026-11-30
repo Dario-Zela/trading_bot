@@ -1,0 +1,122 @@
+{
+  "date": "2026-11-30",
+  "region": "us",
+  "universes_checked": [
+    "sp500"
+  ],
+  "n_tickers_checked": 503,
+  "summary": "Held 0 of today's 10 biggest US movers.\n\n\u2022 6 upside misses \u2014 SNDK +18%, COHR +14%, LITE +8%, STX +8%, MU +8%. These cleared the universe screen but no strategy picked them up; the morning brief either filtered them on a catalyst/RSI/earnings rule or had nothing positive to trigger an entry.\n\n\u2022 4 downside moves (VRTX -5%, PODD -3%, SJM -2%, DLTR -2%) are unreachable on a long-only basket \u2014 no mechanism to express a short or pair-trade.\n\n\u2022 Most instructive miss: SNDK (+17.97%) \u2014 No confirmed catalyst for 2026-11-30: searches found no coverage of that day. Earlier-2026 SNDK rallies were memory/NAND sector moves and analyst target raises. The 85.36 close also doesn't match the ~$588 seen in March. Why we passed: Outside any active strategy's universe: SNDK is a recently spun-off, very volatile mid/large-cap NAND memory name, probably missing from the static universe lists. A +18% move would also trip gap and RSI filters even if it were included.",
+  "top_movers": [
+    {
+      "ticker": "SNDK",
+      "move_pct": 17.974,
+      "close": 85.36,
+      "in_universe_of": [],
+      "was_traded_by": [],
+      "catalyst": "No confirmed catalyst for 2026-11-30: searches found no coverage of that day. Earlier-2026 SNDK rallies were memory/NAND sector moves and analyst target raises. The 85.36 close also doesn't match the ~$588 seen in March.",
+      "miss_reason": "Outside any active strategy's universe: SNDK is a recently spun-off, very volatile mid/large-cap NAND memory name, probably missing from the static universe lists. A +18% move would also trip gap and RSI filters even if it were included.",
+      "suggestion": "Add a dynamic universe tier that admits any name with \u2265$5B market cap and \u22652\u00d7 20-day average volume. Also check whether the price feed for SNDK is stale or mis-scaled (85.36 vs ~$588 earlier in 2026) before acting on this mover.",
+      "failed": false
+    },
+    {
+      "ticker": "COHR",
+      "move_pct": 14.068,
+      "close": 223.79,
+      "in_universe_of": [],
+      "was_traded_by": [],
+      "catalyst": "No confirmed news catalyst found for 2026-11-30. The move is likely a sector-wide AI optical/photonics rally. COHR is a high-beta AI-networking name with many >5% daily moves.",
+      "miss_reason": "Outside any active strategy's universe. COHR is a mid/large-cap optical-photonics stock, now in the S&P 500, that no strategy's universe list includes. A +14% day with no pre-market signal would also have been missed by the gap filters.",
+      "suggestion": "Add a dynamic universe slot to momentum-trader. It would admit any S&P 500 name with a daily move of at least +8% on at least 2x 20-day average volume, so high-beta AI-hardware names such as COHR are scanned without a hand-picked list.",
+      "failed": false
+    },
+    {
+      "ticker": "LITE",
+      "move_pct": 7.984,
+      "close": 514.63,
+      "in_universe_of": [],
+      "was_traded_by": [],
+      "catalyst": "No confirmed catalyst for 2026-11-30. Searches found no dated news. LITE (Lumentum, optical/AI datacenter) is a 2026 AI-optics momentum name, so this is likely a sector move.",
+      "miss_reason": "Outside any active strategy's universe: LITE is a mid-cap optical-components name that no strategy lists. With no clear same-day news, a news-reactive bot would have had no trigger either.",
+      "suggestion": "Add a dynamic universe rule that admits Nasdaq/NYSE names with 20-day avg dollar volume above $100M and 60-day return above +30%, so AI-optics momentum names like LITE reach the momentum screens.",
+      "failed": false
+    },
+    {
+      "ticker": "STX",
+      "move_pct": 7.903,
+      "close": 509.66,
+      "in_universe_of": [],
+      "was_traded_by": [],
+      "catalyst": "No clear same-day catalyst found; searches returned no Nov 30 news. Likely a rebound in AI-storage/memory/hardware names, since STX closed at 509.66, well below its April record near $687.",
+      "miss_reason": "Outside any active strategy's universe: STX is a large-cap hardware/storage name that no strategy includes. With no news catalyst, a sector-driven +7.9% move would also have passed any news-reactive filter.",
+      "suggestion": "Add a large-cap AI-infrastructure basket (STX, WDC, MU, SNDK) to the momentum-trader universe, gated by a relative-strength rule such as a 20-day return above the sector median.",
+      "failed": false
+    },
+    {
+      "ticker": "MU",
+      "move_pct": 7.601,
+      "close": 646.95,
+      "in_universe_of": [],
+      "was_traded_by": [],
+      "catalyst": "No MU-specific news found for 2026-11-30. The move looks like a rally in AI memory stocks (MU, SNDK, WDC) on DRAM/NAND shortage and pricing, but I couldn't confirm that for today.",
+      "miss_reason": "Outside any active strategy's universe: MU is a mega-cap (about $646 a share) semiconductor name that no strategy lists. A sector-wide move with no stock-specific news also gives a news-reactive bot nothing to trigger on.",
+      "suggestion": "Add a 'memory/AI-semis' basket (MU, SNDK, WDC, STX) to the momentum strategy universe, gated on a \u22655% sector-average gain with volume \u22651.5\u00d7 the 20-day average.",
+      "failed": false
+    },
+    {
+      "ticker": "GNRC",
+      "move_pct": 7.442,
+      "close": 219.17,
+      "in_universe_of": [],
+      "was_traded_by": [],
+      "catalyst": "No single confirmed headline for 11/30. Likely continued re-rating of Generac as a data-center backup-power play after the Amazon supply deal (~$2.4B, warrants tied to up to $8B) and analyst target raises.",
+      "miss_reason": "Outside any active strategy's universe. GNRC is a mid-cap industrial/electrical-equipment name that no strategy lists. The move was a theme-driven drift with no discrete same-day catalyst for a news-reactive filter to catch.",
+      "suggestion": "Add a dynamic 'top-gainers' universe extension to momentum-trader. Admit any US name with a \u2265+5% close, \u22651.5\u00d7 avg volume and market cap above ~$5B, so mid-cap AI-power names are scanned even when they aren't in the static list.",
+      "failed": false
+    },
+    {
+      "ticker": "VRTX",
+      "move_pct": -5.238,
+      "close": 534.57,
+      "in_universe_of": [],
+      "was_traded_by": [],
+      "catalyst": "No confirmed same-day catalyst found for the -5.2% drop. Likely continued digestion of the $10B Crinetics deal and its debt financing, or a sector or biotech sell-off.",
+      "miss_reason": "Outside any active strategy's universe: VRTX is a ~$135B large-cap biotech, and no strategy's universe includes it. With no clear news gap, a news-reactive or momentum filter would have had nothing to trigger on.",
+      "suggestion": "Add large-cap healthcare/biotech names such as VRTX to the mean-reversion universe, gated on a \u22654% single-day drop on no earnings or FDA event. The strategy could then buy these dips, since the bot can't short.",
+      "failed": false
+    },
+    {
+      "ticker": "PODD",
+      "move_pct": -2.649,
+      "close": 138.9,
+      "in_universe_of": [],
+      "was_traded_by": [],
+      "catalyst": "No obvious news catalyst found for 11/30. PODD is in a prolonged downtrend after 2026 safety issues, a securities class action and price-target cuts, and the -2.65% looks like continued drift.",
+      "miss_reason": "Outside any active strategy's universe: PODD is a mid-cap medtech/diabetes-device name that no strategy includes. The -2.65% is a modest, news-less drift, so a gap or volume trigger would not have fired anyway.",
+      "suggestion": "No actionable change. If wanted, add mid-cap healthcare (e.g. S&P 400 medtech) to the mean-reversion universe, but a -2.65% drift with no catalyst is not worth widening the universe for.",
+      "failed": false
+    },
+    {
+      "ticker": "SJM",
+      "move_pct": -2.46,
+      "close": 126.86,
+      "in_universe_of": [],
+      "was_traded_by": [],
+      "catalyst": "no obvious news catalyst found for 2026-11-30 \u2014 likely a sector-wide move in packaged food/staples rather than a company-specific event.",
+      "miss_reason": "Outside any active strategy's universe: SJM is a mid-cap consumer-staples packaged-food name that no strategy includes. A -2.5% drift on no news also wouldn't trip gap or volume-spike filters.",
+      "suggestion": "Add a low-weight defensive-staples basket (SJM, GIS, CPB, KHC) to the mean-reversion universe, and trigger on sector-relative drops of at least 2% against XLP.",
+      "failed": false
+    },
+    {
+      "ticker": "DLTR",
+      "move_pct": -2.418,
+      "close": 148.53,
+      "in_universe_of": [],
+      "was_traded_by": [],
+      "catalyst": "no obvious news catalyst \u2014 searches found no DLTR-specific news for 2026-11-30. Likely a technical or sector move (discount retail giving back gains) after the post-Thanksgiving week.",
+      "miss_reason": "Outside any active strategy's universe: DLTR is a mid/large-cap discount retailer that no strategy's universe includes. A -2.4% drift with no catalyst would also likely fail a news-reactive trigger and a mean-reversion threshold.",
+      "suggestion": "Consider adding consumer-defensive/discount retail (DLTR, DG, FIVE) to the mean-reversion universe, with an entry only at a deeper oversold level (e.g. RSI(2) < 10) so a routine -2% drift doesn't trigger it.",
+      "failed": false
+    }
+  ],
+  "generated_at": "2026-11-30T20:32:02.018769+00:00"
+}
