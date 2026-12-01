@@ -1,0 +1,122 @@
+{
+  "date": "2026-12-01",
+  "region": "us",
+  "universes_checked": [
+    "sp500"
+  ],
+  "n_tickers_checked": 503,
+  "summary": "Held 0 of today's 10 biggest US movers.\n\n\u2022 6 upside misses \u2014 PANW +12%, WDC +10%, STX +10%, CRWD +8%, COHR +8%. These cleared the universe screen but no strategy picked them up; the morning brief either filtered them on a catalyst/RSI/earnings rule or had nothing positive to trigger an entry.\n\n\u2022 4 downside moves (LULU -6%, LVS -5%, CDW -5%, HPQ -4%) are unreachable on a long-only basket \u2014 no mechanism to express a short or pair-trade.\n\n\u2022 Most instructive miss: PANW (+11.58%) \u2014 Cybersecurity rally on an unverified X rumor that an AI lab broke RSA-2048 encryption. PANW, CRWD, ZS and NET jumped ~8-12%, with no company-specific news. Reports date the surge to Nov 30, so the +11.58% may be a date-offset artifact. Why we passed: Outside any active strategy's universe: PANW is a ~$130B large-cap cybersecurity name that no strategy includes. The rumor-driven sector gap-up also gave no earnings or filing signal for a news-reactive filter to catch.",
+  "top_movers": [
+    {
+      "ticker": "PANW",
+      "move_pct": 11.583,
+      "close": 409.24,
+      "in_universe_of": [],
+      "was_traded_by": [],
+      "catalyst": "Cybersecurity rally on an unverified X rumor that an AI lab broke RSA-2048 encryption. PANW, CRWD, ZS and NET jumped ~8-12%, with no company-specific news. Reports date the surge to Nov 30, so the +11.58% may be a date-offset artifact.",
+      "miss_reason": "Outside any active strategy's universe: PANW is a ~$130B large-cap cybersecurity name that no strategy includes. The rumor-driven sector gap-up also gave no earnings or filing signal for a news-reactive filter to catch.",
+      "suggestion": "Add a sector-breadth trigger to the universe builder: admit any large-cap whose peer basket (CRWD, ZS, NET, PANW) gaps \u2265+5% together on \u22652x average volume. Also check the mover feed's date alignment, since PANW's close doesn't match the +10% day reported for Nov 30.",
+      "failed": false
+    },
+    {
+      "ticker": "WDC",
+      "move_pct": 10.244,
+      "close": 322.035,
+      "in_universe_of": [],
+      "was_traded_by": [],
+      "catalyst": "Sector-wide AI memory/storage rebound (WDC, STX, SNDK, MU) after a November selloff, helped by a UBS-conference demand read and a KB Securities note. No WDC-specific news found.",
+      "miss_reason": "Outside any active strategy's universe. WDC is a large-cap storage/semis name (~$320/share), and no strategy includes it. The move was a sector-momentum rebound with no discrete catalyst, and it had already gapped up the prior session (+8%).",
+      "suggestion": "Add AI-hardware names (WDC, STX, SNDK, MU) to the momentum-trader universe. Add a sector-breadth trigger that admits a name when \u22653 peers are up \u22655% with volume \u22651.5\u00d7 the 20-day average.",
+      "failed": false
+    },
+    {
+      "ticker": "STX",
+      "move_pct": 9.691,
+      "close": 559.05,
+      "in_universe_of": [],
+      "was_traded_by": [],
+      "catalyst": "No confirmed company-specific catalyst found for 2026-12-01. Searches returned no same-day coverage. The move is likely part of the AI-storage/memory hardware rally that has driven STX since early 2026.",
+      "miss_reason": "Outside any active strategy's universe. STX is a large-cap, high-priced (~$559) hardware/storage name that no strategy covers. After a long run-up it is probably extended, so RSI or extension filters would also have blocked it.",
+      "suggestion": "Add a sector-momentum universe expansion: include names in the AI-infrastructure storage/memory group (STX, WDC, MU, SNDK) when the group's 20-day relative strength ranks in the top decile. Cap RSI(14) at ~80 for entry.",
+      "failed": false
+    },
+    {
+      "ticker": "CRWD",
+      "move_pct": 8.356,
+      "close": 235.35,
+      "in_universe_of": [],
+      "was_traded_by": [],
+      "catalyst": "No confirmed driver found. The +8.4% move came during the session, before CRWD's FQ3'27 earnings, which were due after the close on 2026-12-01. Likely an earnings run-up, with possible cybersecurity sector strength.",
+      "miss_reason": "Outside any active strategy's universe: CRWD is a large-cap cybersecurity software name that no strategy includes. The move was probably a pre-earnings run-up, which momentum and gap filters would not catch, and earnings-gate rules would likely block entry in any case.",
+      "suggestion": "Add large-cap software/cybersecurity names such as CRWD to the momentum universe. Also add an earnings-proximity rule: allow entry on a \u2265+5% intraday move with \u22651.5\u00d7 average volume, and cap size at 50% when earnings are due within 1 day.",
+      "failed": false
+    },
+    {
+      "ticker": "COHR",
+      "move_pct": 8.191,
+      "close": 242.12,
+      "in_universe_of": [],
+      "was_traded_by": [],
+      "catalyst": "Sector-wide rebound in AI optical names (Coherent, Lumentum, AAOI) ahead of Marvell earnings and its pending $115B Lumentum deal, with a $2B buyback in support. No company-specific news found.",
+      "miss_reason": "Outside any active strategy's universe: COHR is a mid/large-cap optical-component name that no strategy covers. The move was a sector-rotation rebound with no discrete catalyst, which a news-reactive filter would also have skipped.",
+      "suggestion": "Add an AI-optical/semis-hardware basket (COHR, LITE, AAOI, CIEN) to the momentum-trader universe, gated on sector breadth, e.g. \u226515 of 21 optical-industry constituents up on the prior day.",
+      "failed": false
+    },
+    {
+      "ticker": "MU",
+      "move_pct": 7.676,
+      "close": 696.6104,
+      "in_universe_of": [],
+      "was_traded_by": [],
+      "catalyst": "No confirmed same-day news found; likely continued AI-memory (HBM/DRAM shortage) momentum alongside a broad risk-on tape that lifted semis.",
+      "miss_reason": "Outside any active strategy's universe: MU is a large-cap semiconductor name (~$700/share) that no strategy includes. With no discrete catalyst, a news-reactive bot would also have had no trigger.",
+      "suggestion": "Add MU and similar high-priced AI-memory names (SNDK, WDC, STX) to the momentum universe, and check that any per-share price cap or position-sizing rule doesn't exclude ~$700 stocks.",
+      "failed": false
+    },
+    {
+      "ticker": "LULU",
+      "move_pct": -5.62,
+      "close": 101.94,
+      "in_universe_of": [],
+      "was_traded_by": [],
+      "catalyst": "No obvious news catalyst found for 2026-12-01. Searches turned up no dated item for the day, so this is likely a retail/consumer-discretionary or technical move, not a company-specific event.",
+      "miss_reason": "Outside any active strategy's universe: LULU is a mid/large-cap specialty apparel retailer, and no strategy's universe includes it. With no earnings or news gap, a news-reactive or gap-based trigger also had nothing to fire on. A -5.6% drift also wouldn't pass a momentum entry filter.",
+      "suggestion": "Add consumer-discretionary/apparel retail names such as LULU to the mean-reversion universe, gated on a one-day drop of at least 5% with no earnings in the prior 3 days, so no-news selloffs can be bought.",
+      "failed": false
+    },
+    {
+      "ticker": "LVS",
+      "move_pct": -5.286,
+      "close": 38.975,
+      "in_universe_of": [],
+      "was_traded_by": [],
+      "catalyst": "No confirmed same-day news found; the -5.3% drop is likely Macau/gaming-sector weakness (soft Macau growth expectations, possibly tied to Dec 1 monthly GGR commentary), not a stock-specific event.",
+      "miss_reason": "Outside any active strategy's universe: LVS is a large-cap casino/leisure name with big Macau exposure and sits in no strategy's universe. The move also looks sector-driven, not a gap or earnings catalyst that a filter would catch.",
+      "suggestion": "Add a 'macau_gaming' sector basket (LVS, WYNN, MGM) to the mean-reversion universe, gated on a sector-wide drop of 4% or more with no company-specific news. Otherwise accept as a no-op, since the bot is long-only and can't short.",
+      "failed": false
+    },
+    {
+      "ticker": "CDW",
+      "move_pct": -4.634,
+      "close": 170.8,
+      "in_universe_of": [],
+      "was_traded_by": [],
+      "catalyst": "No obvious news catalyst found for 2026-12-01; no dated CDW news turned up. The likely driver is a sector move, such as enterprise IT or software/AI-related selling, after a weak 2026 (down about 25% year to date).",
+      "miss_reason": "Outside any active strategy's universe. CDW is a mid-cap IT reseller/distributor that no strategy lists. With no gap or earnings catalyst, a -4.6% drift day also wouldn't trip momentum or news-reactive triggers. The bot is probably long-only, so a decliner offers nothing to buy.",
+      "suggestion": "Add mid-cap tech distributors and resellers (CDW, CNXC, SNX) to the mean-reversion universe. Flag names that fall 4% or more on no news with volume at or above 1.5x average, as candidates for next-day oversold-bounce entries.",
+      "failed": false
+    },
+    {
+      "ticker": "HPQ",
+      "move_pct": -4.479,
+      "close": 30.71,
+      "in_universe_of": [],
+      "was_traded_by": [],
+      "catalyst": "No confirmed same-day news found. The drop likely reflects the ongoing memory-cost squeeze on PC makers (RAM about 35% of build cost, weak PC shipments), probably a sector-wide move.",
+      "miss_reason": "Outside any active strategy's universe: HPQ is a mid-cap hardware name (about $30 share price) that no strategy lists. With no identifiable catalyst, a news-reactive bot had no trigger, and a -4.5% drift is too mild for gap or momentum filters.",
+      "suggestion": "Add a PC-hardware/memory-cost basket (HPQ, DELL, and similar names) to the mean-reversion universe, gated on a sector-wide drop of at least 3% across 3 or more names, rather than relying on single-name news triggers.",
+      "failed": false
+    }
+  ],
+  "generated_at": "2026-12-01T20:32:09.705222+00:00"
+}
