@@ -1,0 +1,122 @@
+{
+  "date": "2026-12-01",
+  "region": "uk-eu",
+  "universes_checked": [
+    "uk_eu_blue_chips"
+  ],
+  "n_tickers_checked": 203,
+  "summary": "Held 0 of today's 10 biggest UK/EU movers.\n\n\u2022 6 upside misses \u2014 PCT.L +4%, STMPA.PA +4%, HLMA.L +3%, ENR.DE +3%, SMT.L +3%. These cleared the universe screen but no strategy picked them up; the morning brief either filtered them on a catalyst/RSI/earnings rule or had nothing positive to trigger an entry.\n\n\u2022 4 downside moves (BTRW.L -5%, MTX.DE -5%, STLAP.PA -5%, KER.PA -3%) are unreachable on a long-only basket \u2014 no mechanism to express a short or pair-trade.\n\n\u2022 Most instructive miss: BTRW.L (-5.28%) \u2014 No confirmed same-day news found. BTRW.L is Barratt Redrow, and the -5.3% drop fits a UK housebuilder sector sell-off on rates, mortgage and affordability worries amid a 2026 profit-warning and margin-pressure backdrop. Why we passed: Outside any active strategy's universe. It is a mid/large-cap LSE housebuilder that no uk-eu strategy covers. The drop also looks like a sector or macro move with no stock-specific gap or catalyst, so news-reactive filters had nothing to trigger on.",
+  "top_movers": [
+    {
+      "ticker": "PCT.L",
+      "move_pct": 4.215,
+      "close": 5.5755,
+      "in_universe_of": [],
+      "was_traded_by": [],
+      "catalyst": "No company-specific news found for 2026-12-01. PCT.L is Polar Capital Technology Trust, a tech/AI investment trust, so the +4.2% was probably a tech-sector or AI-beta rally lifting its NAV.",
+      "miss_reason": "Outside any active strategy's universe: PCT.L is a mid/large-cap UK-listed investment trust (FTSE 100 constituent), not an operating company. Trusts are likely excluded by single-stock universe filters, and the move had no stock-specific catalyst to trigger news-reactive logic.",
+      "suggestion": "Add a small 'sector_proxy_trusts' bucket (PCT.L, etc.) to the momentum universe, gated on a Nasdaq-100 +1.5% day, so tech-beta rallies can be expressed in the UK/EU session. This is optional, since the signal is only a derivative of US tech moves.",
+      "failed": false
+    },
+    {
+      "ticker": "STMPA.PA",
+      "move_pct": 3.594,
+      "close": 38.485,
+      "in_universe_of": [],
+      "was_traded_by": [],
+      "catalyst": "No company-specific news found for 2026-12-01; the +3.6% looks like a sector move in European semiconductors on continued AI-chip optimism, not a confirmed driver.",
+      "miss_reason": "Outside any active strategy's universe: STMPA.PA is a Paris-listed large-cap European semiconductor stock that no strategy covers. A +3.6% sector-beta move with no catalyst would also be too small for a gap or news trigger.",
+      "suggestion": "Add large-cap Euronext Paris/Milan semis (STMPA.PA, IFX.DE, ASML.AS) to the momentum universe as one sector basket. Enter only when the basket's median day move is \u2265 +2% and its volume is \u2265 1.2\u00d7 the 20-day average.",
+      "failed": false
+    },
+    {
+      "ticker": "HLMA.L",
+      "move_pct": 3.078,
+      "close": 35.5,
+      "in_universe_of": [],
+      "was_traded_by": [],
+      "catalyst": "No obvious news catalyst found for 2026-12-01 \u2014 likely a technical or sector-wide move. Halma's last dated items were the April Surgistar deal and an August PDMR notice.",
+      "miss_reason": "Outside any active strategy's universe. Halma is a FTSE 100 mid/large-cap industrial-tech name, and no strategy's universe covers it. A +3% move with no news also gives a news-reactive strategy nothing to trigger on.",
+      "suggestion": "Add FTSE 100 constituents to the momentum-trader universe, and keep its existing gap and volume filters, such as the \u22651.5\u00d7 average volume floor, so that non-catalyst sector rotations like this one still need confirmation.",
+      "failed": false
+    },
+    {
+      "ticker": "ENR.DE",
+      "move_pct": 2.735,
+      "close": 122.44,
+      "in_universe_of": [],
+      "was_traded_by": [],
+      "catalyst": "No obvious same-day news catalyst found. Likely a rebound or sector move in AI/power-grid names, with support from the \u20ac9bn buyback extension announced in November.",
+      "miss_reason": "Outside any active strategy's universe: ENR.DE is a large-cap German industrial and energy-equipment name, and no strategy's universe includes it. A +2.73% move without a catalyst would also fall below typical gap or momentum trigger thresholds.",
+      "suggestion": "Add large-cap DAX/Xetra energy-infrastructure names such as ENR.DE to the momentum universe, gated by a relative-strength rule (for example, a 20-day return above the sector median) instead of a gap-up trigger.",
+      "failed": false
+    },
+    {
+      "ticker": "SMT.L",
+      "move_pct": 2.664,
+      "close": 14.989,
+      "in_universe_of": [],
+      "was_traded_by": [],
+      "catalyst": "No obvious news catalyst found for 2026-12-01. SMT is a growth-heavy investment trust (Anthropic/SpaceX/AI holdings), so +2.66% is likely a tech/AI sentiment move or a private-holding valuation re-rating.",
+      "miss_reason": "Outside any active strategy's universe: SMT.L is a UK-listed investment trust (closed-end fund), not an operating company, so equity-screen universes likely exclude it. A +2.66% move is also modest and gap-free, so it would probably fail momentum and news filters anyway.",
+      "suggestion": "No actionable change. If wanted, add SMT.L to the uk-eu momentum universe as a high-beta growth proxy, with a discount-to-NAV filter (e.g. skip if discount is under 5%). One day's +2.66% isn't enough to justify it.",
+      "failed": false
+    },
+    {
+      "ticker": "SU.PA",
+      "move_pct": 2.52,
+      "close": 225.75,
+      "in_universe_of": [],
+      "was_traded_by": [],
+      "catalyst": "No obvious news catalyst found for 2026-12-01. Likely a rebound or sector move in European electrical/AI-infrastructure names. SU.PA closed 225.75, well below its June all-time high of about 288.8.",
+      "miss_reason": "Outside any active strategy's universe: SU.PA is a large-cap French industrial (electrical equipment / data-center power) listed on Euronext Paris. A +2.5% move on no news is also too small for gap-up or news-reactive triggers, and it is probably still in a downtrend, so momentum filters would reject it.",
+      "suggestion": "Add large-cap Euronext Paris industrials such as SU.PA to the uk-eu momentum universe. Gate entries on a close above the 20-day MA with volume \u22651.2\u00d7 the 20-day average, so rebounds off a drawdown count only once the trend has turned.",
+      "failed": false
+    },
+    {
+      "ticker": "BTRW.L",
+      "move_pct": -5.277,
+      "close": 2.944,
+      "in_universe_of": [],
+      "was_traded_by": [],
+      "catalyst": "No confirmed same-day news found. BTRW.L is Barratt Redrow, and the -5.3% drop fits a UK housebuilder sector sell-off on rates, mortgage and affordability worries amid a 2026 profit-warning and margin-pressure backdrop.",
+      "miss_reason": "Outside any active strategy's universe. It is a mid/large-cap LSE housebuilder that no uk-eu strategy covers. The drop also looks like a sector or macro move with no stock-specific gap or catalyst, so news-reactive filters had nothing to trigger on.",
+      "suggestion": "(no actionable change) A long-only bot gains little from this. Optionally add LSE housebuilders (BTRW.L, PSN.L, TW.L) to the mean-reversion universe, gated on a sector-wide drop of 4% or more plus an RSI(2) oversold reading.",
+      "failed": false
+    },
+    {
+      "ticker": "MTX.DE",
+      "move_pct": -4.747,
+      "close": 337.1,
+      "in_universe_of": [],
+      "was_traded_by": [],
+      "catalyst": "No confirmed same-day news found. Likely a reaction to MTU's late-Nov capital markets/guidance update or a CFO change, or an aerospace sector move. Unverified.",
+      "miss_reason": "Outside any active strategy's universe: MTX.DE is a German MDAX/DAX-tier aero-engine mid/large cap that no strategy covers. It was also a guidance-driven drop, and a long-only momentum or mean-reversion bot wouldn't take a fresh gap-down.",
+      "suggestion": "Add a European aerospace/defence sub-universe, with MTX.DE, AIR.PA and RR.L, to the mean-reversion strategy's universe. Gate entries on a \u22654% drop with no earnings or guidance flag, and require RSI<35.",
+      "failed": false
+    },
+    {
+      "ticker": "STLAP.PA",
+      "move_pct": -4.679,
+      "close": 3.4125,
+      "in_universe_of": [],
+      "was_traded_by": [],
+      "catalyst": "No obvious news catalyst for 2026-12-01 found; likely continuation of Stellantis' 2026 slide (Canada labor dispute, weak US/EU sales, EV charges) or a sector-wide autos move.",
+      "miss_reason": "Outside any active strategy's universe: STLAP.PA is a Euronext Paris large-cap auto stock, and no strategy's universe covers it. A -4.7% drift with no fresh headline also wouldn't trip a gap or news-reactive trigger, and the bot can't short.",
+      "suggestion": "Add a liquid EU large-cap list (STOXX 600 autos, including STLAP.PA) to the mean-reversion universe, gated by a \u2265-4% 1-day drop with volume \u22651.5\u00d7 the 20-day average. Skip it for long-only momentum, since the trend is down.",
+      "failed": false
+    },
+    {
+      "ticker": "KER.PA",
+      "move_pct": -3.208,
+      "close": 173.16,
+      "in_universe_of": [],
+      "was_traded_by": [],
+      "catalyst": "No obvious news catalyst found for 2026-12-01. Likely a luxury-sector or Gucci-sentiment move, since Kering has been in a long slide (about \u20ac254 in April 2026 to 173 now).",
+      "miss_reason": "Outside any active strategy's universe: KER.PA is a large-cap Euronext Paris luxury name that no strategy covers. A -3.2% drift with no earnings or M&A gap would also fail typical gap-size and volume-spike filters.",
+      "suggestion": "Add a EU luxury basket (KER.PA, MC.PA, RMS.PA) to the mean-reversion universe, with a sector-relative filter (name down \u22653% while basket is down <1.5%). Alternatively, accept this as a no-op, since the bot can't short.",
+      "failed": false
+    }
+  ],
+  "generated_at": "2026-12-01T16:02:47.513127+00:00"
+}
