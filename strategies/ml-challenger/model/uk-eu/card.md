@@ -1,6 +1,6 @@
 # Model card — ml-challenger · uk-eu (LightGBM, 5-class)
 
-*Generated 2026-07-30T19:58:13+00:00 by `python -m trading_bot.ml.train --region uk-eu` · seed 42 · data snapshot `b9d68a5efc4126fa`*
+*Generated 2026-12-01T23:02:14+00:00 by `python -m trading_bot.ml.train --region uk-eu` · seed 42 · data snapshot `ab9e13b037a39a80`*
 
 Gradient-boosted trees predicting the same 5-class next-session
 open→close vocabulary the LLM strategies are graded on, trained on
@@ -11,8 +11,8 @@ sample.
 
 ## Data
 
-- Snapshot: `state/ml/train.db` — this region's slice: 370,840 bars, 466 tickers, 2023-06-06 → 2026-07-29
-- Training frame: **341,443 rows** × 466 tickers × 744 feature dates (2023-08-31 → 2026-07-28)
+- Snapshot: `state/ml/train.db` — this region's slice: 369,929 bars, 465 tickers, 2023-10-09 → 2026-11-30
+- Training frame: **340,595 rows** × 465 tickers × 743 feature dates (2024-01-08 → 2026-11-27)
 - Universe: (FTSE 350 + DAX + CAC + AEX + UCITS ETFs) ∩ t212_isa_uk_eu (~470 UK/EU names)
 - Prices are unadjusted (auto_adjust=False), matching what tools.history writes
   into the runtime store the model is served from
@@ -28,17 +28,17 @@ downstream hit-rate comparison against the graded `actual_class` vocabulary.
 
 | class | support | share |
 |---|---|---|
-| strong_down | 6,859 | 2.0% |
-| mild_down | 66,674 | 19.5% |
-| flat | 193,444 | 56.7% |
-| mild_up | 67,751 | 19.8% |
-| strong_up | 6,715 | 2.0% |
+| strong_down | 7,067 | 2.1% |
+| mild_down | 67,824 | 19.9% |
+| flat | 191,418 | 56.2% |
+| mild_up | 67,554 | 19.8% |
+| strong_up | 6,732 | 2.0% |
 
 Class imbalance is why training uses balanced class weights and this card
 never quotes raw accuracy — predict-always-flat scores deceptively well.
 
 Class midpoints (within-class mean returns, fitted on the first training
-block only and frozen): strong_down=-5.6, mild_down=-1.903, flat=0.017, mild_up=1.879, strong_up=5.724
+block only and frozen): strong_down=-5.588, mild_down=-1.892, flat=0.015, mild_up=1.863, strong_up=5.734
 `predicted_return_pct = Σ_c p_c · m_c` — the continuous score `metrics.py`
 computes IC on; `predicted_class` = argmax; `conviction` = max probability.
 
@@ -81,7 +81,7 @@ train ──────────────────┤purge 1│ embarg
 ```
 
 Grid: 3 learning rates × 2 depths, selected on pooled OOS log-loss
-(winner: lr=0.1, depth=6, 1258 rounds). The label is intraday so labels never
+(winner: lr=0.1, depth=6, 1298 rounds). The label is intraday so labels never
 overlap across days; purge+embargo are kept anyway — 21/63-day rolling
 features decay slowly, so adjacent-day rows are heavily correlated.
 
@@ -94,29 +94,28 @@ unordered block combinations).
 
 | fold | train through | validation | n | log-loss | pooled IC | mean daily IC |
 |---|---|---|---|---|---|---|
-| 0 | 2025-06-25 | 2025-07-04 → 2025-08-01 | 9,764 | 1.1335 | 0.0122 | 0.0099 |
-| 1 | 2025-07-24 | 2025-08-04 → 2025-09-01 | 9,403 | 1.1413 | 0.0387 | 0.0174 |
-| 2 | 2025-08-22 | 2025-09-02 → 2025-09-30 | 9,765 | 1.1422 | 0.0166 | 0.0077 |
-| 3 | 2025-09-22 | 2025-10-01 → 2025-10-29 | 9,746 | 1.1493 | 0.0061 | 0.0129 |
-| 4 | 2025-10-21 | 2025-10-30 → 2025-11-27 | 9,786 | 1.2382 | -0.0326 | 0.0082 |
-| 5 | 2025-11-19 | 2025-11-28 → 2025-12-30 | 9,708 | 1.1149 | 0.0295 | 0.0205 |
-| 6 | 2025-12-18 | 2025-12-31 → 2026-01-29 | 9,747 | 1.1654 | 0.0147 | 0.014 |
-| 7 | 2026-01-21 | 2026-01-30 → 2026-02-27 | 9,785 | 1.3075 | 0.0019 | 0.0291 |
-| 8 | 2026-02-19 | 2026-03-02 → 2026-03-30 | 9,772 | 1.6083 | 0.0525 | 0.0055 |
-| 9 | 2026-03-20 | 2026-03-31 → 2026-04-30 | 9,785 | 1.3637 | -0.0369 | -0.0232 |
-| 10 | 2026-04-22 | 2026-05-01 → 2026-05-29 | 8,957 | 1.3283 | 0.0041 | -0.0082 |
-| 11 | 2026-05-21 | 2026-06-01 → 2026-06-29 | 9,786 | 1.2872 | -0.0033 | -0.0201 |
-| 12 | 2026-06-19 | 2026-06-30 → 2026-07-28 | 9,785 | 1.2784 | -0.0154 | -0.0174 |
+| 0 | 2025-10-27 | 2025-11-05 → 2025-12-03 | 9,765 | 1.2409 | -0.008 | 0.0237 |
+| 1 | 2025-11-25 | 2025-12-04 → 2026-01-06 | 9,648 | 1.1312 | 0.0262 | 0.0207 |
+| 2 | 2025-12-24 | 2026-01-07 → 2026-02-04 | 9,765 | 1.2135 | 0.0058 | 0.0183 |
+| 3 | 2026-01-27 | 2026-02-05 → 2026-03-05 | 9,764 | 1.3226 | 0.0306 | 0.0307 |
+| 4 | 2026-02-25 | 2026-03-06 → 2026-04-07 | 9,751 | 1.6114 | 0.0274 | -0.0112 |
+| 5 | 2026-03-26 | 2026-04-08 → 2026-05-06 | 9,299 | 1.3632 | -0.0472 | -0.0249 |
+| 6 | 2026-04-28 | 2026-05-07 → 2026-06-04 | 9,403 | 1.3302 | 0.0085 | 0.0068 |
+| 7 | 2026-05-27 | 2026-06-05 → 2026-07-03 | 9,765 | 1.2824 | 0.0104 | -0.0149 |
+| 8 | 2026-06-25 | 2026-07-06 → 2026-08-03 | 9,763 | 1.3027 | -0.0186 | -0.0076 |
+| 9 | 2026-07-24 | 2026-08-04 → 2026-09-01 | 9,403 | 1.19 | 0.0184 | 0.0076 |
+| 10 | 2026-08-24 | 2026-09-02 → 2026-09-30 | 9,765 | 1.2199 | -0.0224 | -0.0043 |
+| 11 | 2026-09-22 | 2026-10-01 → 2026-10-29 | 9,765 | 1.2006 | 0.037 | 0.0384 |
+| 12 | 2026-10-21 | 2026-10-30 → 2026-11-27 | 9,765 | 1.3131 | 0.004 | -0.0103 |
 
 ## Results vs baselines (pooled out-of-sample)
 
 | model | n | log-loss | pooled IC | mean daily IC (t-stat) | decile spread | non-flat hit rate |
 |---|---|---|---|---|---|---|
-| **LightGBM challenger** | 125,789 | 1.2506 | 0.0031 | 0.0043 (1.19) | 0 | 0.489 |
-| Logistic (same features) | 125,789 | 1.486 | 0.0062 | -0.0001 (-0.01) | 0.182 | 0.492 |
-| MLP (PyTorch, v2 preview) | 125,789 | 1.4566 | 0.0151 | 0.0035 (0.6) | 0.277 | 0.494 |
-| Yesterday's-sign momentum | 125,789 | — | 0.0157 | 0.0246 (4.08) | 0.134 | — |
-| Uniform prior | 125,789 | 1.6094 | — | — | — | — |
+| **LightGBM challenger** | 125,621 | 1.2863 | 0.0039 | 0.0056 (1.43) | 0.053 | 0.49 |
+| Logistic (same features) | 125,621 | 1.5157 | 0.0021 | 0.0059 (0.85) | 0.161 | 0.489 |
+| Yesterday's-sign momentum | 125,621 | — | 0.0215 | 0.0315 (4.63) | 0.162 | — |
+| Uniform prior | 125,621 | 1.6094 | — | — | — | — |
 | control-rule-based (live record) | 111 | — | — | — | — | 0.081 |
 
 control-rule-based is the deactivated (2026-06-07) rule baseline. It predates
@@ -127,12 +126,11 @@ so compare it on hit rate and the toy portfolio, not on ranking metrics.
 
 | baseline | baseline pooled IC | challenger pooled IC | verdict |
 |---|---|---|---|
-| Yesterday's-sign momentum | 0.0157 | 0.0031 | **LOSES** |
-| Logistic (same features) | 0.0062 | 0.0031 | **LOSES** |
-| MLP (PyTorch, v2 preview) | 0.0151 | 0.0031 | **LOSES** |
-| Uniform prior (log-loss basis) | — | 0.0031 | beats |
+| Yesterday's-sign momentum | 0.0215 | 0.0039 | **LOSES** |
+| Logistic (same features) | 0.0021 | 0.0039 | beats |
+| Uniform prior (log-loss basis) | — | 0.0039 | beats |
 
-**Verdict: FAILS the design gate** — the challenger loses to Yesterday's-sign momentum, Logistic (same features), MLP (PyTorch, v2 preview) on pooled OOS IC. It ships at shadow tier anyway,
+**Verdict: FAILS the design gate** — the challenger loses to Yesterday's-sign momentum on pooled OOS IC. It ships at shadow tier anyway,
 stated here rather than buried, because: (1) shadow risks nothing and the
 forward run on live grading — not this backtest — is the decisive test;
 (2) the challenger's advantages are on other axes (log-loss, calibration,
@@ -142,16 +140,16 @@ forward record confirms the loss, the sleeve gets pulled.
 
 ## Significance — the evolution gate's own vocabulary
 
-- Pooled OOS rank IC: **0.0031** over 125,789 graded rows
-- Permutation noise floor (1000 shuffles, 95th pct, as `scripts/ic_noise_floor.py`): **0.005**
-- Fisher-z 95% lower bound (`PROMOTION_IC_CI_Z = 1.96`): **-0.0024**
+- Pooled OOS rank IC: **0.0039** over 125,621 graded rows
+- Permutation noise floor (1000 shuffles, 95th pct, as `scripts/ic_noise_floor.py`): **0.0047**
+- Fisher-z 95% lower bound (`PROMOTION_IC_CI_Z = 1.96`): **-0.0016**
 - The pooled IC does NOT clear the noise floor.
 
 | horizon | pooled IC | n |
 |---|---|---|
-| open(t+1)→close(t+1) | 0.0024 | 124,523 |
-| open(t+1)→close(t+2) | 0 | 122,752 |
-| open(t+1)→close(t+3) | -0.0063 | 122,325 |
+| open(t+1)→close(t+1) | 0.0034 | 124,375 |
+| open(t+1)→close(t+2) | 0.008 | 122,625 |
+| open(t+1)→close(t+3) | 0.0028 | 122,199 |
 
 ## CPCV — combinatorial purged cross-validation
 
@@ -159,7 +157,7 @@ forward record confirms the loss, the sleeve gets pulled.
 winning params (grid re-selection inside CPCV would be circular). Where simple
 walk-forward gives one pooled IC, CPCV gives a distribution:
 
-mean **0.0173** · std 0.004 · range [0.0099, 0.0222] · 1 of paths positive.
+mean **0.0132** · std 0.0036 · range [0.0073, 0.0189] · 1 of paths positive.
 
 Caveat: CPCV trains on data that postdates some validation blocks — acceptable
 for a stationary-ish feature spec, and the reason promotion still keys on the
@@ -172,9 +170,9 @@ Repo precedent: momentum-trader-vix-gated.
 
 | regime | n | days | pooled IC | mean daily IC |
 |---|---|---|---|---|
-| calm (VIX ≤ 16.4) | 41,396 | 90 | 0.0049 | 0.0134 |
-| mid (16.4 – 18.2) | 40,512 | 88 | 0.008 | -0.0025 |
-| stressed (VIX > 18.2) | 40,621 | 88 | -0.0122 | -0.0007 |
+| calm (VIX ≤ 16.4) | 41,371 | 90 | -0.0015 | 0.0103 |
+| mid (16.4 – 18.7) | 41,487 | 91 | 0.0059 | 0.0031 |
+| stressed (VIX > 18.7) | 40,438 | 87 | 0.0066 | 0.003 |
 
 ## Multi-horizon heads
 
@@ -187,14 +185,14 @@ balanced weights absorb.
 
 | horizon (sessions) | n OOS | pooled IC | mean daily IC | log-loss |
 |---|---|---|---|---|
-| 1 | 125,789 | 0.0031 | 0.0043 | 1.2506 |
-| 2 | 125,827 | -0.0064 | -0.0034 | 1.4504 |
-| 3 | 125,826 | -0.0083 | -0.0108 | 1.5196 |
-| 5 | 125,824 | -0.0082 | -0.0048 | 1.5462 |
+| 1 | 125,621 | 0.0039 | 0.0056 | 1.2863 |
+| 2 | 125,660 | 0.0029 | -0.0016 | 1.493 |
+| 3 | 125,660 | -0.0113 | -0.0176 | 1.5371 |
+| 5 | 125,660 | -0.0115 | -0.018 | 1.5556 |
 
 ## Calibration
 
-Multiclass Brier **0.6701** · argmax-confidence ECE **0.0549**.
+Multiclass Brier **0.688** · argmax-confidence ECE **0.0705**.
 LLM conviction values are famously uncalibrated; a demonstrably calibrated
 challenger is a headline result even where IC ties.
 
@@ -202,75 +200,75 @@ challenger is a headline result even where IC ties.
 
 | predicted prob | n | mean predicted | empirical freq |
 |---|---|---|---|
-| 0.0–0.1 | 104,388 | 0.017 | 0.016 |
-| 0.1–0.2 | 10,892 | 0.159 | 0.039 |
-| 0.2–0.3 | 8,223 | 0.219 | 0.058 |
-| 0.3–0.4 | 1,074 | 0.343 | 0.064 |
-| 0.4–0.5 | 566 | 0.445 | 0.065 |
-| 0.5–0.6 | 308 | 0.546 | 0.088 |
-| 0.6–0.7 | 179 | 0.647 | 0.061 |
-| 0.7–0.8 | 91 | 0.74 | 0.077 |
-| 0.8–0.9 | 51 | 0.839 | 0.157 |
+| 0.0–0.1 | 102,839 | 0.018 | 0.019 |
+| 0.1–0.2 | 12,537 | 0.16 | 0.041 |
+| 0.2–0.3 | 7,699 | 0.222 | 0.055 |
+| 0.3–0.4 | 1,200 | 0.345 | 0.083 |
+| 0.4–0.5 | 631 | 0.444 | 0.078 |
+| 0.5–0.6 | 367 | 0.544 | 0.084 |
+| 0.6–0.7 | 173 | 0.645 | 0.098 |
+| 0.7–0.8 | 91 | 0.74 | 0.099 |
+| 0.8–0.9 | 66 | 0.842 | 0.091 |
 
 </details>
 <details><summary>Reliability — mild_down</summary>
 
 | predicted prob | n | mean predicted | empirical freq |
 |---|---|---|---|
-| 0.0–0.1 | 9,474 | 0.054 | 0.098 |
-| 0.1–0.2 | 27,801 | 0.162 | 0.195 |
-| 0.2–0.3 | 41,115 | 0.244 | 0.213 |
-| 0.3–0.4 | 27,564 | 0.346 | 0.22 |
-| 0.4–0.5 | 13,251 | 0.442 | 0.225 |
-| 0.5–0.6 | 4,641 | 0.541 | 0.237 |
-| 0.6–0.7 | 1,484 | 0.641 | 0.237 |
-| 0.7–0.8 | 385 | 0.741 | 0.244 |
-| 0.8–0.9 | 71 | 0.831 | 0.282 |
+| 0.0–0.1 | 8,994 | 0.056 | 0.116 |
+| 0.1–0.2 | 27,686 | 0.162 | 0.207 |
+| 0.2–0.3 | 41,907 | 0.244 | 0.22 |
+| 0.3–0.4 | 27,295 | 0.345 | 0.229 |
+| 0.4–0.5 | 12,873 | 0.442 | 0.238 |
+| 0.5–0.6 | 4,848 | 0.541 | 0.242 |
+| 0.6–0.7 | 1,529 | 0.641 | 0.263 |
+| 0.7–0.8 | 423 | 0.737 | 0.241 |
+| 0.8–0.9 | 64 | 0.832 | 0.25 |
 
 </details>
 <details><summary>Reliability — flat</summary>
 
 | predicted prob | n | mean predicted | empirical freq |
 |---|---|---|---|
-| 0.0–0.1 | 5,406 | 0.069 | 0.31 |
-| 0.1–0.2 | 25,513 | 0.165 | 0.4 |
-| 0.2–0.3 | 27,464 | 0.246 | 0.481 |
-| 0.3–0.4 | 21,910 | 0.349 | 0.555 |
-| 0.4–0.5 | 17,220 | 0.447 | 0.616 |
-| 0.5–0.6 | 11,225 | 0.546 | 0.675 |
-| 0.6–0.7 | 6,754 | 0.646 | 0.738 |
-| 0.7–0.8 | 4,251 | 0.746 | 0.807 |
-| 0.8–0.9 | 2,835 | 0.848 | 0.864 |
-| 0.9–1.0 | 3,211 | 0.955 | 0.943 |
+| 0.0–0.1 | 6,243 | 0.069 | 0.307 |
+| 0.1–0.2 | 27,262 | 0.164 | 0.393 |
+| 0.2–0.3 | 28,697 | 0.246 | 0.475 |
+| 0.3–0.4 | 22,534 | 0.348 | 0.535 |
+| 0.4–0.5 | 16,133 | 0.446 | 0.602 |
+| 0.5–0.6 | 10,093 | 0.545 | 0.652 |
+| 0.6–0.7 | 5,873 | 0.646 | 0.717 |
+| 0.7–0.8 | 3,611 | 0.747 | 0.798 |
+| 0.8–0.9 | 2,494 | 0.848 | 0.854 |
+| 0.9–1.0 | 2,681 | 0.957 | 0.94 |
 
 </details>
 <details><summary>Reliability — mild_up</summary>
 
 | predicted prob | n | mean predicted | empirical freq |
 |---|---|---|---|
-| 0.0–0.1 | 10,002 | 0.053 | 0.1 |
-| 0.1–0.2 | 27,959 | 0.163 | 0.189 |
-| 0.2–0.3 | 42,605 | 0.244 | 0.207 |
-| 0.3–0.4 | 27,424 | 0.345 | 0.221 |
-| 0.4–0.5 | 12,105 | 0.442 | 0.231 |
-| 0.5–0.6 | 4,107 | 0.54 | 0.235 |
-| 0.6–0.7 | 1,171 | 0.64 | 0.254 |
-| 0.7–0.8 | 346 | 0.737 | 0.254 |
-| 0.8–0.9 | 65 | 0.831 | 0.169 |
+| 0.0–0.1 | 9,035 | 0.054 | 0.108 |
+| 0.1–0.2 | 27,225 | 0.163 | 0.201 |
+| 0.2–0.3 | 41,618 | 0.245 | 0.214 |
+| 0.3–0.4 | 28,161 | 0.345 | 0.219 |
+| 0.4–0.5 | 13,174 | 0.443 | 0.235 |
+| 0.5–0.6 | 4,531 | 0.54 | 0.245 |
+| 0.6–0.7 | 1,394 | 0.639 | 0.253 |
+| 0.7–0.8 | 401 | 0.738 | 0.282 |
+| 0.8–0.9 | 75 | 0.836 | 0.187 |
 
 </details>
 <details><summary>Reliability — strong_up</summary>
 
 | predicted prob | n | mean predicted | empirical freq |
 |---|---|---|---|
-| 0.0–0.1 | 105,084 | 0.015 | 0.017 |
-| 0.1–0.2 | 12,327 | 0.164 | 0.033 |
-| 0.2–0.3 | 6,374 | 0.223 | 0.057 |
-| 0.3–0.4 | 1,047 | 0.343 | 0.071 |
-| 0.4–0.5 | 510 | 0.442 | 0.076 |
-| 0.5–0.6 | 231 | 0.544 | 0.095 |
-| 0.6–0.7 | 126 | 0.646 | 0.119 |
-| 0.7–0.8 | 64 | 0.744 | 0.172 |
+| 0.0–0.1 | 102,695 | 0.017 | 0.018 |
+| 0.1–0.2 | 12,552 | 0.159 | 0.04 |
+| 0.2–0.3 | 7,857 | 0.221 | 0.055 |
+| 0.3–0.4 | 1,276 | 0.344 | 0.075 |
+| 0.4–0.5 | 614 | 0.446 | 0.07 |
+| 0.5–0.6 | 314 | 0.545 | 0.086 |
+| 0.6–0.7 | 169 | 0.642 | 0.071 |
+| 0.7–0.8 | 108 | 0.744 | 0.12 |
 
 </details>
 
@@ -278,16 +276,16 @@ challenger is a headline result even where IC ties.
 
 | class | support | predicted | precision | recall |
 |---|---|---|---|---|
-| strong_down | 2,749 | 4,083 | 0.072 | 0.107 |
-| mild_down | 25,724 | 33,865 | 0.238 | 0.313 |
-| flat | 69,340 | 54,440 | 0.678 | 0.532 |
-| mild_up | 25,301 | 28,870 | 0.237 | 0.27 |
-| strong_up | 2,675 | 4,531 | 0.062 | 0.104 |
+| strong_down | 3,086 | 5,075 | 0.071 | 0.116 |
+| mild_down | 26,997 | 33,591 | 0.245 | 0.305 |
+| flat | 66,355 | 49,902 | 0.658 | 0.495 |
+| mild_up | 26,232 | 31,909 | 0.238 | 0.29 |
+| strong_up | 2,951 | 5,144 | 0.06 | 0.105 |
 
 ## Toy top-5 long portfolio (net of costs)
 
 Equal-weight long the top-5 scores each validation day, net of 0.5% round-trip (~0.50% round-trip cost on £2,000 (stamp 0.5%)):
-mean daily net -0.6215% · hit rate 0.359 · cumulative -169.66% over 273 days · worst day -5.06%.
+mean daily net -0.604% · hit rate 0.326 · cumulative -164.9% over 273 days · worst day -5.48%.
 A sanity harness, not a backtest — no slippage, no capacity, fills at the
 label's own open. The 0.5% LSE stamp duty dominates this region's cost
 estimate — which is why the live strategy also applies a pick-time cost
@@ -301,36 +299,36 @@ TreeSHAP for trees). The signed column is the mean push toward `strong_up`.
 
 | feature | gain | mean abs SHAP | signed → strong_up |
 |---|---|---|---|
-| `parkinson_10d` | 199,723 | 0.69577 | -0.22243 |
-| `overnight_gap` | 92,644 | 0.10654 | 0.00894 |
-| `dollar_volume_pctile` | 88,987 | 0.15519 | 0.00483 |
-| `vol_21d` | 83,299 | 0.29794 | -0.11981 |
-| `ret_1d` | 80,863 | 0.12459 | -0.00403 |
-| `volume_ratio` | 80,746 | 0.12709 | 0.0005 |
-| `vol_of_vol` | 77,999 | 0.16311 | 0.04768 |
-| `vol_10d` | 77,837 | 0.17962 | 0.07922 |
-| `ret_1d_rank` | 77,347 | 0.12694 | 0.00447 |
-| `close_vs_sma63` | 76,433 | 0.12372 | 0.08168 |
-| `ret_5d` | 75,548 | 0.13368 | 0.00605 |
-| `ret_21d_z` | 73,227 | 0.15675 | -0.00693 |
-| `ret_10d` | 71,022 | 0.13101 | 0.02955 |
-| `ret_21d` | 66,583 | 0.15537 | -0.05519 |
-| `close_vs_sma10` | 64,700 | 0.11572 | 0.00273 |
-| `close_vs_sma21` | 61,608 | 0.14063 | -0.03513 |
-| `dow_tue` | 8,766 | 0.05339 | -0.0008 |
-| `dow_fri` | 8,418 | 0.05368 | 0.00032 |
-| `dow_thu` | 7,916 | 0.05586 | -0.00134 |
-| `dow_mon` | 6,882 | 0.03495 | 0.00112 |
+| `parkinson_10d` | 199,734 | 0.71097 | -0.33679 |
+| `overnight_gap` | 89,397 | 0.11202 | 0.01514 |
+| `dollar_volume_pctile` | 84,227 | 0.15453 | -0.00009 |
+| `vol_21d` | 82,090 | 0.29557 | -0.13546 |
+| `volume_ratio` | 80,852 | 0.12472 | -0.00142 |
+| `ret_1d_rank` | 80,537 | 0.13863 | -0.01949 |
+| `ret_1d` | 78,362 | 0.13183 | 0.0254 |
+| `vol_of_vol` | 77,111 | 0.15064 | 0.00874 |
+| `close_vs_sma63` | 75,736 | 0.11591 | 0.05096 |
+| `vol_10d` | 75,598 | 0.18878 | 0.06514 |
+| `ret_21d_z` | 72,813 | 0.1339 | -0.06945 |
+| `ret_10d` | 72,052 | 0.11253 | 0.02171 |
+| `ret_5d` | 70,189 | 0.12221 | 0.01103 |
+| `ret_21d` | 68,023 | 0.13377 | 0.00662 |
+| `close_vs_sma10` | 65,962 | 0.12397 | 0.03597 |
+| `close_vs_sma21` | 60,408 | 0.12203 | -0.02478 |
+| `dow_fri` | 9,698 | 0.04945 | 0.00044 |
+| `dow_tue` | 8,334 | 0.03852 | 0.00131 |
+| `dow_mon` | 7,408 | 0.03643 | 0.00225 |
+| `dow_thu` | 7,370 | 0.05506 | -0.00128 |
 
 ## Limitations
 
-- **Loses to Yesterday's-sign momentum, Logistic (same features), MLP (PyTorch, v2 preview) on pooled OOS IC** — the design's
+- **Loses to Yesterday's-sign momentum on pooled OOS IC** — the design's
   ship gate fails for this sleeve; see the Ship gate section for the
   numbers and the explicit case for running it forward anyway.
 - **Survivorship:** today's index membership applied historically omits
   delisted names and flatters the backtest slightly. The forward shadow run
   is immune — which is the argument for shadow deployment.
-- **Depth:** the snapshot spans 2023-08-31 → 2026-07-28 (~3 years — the deep-history stretch). Broader than v1's single year, still
+- **Depth:** the snapshot spans 2024-01-08 → 2026-11-27 (~3 years — the deep-history stretch). Broader than v1's single year, still
   far from a full cycle; the VIX-tercile table above is the regime lens.
   Deeper history also worsens survivorship slightly (more delistings missing).
 - **Grid selected on the same OOS folds it reports.** 6 combos — selection
@@ -345,4 +343,4 @@ python -m trading_bot.ml.data backfill --region uk-eu   # rebuild state/ml/train
 python -m trading_bot.ml.train --region uk-eu --seed 42  # card + model_h*.txt + manifest
 ```
 
-Data snapshot sha256[:16] `b9d68a5efc4126fa` · feature spec `58bd0e3b705e8d26` · LightGBM params: lr=0.1, depth=6, leaves=31, min_leaf=100, feature/bagging 0.8, balanced weights.
+Data snapshot sha256[:16] `ab9e13b037a39a80` · feature spec `58bd0e3b705e8d26` · LightGBM params: lr=0.1, depth=6, leaves=31, min_leaf=100, feature/bagging 0.8, balanced weights.
