@@ -1,0 +1,122 @@
+{
+  "date": "2026-12-02",
+  "region": "uk-eu",
+  "universes_checked": [
+    "uk_eu_blue_chips"
+  ],
+  "n_tickers_checked": 203,
+  "summary": "Held 0 of today's 10 biggest UK/EU movers.\n\n\u2022 6 upside misses \u2014 ASRNL.AS +4%, CBK.DE +3%, GLEN.L +3%, ENR.DE +3%, ANTO.L +3%. These cleared the universe screen but no strategy picked them up; the morning brief either filtered them on a catalyst/RSI/earnings rule or had nothing positive to trigger an entry.\n\n\u2022 4 downside moves (ZAL.DE -3%, RNO.PA -3%, CPG.L -2%, ORA.PA -2%) are unreachable on a long-only basket \u2014 no mechanism to express a short or pair-trade.\n\n\u2022 Most instructive miss: ASRNL.AS (+4.45%) \u2014 no obvious news catalyst \u2014 likely technical / sector move (no dated 2026-12-02 ASR-specific news found; probably a broad Dutch/European insurer rally) Why we passed: Outside any active strategy's universe: ASRNL.AS is a large-cap Dutch insurer on Euronext Amsterdam, and no strategy's universe covers it. A +4.45% move without a catalyst is also a weak signal for momentum or news-reactive filters.",
+  "top_movers": [
+    {
+      "ticker": "ASRNL.AS",
+      "move_pct": 4.452,
+      "close": 82.58,
+      "in_universe_of": [],
+      "was_traded_by": [],
+      "catalyst": "no obvious news catalyst \u2014 likely technical / sector move (no dated 2026-12-02 ASR-specific news found; probably a broad Dutch/European insurer rally)",
+      "miss_reason": "Outside any active strategy's universe: ASRNL.AS is a large-cap Dutch insurer on Euronext Amsterdam, and no strategy's universe covers it. A +4.45% move without a catalyst is also a weak signal for momentum or news-reactive filters.",
+      "suggestion": "Add a liquid-large-cap Euronext Amsterdam/Eurostoxx financials sleeve to the momentum-trader universe, gated by a \u2265+3% daily move with volume \u22651.5\u00d7 the 20-day average, so sector-driven rallies in insurers get picked up.",
+      "failed": false
+    },
+    {
+      "ticker": "CBK.DE",
+      "move_pct": 3.49,
+      "close": 33.21,
+      "in_universe_of": [],
+      "was_traded_by": [],
+      "catalyst": "No same-day news found. The move likely continues the UniCredit takeover story at Commerzbank (UniCredit near 50%, German government holding about 12%), or a broader European bank rally.",
+      "miss_reason": "Outside any active strategy's universe: Commerzbank is a large-cap German bank listed on Xetra, and no strategy includes it. A takeover-driven drift with no discrete catalyst also gives gap and volume-spike filters little to trigger on.",
+      "suggestion": "Add CBK.DE and other large-cap EU banks to the momentum universe. Also add a sector-relative-strength rule (e.g. stock +3% with the EU bank index up on the day) so it can fire without a news catalyst.",
+      "failed": false
+    },
+    {
+      "ticker": "GLEN.L",
+      "move_pct": 3.036,
+      "close": 4.8525,
+      "in_universe_of": [],
+      "was_traded_by": [],
+      "catalyst": "No confirmed same-day catalyst found. Searches returned only undated items (copper at record highs lifting miners; Orion/DFC talks on a 40% stake in Glencore's DRC copper-cobalt assets), so this is likely a copper/sector move.",
+      "miss_reason": "Outside any active strategy's universe: GLEN.L is a FTSE 100 large-cap diversified miner/commodity trader, and no strategy's universe covers UK mining or commodity-linked large caps. A sector-driven +3% move with no earnings gap also wouldn't trip a news-reactive or gap-up filter.",
+      "suggestion": "Add FTSE 100 miners (GLEN.L, AAL.L, RIO.L, ANTO.L) to the commodity strategy's universe, gated on a copper-price momentum signal (e.g. copper 5-day return > +3%), so sector-wide copper rallies are captured.",
+      "failed": false
+    },
+    {
+      "ticker": "ENR.DE",
+      "move_pct": 2.957,
+      "close": 126.06,
+      "in_universe_of": [],
+      "was_traded_by": [],
+      "catalyst": "No obvious news catalyst found for 2 Dec 2026. Searches returned nothing dated that day, so this looks like a sector or technical move, probably AI-power and grid-equipment sentiment lifting Siemens Energy.",
+      "miss_reason": "Outside any active strategy's universe. ENR.DE is a large-cap German (DAX) industrial and energy-equipment name, and no strategy's universe includes it. A +2.96% move with no catalyst is also too small for a gap or momentum trigger.",
+      "suggestion": "Add DAX/Euro Stoxx 50 large-caps such as ENR.DE to the momentum-trader universe, and flag any name with a close-to-close move of at least +2.5% on volume of at least 1.2x its 20-day average as a candidate.",
+      "failed": false
+    },
+    {
+      "ticker": "ANTO.L",
+      "move_pct": 2.677,
+      "close": 28.38,
+      "in_universe_of": [],
+      "was_traded_by": [],
+      "catalyst": "No stock-specific news found for 2026-12-02. The search surfaced nothing dated that day, so the +2.68% looks like a copper/base-metals sector move, which is unconfirmed.",
+      "miss_reason": "Outside any active strategy's universe: ANTO.L is a FTSE 100 large-cap copper miner, and no strategy's universe includes it. With no company news, a modest sector-beta move would also likely fall below momentum and news-reactive entry thresholds.",
+      "suggestion": "Add a copper-miner basket (ANTO.L, GLEN.L, RIO.L) to the commodity strategy's universe, gated by a copper-price momentum trigger such as HG=F up \u22651.5% on the day.",
+      "failed": false
+    },
+    {
+      "ticker": "MRK.DE",
+      "move_pct": 2.469,
+      "close": 153.55,
+      "in_universe_of": [],
+      "was_traded_by": [],
+      "catalyst": "No obvious news catalyst found. Searches turned up no Dec 2 Merck KGaA news (the last earnings were in November). The +2.47% move to 153.55 looks like a technical breakout or sector move, near the 52-week high of about 154.",
+      "miss_reason": "Outside any active strategy's universe. MRK.DE is a DAX large-cap pharma/life-science name, but no strategy's universe includes it. A modest +2.5% drift with no gap or volume spike would not trip momentum or news-reactive filters anyway.",
+      "suggestion": "Add DAX/Euro Stoxx 50 healthcare constituents (MRK.DE, for example) to the momentum universe, with a 52-week-high breakout trigger (close \u2265 99% of the 252-day high). This would catch non-news breakouts like this one.",
+      "failed": false
+    },
+    {
+      "ticker": "ZAL.DE",
+      "move_pct": -3.105,
+      "close": 28.71,
+      "in_universe_of": [],
+      "was_traded_by": [],
+      "catalyst": "No confirmed same-day catalyst found. Searches returned only undated items: a BaFin review of Zalando's 2025 accounts and the August guidance cut. Likely a continued post-selloff drift or sector move.",
+      "miss_reason": "Outside any active strategy's universe: Zalando is a mid-cap German consumer-discretionary stock listed on Xetra, and no strategy covers it. A -3.1% drift with no identified news also wouldn't trip a gap or volume trigger, and the bot can't short.",
+      "suggestion": "(No actionable change: a -3.1% move with no identified catalyst is a long-only bot's no-trade zone.) If wanted, add mid-cap DAX/MDAX retail to the news-reactive universe so regulatory-probe headlines (BaFin) can be screened.",
+      "failed": false
+    },
+    {
+      "ticker": "RNO.PA",
+      "move_pct": -2.777,
+      "close": 28.36,
+      "in_universe_of": [],
+      "was_traded_by": [],
+      "catalyst": "no obvious news catalyst found for 2026-12-02 \u2014 likely a sector-wide European autos move or technical weakness. Searches turned up no dated Renault-specific news.",
+      "miss_reason": "Outside any active strategy's universe: RNO.PA is a mid/large-cap Euronext Paris auto stock that no strategy covers. With no identifiable news catalyst, a -2.8% drift would also not trip a news-reactive or gap filter.",
+      "suggestion": "(no actionable change \u2014 a -2.78% move with no catalyst is within normal noise.) If European autos are wanted, add the Euronext Paris autos names to the mean-reversion universe and require a \u22653% drop on \u22651.5\u00d7 average volume.",
+      "failed": false
+    },
+    {
+      "ticker": "CPG.L",
+      "move_pct": -2.204,
+      "close": 35.49,
+      "in_universe_of": [],
+      "was_traded_by": [],
+      "catalyst": "no obvious news catalyst found for 2026-12-02 \u2014 likely sector/technical move (Compass Group, CPG.L, has recently fallen on AI-disruption worries and profit-taking, with no company-specific news found for today).",
+      "miss_reason": "Outside any active strategy's universe: CPG.L is a FTSE 100 large-cap contract caterer (consumer services), and no strategy includes it. A -2.2% drift with no catalyst or volume spike would likely fail gap and volume filters anyway.",
+      "suggestion": "(no actionable change \u2014 a -2.2% move with no catalyst is within normal noise; adding FTSE 100 names to the universe would only matter if the bot gains short capability.)",
+      "failed": false
+    },
+    {
+      "ticker": "ORA.PA",
+      "move_pct": -1.992,
+      "close": 15.01,
+      "in_universe_of": [],
+      "was_traded_by": [],
+      "catalyst": "No obvious news catalyst found for 2 Dec 2026. The -1.99% looks like a technical or sector move, with French telecom/defensive names drifting lower and no Orange-specific headline in search.",
+      "miss_reason": "Outside any active strategy's universe: Orange is a large-cap, low-beta French telecom, and no strategy's universe includes it. A ~2% drop with no news or volume spike would also fail typical momentum, gap and news-reactive filters.",
+      "suggestion": "No actionable change. A 2% no-news drift in a defensive large-cap isn't worth widening the universe for. If wanted, add a EU-telecom/defensives basket to mean-reversion with an RSI(2) < 10 entry.",
+      "failed": false
+    }
+  ],
+  "generated_at": "2026-12-02T16:02:25.185552+00:00"
+}
