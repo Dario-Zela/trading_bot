@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Buffett remembered as the investor who pledged to give his fortune away — 2026-12-02 — Trading Bot</title>
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=Source+Sans+3:wght@400;500;600;700&family=Newsreader:ital,wght@0,400;0,600;0,800;1,400&family=Crimson+Pro:ital,wght@0,400;0,600;0,800;1,400&family=Lora:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body class="page-news">
+  <nav class="app-nav">
+    <span class="brand">⚡ TRADING BOT</span>
+    <a class="nav-tab" href="../../index.html">Dashboard</a>
+<a class="nav-tab active" href="../../news/latest.html">News</a>
+<a class="nav-tab" href="../../macro/latest.html">Macro</a>
+<a class="nav-tab" href="../../evolution.html">Evolution</a>
+<a class="nav-tab" href="../../ml/index.html">ML lab</a>
+    <span class="spacer"></span>
+    
+    <div class="font-picker"><span class="label">Font</span><button data-font="classic">Classic</button><button data-font="newsreader">Newsreader</button><button data-font="crimson">Crimson</button><button data-font="lora">Lora</button></div>
+  </nav>
+  <main class="paper article-page"><div class="edition-nav" data-edition="2026-12-02" data-kind="news"><a class="edition-nav-link" data-role="prev" href="../2026-12-01/" title="2026-12-01">← prev</a><a class="edition-nav-link latest" href="../latest.html">latest ↑</a><a class="edition-nav-link disabled" data-role="next" href="#" aria-disabled="true">next →</a><a class="edition-nav-link all" href="../index.html">all</a></div><a class="back-link" href="index.html">← Back to the front page</a><div class="article-meta">BEYOND THE TAPE · BUFFETT · By L. Bordeaux · 2026-12-02 · 2 min read</div><h1>Buffett remembered as the investor who pledged to give his fortune away</h1><div class="callout" style="border-left-color: var(--c-front);"><div class="callout-label" style="color: var(--c-front);">In one sentence</div><div>BBC retrospectives revisit Buffett&#x27;s 2006 pledge to give away most of his fortune, but the open question is whether Greg Abel&#x27;s succession changes how that giving is carried out.</div></div><div class="body"><p>Warren Buffett's best-known act of generosity is now two decades old, and it is being retold. The BBC's recent retrospectives on the investor ask what set him apart from other billionaires, and the answer keeps returning to a promise he made in 2006 to give most of his fortune away.</p>
+<h2>The pledge</h2>
+<p>In June 2006, Buffett said he would give about 85% of his Berkshire Hathaway shares to the Bill &amp; Melinda Gates Foundation and four foundations run by his family. The gift was to be made in annual instalments rather than all at once. It was among the largest charitable commitments ever announced, and it came from a man known for a modest house in Omaha and a fondness for burgers and Coca-Cola.</p>
+<p>Four years later, in August 2010, Buffett and Bill and Melinda Gates launched the Giving Pledge. Signatories commit to giving at least half their wealth to philanthropy, either during their lifetimes or in their wills. The pledge is a moral commitment and is not legally binding. That is part of its character: it relies on public embarrassment and peer pressure more than on contracts.</p>
+<h2>What has changed since</h2>
+<p>The retrospectives are, for the most part, a look back. The live question is forward-looking. Greg Abel succeeded Buffett as chief executive of Berkshire Hathaway on 1 January 2026, as announced in May 2025. Buffett's giving is tied to Berkshire stock, which makes the succession relevant to how it is carried out.</p>
+<p>Two things are worth separating. Buffett's gifts are his own, made from shares he personally owns, so they do not require Berkshire's board or its new chief executive to approve each one. But the value of the pledge moves with Berkshire's share price, and the timing of gifts has always been shaped by the company's affairs. A change in leadership is therefore a change in context, even if it is not a change in mechanics.</p>
+<p>The BBC pieces do not appear to address how, or whether, the handover alters the way the giving is executed. Berkshire shareholders and philanthropy watchers are the audience most likely to want that answered. Buffett has also said publicly in recent years that he intends to shift more of his giving to his children's foundations during his lifetime, a change worth checking against the latest annual filings rather than the retrospectives.</p>
+<h2>What to watch</h2>
+<p>The concrete markers are Buffett's annual share gifts, which are disclosed in regulatory filings, and Berkshire's next annual letter and shareholder meeting in the spring. Those will show whether the schedule set in 2006 is still on track, and whether Abel's Berkshire treats it as background or as business.</p></div><section class="sources-block"><h4>Sources</h4><ol><li><a href="https://www.bbc.co.uk/news/business" rel="nofollow noopener" target="_blank">BBC Business</a></li></ol></section><footer class="colophon">The Bot Tribune · 2026-12-02 · <a href="index.html">Back to the edition</a></footer></main>
+  
+<script>
+/* Edition-nav upgrade: on every news/macro page, find the .edition-nav
+   strip, read the current edition id from its data attribute, fetch the
+   sibling editions.json, and update the prev/next anchor hrefs. This
+   keeps an older edition's "next →" live without re-rendering its HTML
+   every time a new edition is published. */
+document.addEventListener('DOMContentLoaded', () => {
+  document.querySelectorAll('.edition-nav[data-edition]').forEach(async (nav) => {
+    const cur = nav.dataset.edition;
+    if (!cur) return;
+    try {
+      const resp = await fetch('../editions.json', { cache: 'no-cache' });
+      if (!resp.ok) return;
+      const list = await resp.json();
+      if (!Array.isArray(list) || list.length === 0) return;
+      // editions.json is newest-first; sort defensively in case
+      const ids = [...list].sort((a, b) => (a.id < b.id ? 1 : -1));
+      const idx = ids.findIndex(e => e.id === cur);
+      if (idx < 0) return;
+      const newer = idx > 0 ? ids[idx - 1] : null;        // 'next →'
+      const older = idx < ids.length - 1 ? ids[idx + 1] : null; // '← prev'
+      const setLink = (role, target) => {
+        const a = nav.querySelector(`.edition-nav-link[data-role="${role}"]`);
+        if (!a) return;
+        if (target) {
+          a.href = target.url;
+          a.title = target.id;
+          a.classList.remove('disabled');
+          a.removeAttribute('aria-disabled');
+          if (role === 'prev') a.textContent = '← prev';
+          if (role === 'next') a.textContent = 'next →';
+        } else {
+          a.href = '#';
+          a.classList.add('disabled');
+          a.setAttribute('aria-disabled', 'true');
+        }
+      };
+      setLink('prev', older);
+      setLink('next', newer);
+    } catch (e) { /* offline / no manifest — keep render-time links */ }
+  });
+});
+</script>
+
+  
+<script>
+const BOT_FONTS = {
+  classic:    { head: "'Playfair Display', Georgia, serif", body: "'Source Serif 4', Georgia, serif", sans: "'Source Sans 3', sans-serif" },
+  newsreader: { head: "'Newsreader', Georgia, serif",       body: "'Newsreader', Georgia, serif",      sans: "'Inter', sans-serif" },
+  crimson:    { head: "'Crimson Pro', Georgia, serif",      body: "'Crimson Pro', Georgia, serif",     sans: "'IBM Plex Sans', sans-serif" },
+  lora:       { head: "'Lora', Georgia, serif",             body: "'Lora', Georgia, serif",            sans: "'Lato', sans-serif" },
+};
+function applyBotFont(name) {
+  const f = BOT_FONTS[name] || BOT_FONTS.classic;
+  const r = document.documentElement.style;
+  r.setProperty('--serif-head', f.head);
+  r.setProperty('--serif-body', f.body);
+  r.setProperty('--sans', f.sans);
+  try { localStorage.setItem('botFont', name); } catch(e) {}
+  document.querySelectorAll('.font-picker button').forEach(b => {
+    b.classList.toggle('active', b.dataset.font === name);
+  });
+}
+document.addEventListener('DOMContentLoaded', () => {
+  document.querySelectorAll('.font-picker button').forEach(b => {
+    b.addEventListener('click', () => applyBotFont(b.dataset.font));
+  });
+  let saved = 'classic';
+  try { saved = localStorage.getItem('botFont') || 'classic'; } catch(e) {}
+  applyBotFont(saved);
+});
+</script>
+
+</body>
+</html>
