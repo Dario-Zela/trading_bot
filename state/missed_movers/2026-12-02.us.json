@@ -1,0 +1,122 @@
+{
+  "date": "2026-12-02",
+  "region": "us",
+  "universes_checked": [
+    "sp500"
+  ],
+  "n_tickers_checked": 503,
+  "summary": "Held 0 of today's 10 biggest US movers.\n\n\u2022 6 upside misses \u2014 BE +33%, COHR +11%, PWR +10%, NCLH +10%, GLW +9%. These cleared the universe screen but no strategy picked them up; the morning brief either filtered them on a catalyst/RSI/earnings rule or had nothing positive to trigger an entry.\n\n\u2022 4 downside moves (UHS -6%, OKTA -6%, CPRT -5%, ACN -5%) are unreachable on a long-only basket \u2014 no mechanism to express a short or pair-trade.\n\n\u2022 Most instructive miss: BE (+33.14%) \u2014 Multi-day rally on a report/air-permit filing suggesting SpaceX will use Bloom fuel cells (~4.3GW) for a Texas AI data center; no deal confirmed. Move extended an 18% Dec 1 gain. Why we passed: Outside any active strategy's universe (mid/large-cap fuel-cell/AI-power name). The move was a news-driven gap-up on a multi-day parabolic run, so RSI, extension or gap filters would likely have excluded it even if it had been in a universe.",
+  "top_movers": [
+    {
+      "ticker": "BE",
+      "move_pct": 33.141,
+      "close": 231.085,
+      "in_universe_of": [],
+      "was_traded_by": [],
+      "catalyst": "Multi-day rally on a report/air-permit filing suggesting SpaceX will use Bloom fuel cells (~4.3GW) for a Texas AI data center; no deal confirmed. Move extended an 18% Dec 1 gain.",
+      "miss_reason": "Outside any active strategy's universe (mid/large-cap fuel-cell/AI-power name). The move was a news-driven gap-up on a multi-day parabolic run, so RSI, extension or gap filters would likely have excluded it even if it had been in a universe.",
+      "suggestion": "Add a 'high-beta AI-power' sleeve (BE, VRT, OKLO, etc.) to the momentum universe. Permit a day-2 continuation entry when the stock is up >15% on volume >3x average, with a tight trailing stop to limit chase risk.",
+      "failed": false
+    },
+    {
+      "ticker": "COHR",
+      "move_pct": 10.875,
+      "close": 268.45,
+      "in_universe_of": [],
+      "was_traded_by": [],
+      "catalyst": "No same-day news found; likely a sympathy move in AI optical/photonics names (Lumentum, AOI), which have rallied repeatedly in 2026 on AI data-center demand.",
+      "miss_reason": "Outside any active strategy's universe: COHR is a ~$40B+ mid/large-cap AI optical-components name that no strategy includes. With no clear company-specific catalyst, a news-reactive bot also had nothing to key on.",
+      "suggestion": "Add a 'ai_optics' sector basket (COHR, LITE, AAOI, CIEN) to the momentum universe, with entry gated on \u22652 basket members up \u22655% by midday. This catches sympathy sector moves without needing a news catalyst.",
+      "failed": false
+    },
+    {
+      "ticker": "PWR",
+      "move_pct": 10.164,
+      "close": 655.495,
+      "in_universe_of": [],
+      "was_traded_by": [],
+      "catalyst": "No single confirmed catalyst found; PWR extended a multi-day AI data-center power/grid infrastructure rally (+~9.6% on Dec 1 as well; record $63.7B backlog). Sources for Dec 2 conflict on size and direction.",
+      "miss_reason": "Outside any active strategy's universe: PWR is a ~$100B mid/large-cap electrical and utility infrastructure contractor that no strategy lists. After two consecutive large up days, a momentum bot with RSI or gap filters would likely have excluded it even if it were in the universe.",
+      "suggestion": "Add an 'AI-power infrastructure' basket (PWR, VRT, ETN, GEV) to the momentum-trader universe, with a 2-day cumulative-return cap (e.g. \u2264 +15%) so that names already extended by a sector rally are not chased.",
+      "failed": false
+    },
+    {
+      "ticker": "NCLH",
+      "move_pct": 9.807,
+      "close": 19.035,
+      "in_universe_of": [],
+      "was_traded_by": [],
+      "catalyst": "Likely a cruise-sector rally on Travel Tuesday holiday-booking optimism and analyst notes; searches turned up no NCLH-specific news dated 12-02. Coverage found was dated 12-01 (+~8.7%), so that attribution is unconfirmed.",
+      "miss_reason": "Outside any active strategy's universe: NCLH is a roughly $9B mid-cap, high-beta, leveraged cruise operator that no strategy covers. The move was a sector or sentiment pop with no earnings or gap signal to trigger a news-reactive entry.",
+      "suggestion": "Add a consumer-discretionary/travel sub-universe (NCLH, CCL, RCL) to momentum-trader, gated by a sector-relative-strength rule such as the group's 3-day return \u2265 +5% with volume \u2265 1.5\u00d7 the 20-day average.",
+      "failed": false
+    },
+    {
+      "ticker": "GLW",
+      "move_pct": 9.295,
+      "close": 118.825,
+      "in_universe_of": [],
+      "was_traded_by": [],
+      "catalyst": "No dated Dec 2 news found; the move looks like a rebound in the AI optical-fiber rally that Corning's 2026 Nvidia, Meta and Amazon deals have driven. The cause on the day is unconfirmed.",
+      "miss_reason": "Outside any active strategy's universe: GLW is a large-cap industrial/optical-components name that none of the strategies include. A sector-wide AI-infrastructure move with no company-specific news gave no event trigger either.",
+      "suggestion": "Add a daily 'AI optical/semis-adjacent' large-cap list (GLW, COHR, MRVL) to the momentum universe, entered on a \u2265+5% gap with volume \u22651.5\u00d7 the 20-day average.",
+      "failed": false
+    },
+    {
+      "ticker": "VRT",
+      "move_pct": 9.147,
+      "close": 203.56,
+      "in_universe_of": [],
+      "was_traded_by": [],
+      "catalyst": "No company-specific news found. Likely part of a broad AI-infrastructure/data-center rebound; sources are dated Dec 1 and mention a Bernstein chiller-supply note, so attribution is unconfirmed.",
+      "miss_reason": "Outside any active strategy's universe: VRT is a ~$75B mid/large-cap data-center power and cooling industrial. With no catalyst of its own, a sector-wide dip-buy rebound gave no single-name trigger for the bot's filters.",
+      "suggestion": "Add an AI-infrastructure/data-center basket (VRT, BE, ETN, GEV) to the momentum universe, and trigger entries when \u22653 basket names gain \u22655% on 1.5\u00d7 average volume.",
+      "failed": false
+    },
+    {
+      "ticker": "UHS",
+      "move_pct": -6.441,
+      "close": 176.415,
+      "in_universe_of": [],
+      "was_traded_by": [],
+      "catalyst": "No confirmed Dec 2 catalyst found. Likely a sector-wide hospital-operator selloff tied to ACA-exchange coverage losses and 2027 volume and payer-mix worries. The only dated UHS drop I found was Oct 27.",
+      "miss_reason": "Outside any active strategy's universe. UHS is a mid-cap healthcare-facilities name, so no momentum or mean-reversion screen included it. A sector-driven drift with no single-name headline also gives a news-reactive bot nothing to trigger on.",
+      "suggestion": "Add mid-cap S&P 400 healthcare names such as UHS, THC and CHS to the mean-reversion universe, with a sector-correlated-drop filter. Flag a name when 3 or more peers fall more than 4% on the same day, and only enter if RSI(2) is below 10.",
+      "failed": false
+    },
+    {
+      "ticker": "OKTA",
+      "move_pct": -5.798,
+      "close": 206.5,
+      "in_universe_of": [],
+      "was_traded_by": [],
+      "catalyst": "Q3 FY27 results (reported Dec 1 after close) beat on EPS ($1.04 vs $0.93) and revenue, but Q4 revenue and EPS guidance came in at or below consensus, so the stock sold off after a big run-up.",
+      "miss_reason": "Outside any active strategy's universe (mid-cap cybersecurity/identity software). It was also an earnings-gap move that began after the close on Dec 1, so pre-market gap and earnings-gate filters would have skipped it, and the bot has no short capability.",
+      "suggestion": "Add OKTA and similar mid-cap software names to the news-reactive universe, and let the earnings gate flag post-earnings gaps of -5% or more on a beat-but-weak-guidance pattern, for short or avoid signals.",
+      "failed": false
+    },
+    {
+      "ticker": "CPRT",
+      "move_pct": -5.371,
+      "close": 30.48,
+      "in_universe_of": [],
+      "was_traded_by": [],
+      "catalyst": "No obvious news catalyst found for 2026-12-02; searches only returned older CPRT drops (Jan and Feb 2026). Likely a technical or sector move within a long downtrend (about $40 in Jan to $30.48).",
+      "miss_reason": "Outside any active strategy's universe: CPRT is a mid/large-cap industrial/auto-auction name that no strategy includes. A -5% drop with no news also gives a news-reactive bot no trigger, and a long-only bot can't short it.",
+      "suggestion": "No actionable change: a single non-catalyst -5% day in a name outside the universe doesn't justify widening it. If wanted, add CPRT to the mean-reversion universe with a minimum 20-day-drawdown filter.",
+      "failed": false
+    },
+    {
+      "ticker": "ACN",
+      "move_pct": -5.249,
+      "close": 226.895,
+      "in_universe_of": [],
+      "was_traded_by": [],
+      "catalyst": "No confirmed same-day catalyst found. The -5.25% fits a continuing IT-consulting selloff driven by AI-disruption fears and weak guidance after the June earnings, but I found no Dec 2 article.",
+      "miss_reason": "Outside any active strategy's universe: ACN is a large-cap IT services name that no strategy includes. It is also in a persistent downtrend with no discrete news event, so gap, momentum and news-reactive filters would not fire.",
+      "suggestion": "Add large-cap sector-peer names (ACN, IT, EPAM, CTSH) to the mean-reversion or momentum universe, or log a sector-relative-weakness flag. Shorting is likely unavailable, so a no-op is acceptable if the bot is long-only.",
+      "failed": false
+    }
+  ],
+  "generated_at": "2026-12-02T20:32:06.359378+00:00"
+}
