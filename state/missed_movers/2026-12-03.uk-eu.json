@@ -1,0 +1,122 @@
+{
+  "date": "2026-12-03",
+  "region": "uk-eu",
+  "universes_checked": [
+    "uk_eu_blue_chips"
+  ],
+  "n_tickers_checked": 203,
+  "summary": "Held 0 of today's 10 biggest UK/EU movers.\n\n\u2022 6 upside misses \u2014 AIR.PA +6%, WEIR.L +5%, DTG.DE +4%, AAF.L +4%, ABDN.L +4%. These cleared the universe screen but no strategy picked them up; the morning brief either filtered them on a catalyst/RSI/earnings rule or had nothing positive to trigger an entry.\n\n\u2022 4 downside moves (BTRW.L -3%, HWDN.L -3%, VOW3.DE -2%, CPG.L -2%) are unreachable on a long-only basket \u2014 no mechanism to express a short or pair-trade.\n\n\u2022 Most instructive miss: AIR.PA (+5.84%) \u2014 No confirmed same-day catalyst. Reports point to Airbus rallying on strong November deliveries (82\u201388 jets) and a record December delivery push toward the 870 target, plus helicopter orders. These reports are dated Dec 2, not Dec 3. Why we passed: Outside any active strategy's universe: AIR.PA is a large-cap Euronext Paris aerospace name that no strategy includes. The move also looks like a delivery-news drift that started before the open, so momentum and news filters would have fired late even if it were in scope.",
+  "top_movers": [
+    {
+      "ticker": "AIR.PA",
+      "move_pct": 5.845,
+      "close": 201.55,
+      "in_universe_of": [],
+      "was_traded_by": [],
+      "catalyst": "No confirmed same-day catalyst. Reports point to Airbus rallying on strong November deliveries (82\u201388 jets) and a record December delivery push toward the 870 target, plus helicopter orders. These reports are dated Dec 2, not Dec 3.",
+      "miss_reason": "Outside any active strategy's universe: AIR.PA is a large-cap Euronext Paris aerospace name that no strategy includes. The move also looks like a delivery-news drift that started before the open, so momentum and news filters would have fired late even if it were in scope.",
+      "suggestion": "Add large-cap CAC40/Euro Stoxx 50 industrials, including AIR.PA, to the momentum-trader universe. Gate entries on a gap or day-move \u2265 +4% with volume \u2265 1.5\u00d7 the 20-day average, and skip names already up more than 8% in 2 days.",
+      "failed": false
+    },
+    {
+      "ticker": "WEIR.L",
+      "move_pct": 4.607,
+      "close": 23.16,
+      "in_universe_of": [],
+      "was_traded_by": [],
+      "catalyst": "No obvious news catalyst found for 2026-12-03. Searches turned up nothing dated today, so this is likely a sector or technical move (mining-equipment / UK industrials rally) or a broker note.",
+      "miss_reason": "Outside any active strategy's universe: Weir is a FTSE 100 mining-equipment industrial, and no strategy's universe includes it. With no company-specific news, a news-reactive strategy would not have fired on it either.",
+      "suggestion": "Add FTSE 100 industrials and mining-capex names such as WEIR.L to the momentum-trader universe, gated by a \u22651.5\u00d7 avg-volume and \u2265+3% gap-up filter. Alternatively, add a sector-breadth trigger that admits constituents when their sector moves together.",
+      "failed": false
+    },
+    {
+      "ticker": "DTG.DE",
+      "move_pct": 4.389,
+      "close": 44.71,
+      "in_universe_of": [],
+      "was_traded_by": [],
+      "catalyst": "no obvious news catalyst found for 2026-12-03; likely a technical or sector move (European trucks/cyclicals), continuing a recovery from ~\u20ac40-42 buyback levels in early November.",
+      "miss_reason": "Outside any active strategy's universe: DTG.DE is a large-cap German industrial (commercial vehicles) that no strategy lists. With no news catalyst, a +4.4% drift also probably wouldn't trip a news-reactive trigger.",
+      "suggestion": "Add a daily scan that flags DAX/STOXX 600 names with a close-to-close move \u2265 +4% on \u22651.5\u00d7 20-day average volume into a watch list, so momentum-trader can evaluate them next session without widening the static universe.",
+      "failed": false
+    },
+    {
+      "ticker": "AAF.L",
+      "move_pct": 4.351,
+      "close": 2.83,
+      "in_universe_of": [],
+      "was_traded_by": [],
+      "catalyst": "No obvious news catalyst found for 2026-12-03. Searches returned only an ongoing Airtel Africa buyback tranche (runs to 22 Dec) and older Bharti stake news, so this is likely a technical or sector move, possibly buyback-supported.",
+      "miss_reason": "Outside any active strategy's universe: AAF.L (Airtel Africa) is a FTSE 250 emerging-markets telecom, likely below the large-cap/liquidity cut-offs. With no same-day catalyst, a news-reactive filter had no trigger.",
+      "suggestion": "Add a universe-expansion pass that admits FTSE 250 names to the momentum-trader watchlist when close-to-close is \u2265 +4% on \u22651.5\u00d7 20-day average volume, even without a news trigger.",
+      "failed": false
+    },
+    {
+      "ticker": "ABDN.L",
+      "move_pct": 4.093,
+      "close": 2.34,
+      "in_universe_of": [],
+      "was_traded_by": [],
+      "catalyst": "No obvious news catalyst found for 3 Dec 2026 \u2014 likely a technical or sector move (UK asset managers/financials bid); no company RNS or broker action dated today turned up.",
+      "miss_reason": "Outside any active strategy's universe: ABDN.L is a UK mid-cap asset manager (FTSE 250 range) that no strategy includes. A +4% non-news drift would also fall below typical gap-up and volume-spike triggers.",
+      "suggestion": "Add FTSE 250 financials (ABDN.L, etc.) to the momentum-trader's uk-eu universe, gated by a liquidity floor such as 20-day average daily value traded \u2265 \u00a35M, so sector-driven moves of this size can qualify.",
+      "failed": false
+    },
+    {
+      "ticker": "EN.PA",
+      "move_pct": 4.057,
+      "close": 45.66,
+      "in_universe_of": [],
+      "was_traded_by": [],
+      "catalyst": "No confirmed same-day catalyst found. EN.PA is Bouygues; it closed 45.66 after about 43.3 on Nov 30, after a month-long uptrend. Likely analyst or sector momentum, not company news.",
+      "miss_reason": "Outside any active strategy's universe: Bouygues is a French large-cap conglomerate (construction, telecom, media) that no strategy lists. A steady +4% move on no clear news wouldn't trigger news-reactive logic anyway.",
+      "suggestion": "Add CAC 40 / Euro Stoxx 50 constituents like EN.PA to the momentum-trader universe, with a gate such as 20-day return >0 and close >50-day MA, so steady large-cap uptrends get screened.",
+      "failed": false
+    },
+    {
+      "ticker": "BTRW.L",
+      "move_pct": -3.069,
+      "close": 2.811,
+      "in_universe_of": [],
+      "was_traded_by": [],
+      "catalyst": "No obvious news catalyst found for 2026-12-03 \u2014 likely a sector move in UK housebuilders (gilt yields / rate-cut expectations). Search turned up only the early-Nov trading update and CEO transition.",
+      "miss_reason": "Outside any active strategy's universe: a UK mid-cap housebuilder (FTSE 100/250 boundary) that no strategy includes. A -3% drift with no company-specific catalyst also wouldn't trip gap or news-reactive filters.",
+      "suggestion": "Add a UK housebuilders sector basket (BTRW.L, PSN.L, TW.L, BKG.L) to the mean-reversion universe, triggered when \u22653 names fall >2.5% on the same day with no RNS news.",
+      "failed": false
+    },
+    {
+      "ticker": "HWDN.L",
+      "move_pct": -2.811,
+      "close": 7.78,
+      "in_universe_of": [],
+      "was_traded_by": [],
+      "catalyst": "no obvious news catalyst \u2014 searches found no HWDN-specific news dated 2026-12-03; likely a sector or technical move amid UK housing and home-improvement weakness.",
+      "miss_reason": "Outside any active strategy's universe: HWDN.L is a FTSE 100 UK kitchen and joinery supplier, so it is mid/large-cap, consumer-cyclical and not in the bot's lists. A -2.8% drift with no news also wouldn't trip a gap or news trigger.",
+      "suggestion": "No actionable change. A no-news -2.8% move in a name outside the universe doesn't justify adding it. If UK housing exposure is wanted, add a UK housebuilder/home-improvement sector basket to the mean-reversion universe.",
+      "failed": false
+    },
+    {
+      "ticker": "VOW3.DE",
+      "move_pct": -2.41,
+      "close": 66.42,
+      "in_universe_of": [],
+      "was_traded_by": [],
+      "catalyst": "no obvious news catalyst found for 2026-12-03 \u2014 likely a technical / auto-sector move. VW has been under pressure on EV rollout delays and chip supply concerns, after a September profit warning.",
+      "miss_reason": "Outside any active strategy's universe: VOW3.DE is a German large-cap preferred share on Xetra, and no strategy includes it. A -2.4% drift in a stock already in a downtrend is also too small for a gap or news-reactive trigger.",
+      "suggestion": "Add DAX/Stoxx 600 autos constituents (VOW3.DE, BMW.DE, MBG.DE) to the mean-reversion universe, with a trend filter that skips names below their 50-day moving average so persistent downtrends aren't bought.",
+      "failed": false
+    },
+    {
+      "ticker": "CPG.L",
+      "move_pct": -2.204,
+      "close": 35.49,
+      "in_universe_of": [],
+      "was_traded_by": [],
+      "catalyst": "No obvious news catalyst found for 2026-12-03; searches only surfaced older Compass Group items (July 2026 trading update, a BNP Exane downgrade). Likely a technical or sector-wide consumer-services move.",
+      "miss_reason": "Outside any active strategy's universe: CPG.L (Compass Group, a large-cap FTSE 100 contract caterer) is in no strategy's list. A -2.2% drift with no catalyst would also fall below typical gap and volume-spike thresholds.",
+      "suggestion": "No actionable change: a -2.2% move with no identifiable catalyst is within normal noise. If UK large-caps are wanted, add FTSE 100 constituents to the mean-reversion universe, gated by an RSI < 30 filter.",
+      "failed": false
+    }
+  ],
+  "generated_at": "2026-12-03T16:02:47.756648+00:00"
+}
