@@ -1,0 +1,122 @@
+{
+  "date": "2026-12-03",
+  "region": "us",
+  "universes_checked": [
+    "sp500"
+  ],
+  "n_tickers_checked": 503,
+  "summary": "Held 0 of today's 10 biggest US movers.\n\n\u2022 6 upside misses \u2014 MRNA +6%, HUM +5%, FDXF +5%, CRL +5%, LII +5%. These cleared the universe screen but no strategy picked them up; the morning brief either filtered them on a catalyst/RSI/earnings rule or had nothing positive to trigger an entry.\n\n\u2022 4 downside moves (ARE -9%, SWKS -8%, F -7%, NTAP -7%) are unreachable on a long-only basket \u2014 no mechanism to express a short or pair-trade.\n\n\u2022 Most instructive miss: ARE (-8.65%) \u2014 No confirmed same-day catalyst found. The searches only turned up older ARE selloffs (the Dec 2025 dividend cut and Q3 2025 earnings), so this is likely a continuation of life-science REIT weakness near 52-week lows. Why we passed: Outside any active strategy's universe: ARE is a mid-cap life-science office/lab REIT, probably screened out by sector or cap filters. A grinding REIT downtrend with no gap or volume spike also wouldn't trigger a momentum or news-reactive signal, and the bot is long-only.",
+  "top_movers": [
+    {
+      "ticker": "MRNA",
+      "move_pct": 5.928,
+      "close": 252.67,
+      "in_universe_of": [],
+      "was_traded_by": [],
+      "catalyst": "Pre-conference rally ahead of Moderna's UBS Global Technology & AI Conference presentation. No hard news was found. Search results conflict on dates (the +5.93% to 252.67 close was reported for Dec 2), and stock is up ~770% YTD.",
+      "miss_reason": "Outside any active strategy's universe: MRNA is a volatile mid-cap biotech, and the swing was positioning ahead of a conference rather than a catalyst. After a ~770% YTD run, RSI and extension filters would also likely reject it.",
+      "suggestion": "Add a dynamic 'top-gainer watchlist' that admits any name with a \u22655% daily move on \u22652\u00d7 20-day average volume and a \u2265$10B market cap to the momentum universe for 1\u20133 days, still subject to the existing RSI cap.",
+      "failed": false
+    },
+    {
+      "ticker": "HUM",
+      "move_pct": 5.253,
+      "close": 432.21,
+      "in_universe_of": [],
+      "was_traded_by": [],
+      "catalyst": "No company-specific news found; HUM rose with a broad managed-care/health-insurer rally (CVS, UNH, ELV, CNC also up) amid Medicare Advantage policy noise. Source dating is uncertain.",
+      "miss_reason": "Outside any active strategy's universe: HUM is a large-cap managed-care name that no strategy includes. With no discrete catalyst, a sector-beta move gives news-reactive logic nothing to trigger on.",
+      "suggestion": "Add a sector-breadth trigger to the momentum universe: admit a name when \u22653 industry peers gain \u22652% on the same day, so managed-care large caps like HUM become eligible. Otherwise no change.",
+      "failed": false
+    },
+    {
+      "ticker": "FDXF",
+      "move_pct": 5.155,
+      "close": 132.19,
+      "in_universe_of": [],
+      "was_traded_by": [],
+      "catalyst": "no obvious news catalyst \u2014 FedEx Freight (FDXF, spun off from FedEx in 2026) rose 5.16% with no dated company news found; likely a technical or transport-sector move.",
+      "miss_reason": "Outside any active strategy's universe. FDXF is a recently spun-off mid-cap LTL trucker with a short trading history, so it probably fails the universe's history and liquidity screens. With no catalyst, a news-reactive filter would not have fired either.",
+      "suggestion": "Admit new spin-offs to the universe after about 60 trading days (a minimum-history rule). Then a momentum screen with a gap-up or relative-strength trigger can evaluate names like FDXF.",
+      "failed": false
+    },
+    {
+      "ticker": "CRL",
+      "move_pct": 5.148,
+      "close": 362.55,
+      "in_universe_of": [],
+      "was_traded_by": [],
+      "catalyst": "No confirmed Dec 3 news catalyst found. The stock has rallied strongly since Elliott's involvement and the 2030 growth targets, so this looks like a continuation of that move, possibly with CRO/biotech sector strength.",
+      "miss_reason": "Outside any active strategy's universe: CRL is a ~$17B mid-cap life-science tools/CRO name that no strategy includes. A +5% move with no clear catalyst would also be a weak signal for a news-reactive bot.",
+      "suggestion": "Add mid-cap healthcare tools/CRO names (CRL, IQV, ICLR, MEDP) to the momentum-trader universe, gated by a min ADV of about $50M, so sector-driven continuation moves like this one are visible to the bot.",
+      "failed": false
+    },
+    {
+      "ticker": "LII",
+      "move_pct": 4.981,
+      "close": 354.27,
+      "in_universe_of": [],
+      "was_traded_by": [],
+      "catalyst": "No company-specific news found for 2026-12-03; likely a rebound in beaten-down residential HVAC (LII near 52-week lows after weak Q3 and guidance cut) or a sector or rate-driven move. Unconfirmed.",
+      "miss_reason": "Outside any active strategy's universe. LII is a ~$12B mid-cap industrial/HVAC name, and no strategy lists it. With no clear news catalyst, a news-reactive bot had no trigger, and a momentum filter would have rejected a stock below its 200-day average.",
+      "suggestion": "Add mid-cap industrials/building products (e.g. LII, WSO, CARR) to the mean-reversion universe, gated on a \u22654% close with volume \u22651.5\u00d7 the 20-day average after a \u226530% drawdown from the 52-week high.",
+      "failed": false
+    },
+    {
+      "ticker": "PWR",
+      "move_pct": 4.187,
+      "close": 679.75,
+      "in_universe_of": [],
+      "was_traded_by": [],
+      "catalyst": "Continued AI/data-center power-grid rally (+9.6% Dec 1, +4.8% Dec 2). Bernstein's buy call on power-infrastructure names and a federal permitting overhaul added to it. Record ~$64B backlog.",
+      "miss_reason": "Outside any active strategy's universe: PWR is a ~$100B mid/large-cap engineering and construction name, probably not in the configured lists. If it were included, a third consecutive big up-day would likely fail RSI or extension filters.",
+      "suggestion": "Add a theme-based universe (AI-power/grid infrastructure: PWR, ETN, VRT, GEV) to momentum-trader. Also relax the RSI/extension cap when 3-day gain is >10% and volume is above 1.5x the 20-day average, with a smaller position size.",
+      "failed": false
+    },
+    {
+      "ticker": "ARE",
+      "move_pct": -8.646,
+      "close": 40.15,
+      "in_universe_of": [],
+      "was_traded_by": [],
+      "catalyst": "No confirmed same-day catalyst found. The searches only turned up older ARE selloffs (the Dec 2025 dividend cut and Q3 2025 earnings), so this is likely a continuation of life-science REIT weakness near 52-week lows.",
+      "miss_reason": "Outside any active strategy's universe: ARE is a mid-cap life-science office/lab REIT, probably screened out by sector or cap filters. A grinding REIT downtrend with no gap or volume spike also wouldn't trigger a momentum or news-reactive signal, and the bot is long-only.",
+      "suggestion": "(No actionable change.) The move is a REIT drawdown with no confirmed catalyst, and capturing it needs short capability the bot doesn't have. Adding REITs to the universe would only help avoid or exit longs, not take this loss as a position.",
+      "failed": false
+    },
+    {
+      "ticker": "SWKS",
+      "move_pct": -8.358,
+      "close": 77.3,
+      "in_universe_of": [],
+      "was_traded_by": [],
+      "catalyst": "No confirmed company-specific catalyst found for 2026-12-03. Searches returned only undated or older SWKS items (Qorvo merger vote, July downgrade), so this is likely a sector or semis-wide move tied to Apple/handset exposure.",
+      "miss_reason": "Outside any active strategy's universe: SWKS is a mid-cap RF-semiconductor name that no strategy includes, so no momentum, mean-reversion or news filter ever scored it. Without a clear news catalyst, a news-reactive bot had no trigger either.",
+      "suggestion": "Add a liquid-semis sleeve (SWKS, QRVO, MCHP, ON) to the mean-reversion universe, with an entry gate of a single-day drop \u22657% and a volume \u22651.5\u00d7 20-day average. Alternatively, accept this as a no-op since it was a no-news drop.",
+      "failed": false
+    },
+    {
+      "ticker": "F",
+      "move_pct": -6.899,
+      "close": 11.47,
+      "in_universe_of": [],
+      "was_traded_by": [],
+      "catalyst": "Ford recalled ~704k Bronco Sport/Escape SUVs over a carbon-monoxide cabin leak, after a ~9% YoY drop in November US sales and German plant-closure charge worries (~$2B est.). Dates in sources are inconsistent.",
+      "miss_reason": "Outside any active strategy's universe: F is a low-priced (~$11) large-cap autos name, probably dropped by a price or momentum floor. The slide was also a multi-day, news-driven drift with no single gap, and the bot likely can't short.",
+      "suggestion": "Add F-type low-priced large caps to the mean-reversion universe by lowering the min-price filter to ~$10, and add a recall/sales-news flag that blocks entries for 2 sessions. Shorting is out of scope.",
+      "failed": false
+    },
+    {
+      "ticker": "NTAP",
+      "move_pct": -6.782,
+      "close": 167.55,
+      "in_universe_of": [],
+      "was_traded_by": [],
+      "catalyst": "No obvious news catalyst found; searches returned no same-day (2026-12-03) NTAP report. Likely a technical or sector move, possibly AI/storage-hardware weakness or an unconfirmed analyst downgrade.",
+      "miss_reason": "Outside any active strategy's universe: NTAP is a ~$33B mid/large-cap enterprise storage/hardware stock that no strategy includes. A -6.8% drop with no identifiable news also gives a news-reactive bot nothing to trigger on.",
+      "suggestion": "No actionable change unless short capability exists. Otherwise, add a tech-hardware/storage sleeve (NTAP, PSTG, WDC, STX) to the mean-reversion universe, gated by a \u22655% single-day drop with no earnings event in the last 3 sessions.",
+      "failed": false
+    }
+  ],
+  "generated_at": "2026-12-03T20:32:01.862916+00:00"
+}
