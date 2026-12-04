@@ -1,0 +1,122 @@
+{
+  "date": "2026-12-04",
+  "region": "us",
+  "universes_checked": [
+    "sp500"
+  ],
+  "n_tickers_checked": 503,
+  "summary": "Held 0 of today's 10 biggest US movers.\n\n\u2022 6 upside misses \u2014 BIIB +19%, FFIV +18%, PANW +14%, CRWD +14%, SNDK +12%. These cleared the universe screen but no strategy picked them up; the morning brief either filtered them on a catalyst/RSI/earnings rule or had nothing positive to trigger an entry.\n\n\u2022 4 downside moves (DXCM -16%, HRL -12%, COIN -10%, CPRT -6%) are unreachable on a long-only basket \u2014 no mechanism to express a short or pair-trade.\n\n\u2022 Most instructive miss: BIIB (+18.71%) \u2014 Phase 3 readouts for lupus drug litifilimab: the AMETHYST cutaneous lupus trial hit its primary endpoint, while both TOPAZ systemic lupus trials missed. Shares jumped ~12-19% from Dec 3, with follow-through into Dec 4. Why we passed: Outside any active strategy's universe: BIIB is a ~$45B large-cap biotech. The move was a binary clinical-trial catalyst, which pre-market gap or momentum signals can't anticipate, and the stock was already up sharply the day before.",
+  "top_movers": [
+    {
+      "ticker": "BIIB",
+      "move_pct": 18.708,
+      "close": 308.25,
+      "in_universe_of": [],
+      "was_traded_by": [],
+      "catalyst": "Phase 3 readouts for lupus drug litifilimab: the AMETHYST cutaneous lupus trial hit its primary endpoint, while both TOPAZ systemic lupus trials missed. Shares jumped ~12-19% from Dec 3, with follow-through into Dec 4.",
+      "miss_reason": "Outside any active strategy's universe: BIIB is a ~$45B large-cap biotech. The move was a binary clinical-trial catalyst, which pre-market gap or momentum signals can't anticipate, and the stock was already up sharply the day before.",
+      "suggestion": "Add a news-reactive 'biotech_readout_gap' rule: admit large-cap healthcare names into the universe when a gap-up of 8% or more comes with volume of at least 3x the 20-day average, then enter at the open with a tight stop. No change is needed for the mean-reversion strategies.",
+      "failed": false
+    },
+    {
+      "ticker": "FFIV",
+      "move_pct": 18.142,
+      "close": 391.9,
+      "in_universe_of": [],
+      "was_traded_by": [],
+      "catalyst": "F5 reported fiscal Q4 revenue of $917M, guided FY27 revenue growth to 9\u201310%, authorized a $1.5B buyback and agreed to buy AI-security firm Zenity for ~$700M. Cybersecurity stocks also rallied.",
+      "miss_reason": "Outside any active strategy's universe: FFIV is a mid-cap enterprise networking/security name that no strategy includes. It was also an earnings gap-up, so most of the move came at the open, before post-close signals could be acted on.",
+      "suggestion": "Add mid-cap US tech/cybersecurity names (market cap above ~$10B) to the news-reactive universe, and let the earnings gate release names with a post-results gap of +8% or more and volume of 2x average or more within 30 minutes of the open.",
+      "failed": false
+    },
+    {
+      "ticker": "PANW",
+      "move_pct": 14.17,
+      "close": 461.91,
+      "in_universe_of": [],
+      "was_traded_by": [],
+      "catalyst": "No confirmed same-day driver found. Most likely a cybersecurity sector rally (CrowdStrike/Zscaler strength, possibly peer earnings or AI-security demand), unverified. PANW's last earnings were Nov 18.",
+      "miss_reason": "Outside any active strategy's universe: PANW is a large-cap cybersecurity name that no strategy includes. A +14% sector-driven gap would also likely fail gap-size and RSI filters even if it were in the universe.",
+      "suggestion": "Add a large-cap tech/cybersecurity sub-universe (PANW, CRWD, ZS, FTNT) to the momentum strategy, with a sector-breadth trigger such as \u22653 peers up \u22655% intraday to admit names.",
+      "failed": false
+    },
+    {
+      "ticker": "CRWD",
+      "move_pct": 13.53,
+      "close": 271.62,
+      "in_universe_of": [],
+      "was_traded_by": [],
+      "catalyst": "No confirmed Dec 4 driver found. Searches turned up only earlier CRWD news (a Nov 30 rally on cloud-security announcements; an unverified Zscaler all-stock deal report), so this is likely a sector or software rally.",
+      "miss_reason": "Outside any active strategy's universe: CRWD is a large-cap (~$68B+) cybersecurity software name that no strategy's universe includes. With no verified same-day catalyst, the move can't have been news-reactive either.",
+      "suggestion": "Add large-cap US tech/software names (CRWD, PANW, ZS) to the momentum strategy's universe. Alternatively, add a daily screen that auto-admits any name with a \u2265+8% move on \u22652\u00d7 average volume.",
+      "failed": false
+    },
+    {
+      "ticker": "SNDK",
+      "move_pct": 12.268,
+      "close": 101.12,
+      "in_universe_of": [],
+      "was_traded_by": [],
+      "catalyst": "no obvious news catalyst found for 2026-12-04 \u2014 likely a memory/NAND sector move (AI memory demand, MU/WDC sympathy); searches turned up no dated same-day article.",
+      "miss_reason": "Outside any active strategy's universe: SNDK is a large-cap, high-volatility memory/NAND name (spun out of WDC) that no strategy lists. A sector-wide sympathy move with no company-specific headline also gave a news-reactive bot no trigger.",
+      "suggestion": "Add SNDK (and MU/WDC/STX) to the momentum-trader universe, or add a sector-breadth rule: if \u22653 memory/storage names gap up \u22655% on volume \u22651.5\u00d7 average, admit the peer group for the session.",
+      "failed": false
+    },
+    {
+      "ticker": "FTNT",
+      "move_pct": 11.323,
+      "close": 164.58,
+      "in_universe_of": [],
+      "was_traded_by": [],
+      "catalyst": "No confirmed company-specific news found for 2026-12-04; likely a cybersecurity-sector rally on the AI-security theme (PANW/CRWD/ZS strength through 2026), possibly following Palo Alto's results.",
+      "miss_reason": "Outside any active strategy's universe: FTNT is a ~$125B large-cap cybersecurity name that no strategy includes. A +11% gap with no clear catalyst would also likely trip gap-size or RSI filters even if it were in scope.",
+      "suggestion": "Add large-cap software/cybersecurity names (FTNT, PANW, CRWD, ZS) to the momentum-trader universe, and add a sector-breadth trigger: enter laggards when \u22653 sector peers are up \u22654% on the day.",
+      "failed": false
+    },
+    {
+      "ticker": "DXCM",
+      "move_pct": -15.924,
+      "close": 71.54,
+      "in_universe_of": [],
+      "was_traded_by": [],
+      "catalyst": "A CMS draft Medicare proposal covers CGMs for non-insulin Type 2 patients more narrowly than hoped, and Baird downgraded to Neutral (PT $78 from $105). Most reports date the drop to Dec 3, one day before the review date.",
+      "miss_reason": "Outside any active strategy's universe: DXCM is a mid-cap medtech name that no strategy lists. The move was a policy and analyst-downgrade gap, and a long-only momentum or mean-reversion bot would not short it or buy into a falling knife.",
+      "suggestion": "Add a news-reactive rule that flags a large-cap or mid-cap healthcare name falling \u226510% on a downgrade or regulatory headline, then watches it for a mean-reversion long after day 2 if the price holds above the day's low. Skip if shorting isn't supported.",
+      "failed": false
+    },
+    {
+      "ticker": "HRL",
+      "move_pct": -11.599,
+      "close": 19.51,
+      "in_universe_of": [],
+      "was_traded_by": [],
+      "catalyst": "Likely FQ4 FY26 earnings reaction: FY27 adjusted EPS guide of $1.32-1.42 is below the FY26 actual of $1.44, and Q4 volume fell 5.2%. Same-day price coverage was not found, so this is inferred.",
+      "miss_reason": "Outside any active strategy's universe: HRL is a ~$10B mid-cap consumer-staples stock now trading near $19.5, probably below the price or market-cap floors. It was also an earnings gap-down, and the bot likely can't short.",
+      "suggestion": "Add a long-only 'post-earnings capitulation' watchlist that admits staples names with a gap of -10% or worse on 3x volume. Buy only after day-2 stabilization, e.g. a close above the day-1 midpoint, rather than on the gap itself.",
+      "failed": false
+    },
+    {
+      "ticker": "COIN",
+      "move_pct": -9.917,
+      "close": 97.38,
+      "in_universe_of": [],
+      "was_traded_by": [],
+      "catalyst": "No confirmed same-day catalyst found; searches only surfaced undated items tying COIN weakness to a bitcoin/crypto selloff. Likely a crypto-beta move rather than company-specific news.",
+      "miss_reason": "Outside any active strategy's universe: COIN is a high-beta crypto-linked mid/large-cap financial that no strategy lists. A crypto-driven drop also gives no earnings or news trigger, and a long-only bot can't short it.",
+      "suggestion": "Add COIN, MSTR and miner names to a 'crypto_beta' watchlist tied to a BTC-drawdown signal (e.g. BTC -5% over 24h), so mean-reversion can buy the rebound or the bot can stand aside. Needs short support to profit from the drop.",
+      "failed": false
+    },
+    {
+      "ticker": "CPRT",
+      "move_pct": -6.372,
+      "close": 27.77,
+      "in_universe_of": [],
+      "was_traded_by": [],
+      "catalyst": "No clear Dec 4 news found. The -6.4% looks like continued selling after the Dec 1 Q1 FY27 report (adj EPS $0.37 vs $0.40 est, margin erosion, ACV deal, no guidance), which sent shares down about 7.5%.",
+      "miss_reason": "Outside any active strategy's universe: CPRT is a mid/large-cap online vehicle-auction name that no strategy includes. The big drop came on Dec 1 earnings, so today's slide was a multi-day post-earnings drift that a one-day momentum or news filter wouldn't flag.",
+      "suggestion": "Add a post-earnings-drift screen that watches names for 5 trading days after an earnings gap of -5% or worse, and admits them to the mean-reversion universe when the cumulative 5-day drop exceeds 10% on 1.5x average volume.",
+      "failed": false
+    }
+  ],
+  "generated_at": "2026-12-04T20:31:58.209251+00:00"
+}
