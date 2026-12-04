@@ -1,0 +1,122 @@
+{
+  "date": "2026-12-04",
+  "region": "uk-eu",
+  "universes_checked": [
+    "uk_eu_blue_chips"
+  ],
+  "n_tickers_checked": 203,
+  "summary": "Held 0 of today's 10 biggest UK/EU movers.\n\n\u2022 6 upside misses \u2014 FRES.L +4%, STMPA.PA +4%, HO.PA +4%, ASML.AS +4%, ENR.DE +4%. These cleared the universe screen but no strategy picked them up; the morning brief either filtered them on a catalyst/RSI/earnings rule or had nothing positive to trigger an entry.\n\n\u2022 4 downside moves (STLAP.PA -7%, DB1.DE -5%, IGG.L -4%, DBK.DE -3%) are unreachable on a long-only basket \u2014 no mechanism to express a short or pair-trade.\n\n\u2022 Most instructive miss: STLAP.PA (-7.03%) \u2014 No confirmed same-day news found for Stellantis on 2026-12-04; the -7% drop likely continues the sector's EU-policy and weak-demand pressure (Nov: EU Chinese-hybrid cap, Italy output cut, HSBC target cut). Why we passed: Outside any active strategy's universe: STLAP.PA is a Paris-listed large-cap European auto stock that no UK/EU strategy includes. A drift-style slide with no clear catalyst also wouldn't trigger a news-reactive entry, and the bot likely can't short.",
+  "top_movers": [
+    {
+      "ticker": "FRES.L",
+      "move_pct": 4.448,
+      "close": 24.138,
+      "in_universe_of": [],
+      "was_traded_by": [],
+      "catalyst": "No obvious news catalyst found for 2026-12-04; search returned only stale Fresnillo items. Likely a precious-metals (silver/gold) sector move lifting the miners.",
+      "miss_reason": "Outside any active strategy's universe: FRES.L is a FTSE 100 Mexican silver/gold miner, a commodity-sector name that no strategy lists. With no company-specific news, the news-reactive logic had nothing to trigger on.",
+      "suggestion": "Add a precious-metals miners basket (FRES.L, AAL.L, ANTO.L) to the commodity strategy's universe, gated on a gold/silver daily move \u2265 +2%, so sector-driven rallies like this one are tradable.",
+      "failed": false
+    },
+    {
+      "ticker": "STMPA.PA",
+      "move_pct": 4.44,
+      "close": 40.815,
+      "in_universe_of": [],
+      "was_traded_by": [],
+      "catalyst": "no obvious news catalyst found for STMicroelectronics on 2026-12-04; likely a semiconductor sector or technical move. Searches returned only stale or undated quotes.",
+      "miss_reason": "Outside any active strategy's universe: STMPA.PA is a Paris-listed large-cap semiconductor (STMicroelectronics) that no strategy's universe includes. A +4.4% move with no catalyst also wouldn't trigger a news-reactive filter.",
+      "suggestion": "Add large-cap Euronext Paris/Milan semis (STMPA.PA, ASML.AS, IFX.DE) to the momentum-trader uk-eu universe, gated by the existing \u22651.5\u00d7 average-volume and gap filters, so sector-wide semi rallies are captured.",
+      "failed": false
+    },
+    {
+      "ticker": "HO.PA",
+      "move_pct": 4.38,
+      "close": 257.4,
+      "in_universe_of": [],
+      "was_traded_by": [],
+      "catalyst": "No confirmed same-day news for Thales; searches found nothing dated 2026-12-04. Likely a European defence-sector rally or an analyst upgrade (a Deutsche Bank upgrade to Buy was found but undated).",
+      "miss_reason": "Outside any active strategy's universe: Thales is a French large-cap aerospace and defence name on Euronext Paris, and no strategy's universe includes it. With no clear catalyst, a news-reactive trigger had nothing to fire on.",
+      "suggestion": "Add large-cap Euronext Paris defence and aerospace names (HO.PA, AIR.PA, SAF.PA) to the momentum universe, gated by a \u22652\u00d7 20-day average volume and a +3% gap filter, with sector-peer confirmation.",
+      "failed": false
+    },
+    {
+      "ticker": "ASML.AS",
+      "move_pct": 4.025,
+      "close": 1256.2,
+      "in_universe_of": [],
+      "was_traded_by": [],
+      "catalyst": "no obvious news catalyst found \u2014 likely a technical / sector-wide semiconductor move (AI-chip rebound); searches turned up nothing dated 2026-12-04.",
+      "miss_reason": "Outside any active strategy's universe: ASML.AS is a large-cap Dutch semiconductor-equipment name that no uk-eu strategy includes. With no news catalyst, a sector-beta move like this wouldn't trip a news-reactive filter either.",
+      "suggestion": "Add large-cap Euronext Amsterdam tech (ASML.AS, ASM International, BE Semiconductor) to the momentum-trader universe, and test a rule that enters on a \u2265+3% day when at least 3 European semis are also up \u2265+2%.",
+      "failed": false
+    },
+    {
+      "ticker": "ENR.DE",
+      "move_pct": 3.981,
+      "close": 133.74,
+      "in_universe_of": [],
+      "was_traded_by": [],
+      "catalyst": "no obvious news catalyst found for 2026-12-04; likely a sector or technical rebound in Siemens Energy (power/grid equipment). The Nov 10 buyback expansion (up to \u20ac9bn extra through FY2030) may be supportive.",
+      "miss_reason": "Outside any active strategy's universe: ENR.DE is a large-cap German industrial/energy-equipment name that no strategy's universe includes. With no same-day catalyst, a news-reactive bot would not have flagged it either.",
+      "suggestion": "Add ENR.DE (and peers such as SIE.DE) to the momentum-trader's uk-eu universe, with the usual volume floor and gap-up filters applied, so sector-driven +3-4% moves in large-cap energy-transition names are screened.",
+      "failed": false
+    },
+    {
+      "ticker": "ASM.AS",
+      "move_pct": 3.811,
+      "close": 664.6,
+      "in_universe_of": [],
+      "was_traded_by": [],
+      "catalyst": "No ASM-specific news found for 2026-12-04; likely a sector-wide semiconductor-equipment/AI-capex rally with ASML and BESI, not a stock-specific event.",
+      "miss_reason": "Outside any active strategy's universe: ASM International is a Dutch large-cap semiconductor-equipment name listed on Euronext Amsterdam, and no strategy's universe includes it. With no stock-specific catalyst, a news-reactive filter would not have fired either.",
+      "suggestion": "Add a 'eu_semicap' basket (ASM.AS, ASML.AS, BESI.AS, AIXA.DE) to the momentum-trader universe, gated on a sector-wide move (e.g. \u22653 names up \u22652% on the same day) so sector rallies are captured.",
+      "failed": false
+    },
+    {
+      "ticker": "STLAP.PA",
+      "move_pct": -7.032,
+      "close": 3.1665,
+      "in_universe_of": [],
+      "was_traded_by": [],
+      "catalyst": "No confirmed same-day news found for Stellantis on 2026-12-04; the -7% drop likely continues the sector's EU-policy and weak-demand pressure (Nov: EU Chinese-hybrid cap, Italy output cut, HSBC target cut).",
+      "miss_reason": "Outside any active strategy's universe: STLAP.PA is a Paris-listed large-cap European auto stock that no UK/EU strategy includes. A drift-style slide with no clear catalyst also wouldn't trigger a news-reactive entry, and the bot likely can't short.",
+      "suggestion": "Add large-cap EU autos (STLAP.PA, RNO.PA, VOW3.DE) to the mean-reversion universe, gated on a single-day drop of at least 6% with no earnings in the prior 5 days, or accept a no-op because the bot can't short.",
+      "failed": false
+    },
+    {
+      "ticker": "DB1.DE",
+      "move_pct": -4.911,
+      "close": 305.9,
+      "in_universe_of": [],
+      "was_traded_by": [],
+      "catalyst": "No confirmed news catalyst for the Dec 4 drop. Search found only a bitcoin/crypto sell-off and cyber-risk worries hitting Deutsche B\u00f6rse around Dec 3-4; the dates are unverified.",
+      "miss_reason": "Outside any active strategy's universe: DB1.DE is a large-cap German exchange operator (DAX) that no strategy includes. The -4.9% move also looks like a sector or macro drop, not a discrete event a news-reactive bot would trigger on.",
+      "suggestion": "Add DAX financials/exchange operators to the mean-reversion universe, with an entry rule for a \u22654% single-day drop on no company-specific news (RSI(2) < 10). Otherwise no change: the long-only bot can't short it.",
+      "failed": false
+    },
+    {
+      "ticker": "IGG.L",
+      "move_pct": -3.893,
+      "close": 9.38,
+      "in_universe_of": [],
+      "was_traded_by": [],
+      "catalyst": "No confirmed Dec 4 news found. IGG.L was still trading near post-profit-warning levels (~950p) after the early-Oct revenue guidance cut, so -3.9% is likely continued de-rating or a broker/sector move.",
+      "miss_reason": "Outside any active strategy's universe: IG Group is a UK mid-cap (FTSE 250) retail trading broker that none of the strategies cover. A grinding post-warning drift also has no fresh gap or volume spike for momentum or news filters to trigger on.",
+      "suggestion": "Add FTSE 250 financials to the mean-reversion/momentum universe, plus a post-guidance-cut drift flag (e.g. a 20-day drawdown over 20% after a single-day drop over 15%), instead of waiting for a daily gap trigger.",
+      "failed": false
+    },
+    {
+      "ticker": "DBK.DE",
+      "move_pct": -3.484,
+      "close": 30.33,
+      "in_universe_of": [],
+      "was_traded_by": [],
+      "catalyst": "No confirmed same-day driver found. Likely a continuation of the leaked-records scrutiny (Russian clients, Epstein payments) that hit DBK on Nov 17, or a broader European bank sell-off.",
+      "miss_reason": "Outside any active strategy's universe: DBK.DE is a large-cap German bank (DAX) that no strategy includes. A -3.5% move in a bank on headline and sector risk is also not a clean momentum or mean-reversion setup.",
+      "suggestion": "Add DAX/Stoxx 600 financials to the news-reactive strategy's universe, with a gate that flags any name down \u22653% on a \u22651.5\u00d7 volume spike. Long-only means this would mostly flag names to avoid, not trades.",
+      "failed": false
+    }
+  ],
+  "generated_at": "2026-12-04T16:02:23.101308+00:00"
+}
