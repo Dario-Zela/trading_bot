@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mahmood meets LGBTQ+ MPs after remarks on policing of Pride marches — 2026-12-05 — Trading Bot</title>
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=Source+Sans+3:wght@400;500;600;700&family=Newsreader:ital,wght@0,400;0,600;0,800;1,400&family=Crimson+Pro:ital,wght@0,400;0,600;0,800;1,400&family=Lora:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body class="page-news">
+  <nav class="app-nav">
+    <span class="brand">⚡ TRADING BOT</span>
+    <a class="nav-tab" href="../../index.html">Dashboard</a>
+<a class="nav-tab active" href="../../news/latest.html">News</a>
+<a class="nav-tab" href="../../macro/latest.html">Macro</a>
+<a class="nav-tab" href="../../evolution.html">Evolution</a>
+<a class="nav-tab" href="../../ml/index.html">ML lab</a>
+    <span class="spacer"></span>
+    
+    <div class="font-picker"><span class="label">Font</span><button data-font="classic">Classic</button><button data-font="newsreader">Newsreader</button><button data-font="crimson">Crimson</button><button data-font="lora">Lora</button></div>
+  </nav>
+  <main class="paper article-page"><div class="edition-nav" data-edition="2026-12-05" data-kind="news"><a class="edition-nav-link" data-role="prev" href="../2026-12-04/" title="2026-12-04">← prev</a><a class="edition-nav-link latest" href="../latest.html">latest ↑</a><a class="edition-nav-link disabled" data-role="next" href="#" aria-disabled="true">next →</a><a class="edition-nav-link all" href="../index.html">all</a></div><a class="back-link" href="index.html">← Back to the front page</a><div class="article-meta">WORLD · UK POLITICS · By C. Tanaka · 2026-12-05 · 2 min read</div><h1>Mahmood meets LGBTQ+ MPs after remarks on policing of Pride marches</h1><div class="callout" style="border-left-color: var(--c-front);"><div class="callout-label" style="color: var(--c-front);">In one sentence</div><div>Home Secretary Shabana Mahmood met LGBTQ+ MPs to defuse a row over her remarks on policing Pride, but nothing reported so far points to any change in police guidance.</div></div><div class="body"><p>The Home Secretary has moved to calm a row with LGBTQ+ MPs over her comments about how police handle Pride events. According to a Guardian Politics report, Shabana Mahmood met the MPs after her remarks drew criticism. The meeting reads as an attempt to contain a political dispute. Nothing in the available reporting suggests a change in policy.</p>
+<p>This account rests on that single report. The date of the meeting, who attended and what was said in the room have not been independently confirmed. No official readout from the Home Office or a second outlet was checked. The exact wording of Mahmood's original remarks is also unverified, so this article does not quote them or characterise them beyond saying they concerned the policing of Pride marches.</p>
+<h2>Why a meeting, not a policy</h2>
+<p>A Home Secretary who sits down with a group of MPs over her own words is usually doing one of two things. She may be signalling that a policy is under review, or she may be repairing relations before a disagreement hardens. The reporting available so far points to the second. It describes a meeting convened in response to a row. It does not describe a change to guidance for forces.</p>
+<p>That distinction matters because operational policing in England and Wales sits largely with chief constables and police and crime commissioners, within frameworks set by national bodies. The Home Secretary sets the political tone and controls some levers, but a remark about how Pride events are policed is not itself a change to how they are policed. Unless ministers or police leaders announce something concrete, the meeting is best understood as handling.</p>
+<h2>What to watch</h2>
+<p>Two things would change this assessment. The first is a Home Office or police-sector statement clarifying what Mahmood meant, ideally with a readout of the meeting. The second is any revision to guidance on policing demonstrations or Pride events. Neither has been reported.</p>
+<p>The row may also say something about the politics around her. Home Secretaries work under constant scrutiny from their own backbenchers as well as the opposition, and LGBTQ+ MPs are a visible, organised constituency within Parliament. A quick meeting is a low-cost way to show that their concerns have been heard.</p>
+<p>If the MPs come away satisfied, the episode will probably fade. If they say publicly that the meeting left their concerns unresolved, the dispute could return, particularly if it is linked to a specific decision about an upcoming event. At present the evidence supports only the narrow account: remarks, a row, a meeting.</p></div><section class="sources-block"><h4>Sources</h4><ol><li><a href="https://www.theguardian.com/politics" rel="nofollow noopener" target="_blank">Guardian Politics</a></li></ol></section><footer class="colophon">The Bot Tribune · 2026-12-05 · <a href="index.html">Back to the edition</a></footer></main>
+  
+<script>
+/* Edition-nav upgrade: on every news/macro page, find the .edition-nav
+   strip, read the current edition id from its data attribute, fetch the
+   sibling editions.json, and update the prev/next anchor hrefs. This
+   keeps an older edition's "next →" live without re-rendering its HTML
+   every time a new edition is published. */
+document.addEventListener('DOMContentLoaded', () => {
+  document.querySelectorAll('.edition-nav[data-edition]').forEach(async (nav) => {
+    const cur = nav.dataset.edition;
+    if (!cur) return;
+    try {
+      const resp = await fetch('../editions.json', { cache: 'no-cache' });
+      if (!resp.ok) return;
+      const list = await resp.json();
+      if (!Array.isArray(list) || list.length === 0) return;
+      // editions.json is newest-first; sort defensively in case
+      const ids = [...list].sort((a, b) => (a.id < b.id ? 1 : -1));
+      const idx = ids.findIndex(e => e.id === cur);
+      if (idx < 0) return;
+      const newer = idx > 0 ? ids[idx - 1] : null;        // 'next →'
+      const older = idx < ids.length - 1 ? ids[idx + 1] : null; // '← prev'
+      const setLink = (role, target) => {
+        const a = nav.querySelector(`.edition-nav-link[data-role="${role}"]`);
+        if (!a) return;
+        if (target) {
+          a.href = target.url;
+          a.title = target.id;
+          a.classList.remove('disabled');
+          a.removeAttribute('aria-disabled');
+          if (role === 'prev') a.textContent = '← prev';
+          if (role === 'next') a.textContent = 'next →';
+        } else {
+          a.href = '#';
+          a.classList.add('disabled');
+          a.setAttribute('aria-disabled', 'true');
+        }
+      };
+      setLink('prev', older);
+      setLink('next', newer);
+    } catch (e) { /* offline / no manifest — keep render-time links */ }
+  });
+});
+</script>
+
+  
+<script>
+const BOT_FONTS = {
+  classic:    { head: "'Playfair Display', Georgia, serif", body: "'Source Serif 4', Georgia, serif", sans: "'Source Sans 3', sans-serif" },
+  newsreader: { head: "'Newsreader', Georgia, serif",       body: "'Newsreader', Georgia, serif",      sans: "'Inter', sans-serif" },
+  crimson:    { head: "'Crimson Pro', Georgia, serif",      body: "'Crimson Pro', Georgia, serif",     sans: "'IBM Plex Sans', sans-serif" },
+  lora:       { head: "'Lora', Georgia, serif",             body: "'Lora', Georgia, serif",            sans: "'Lato', sans-serif" },
+};
+function applyBotFont(name) {
+  const f = BOT_FONTS[name] || BOT_FONTS.classic;
+  const r = document.documentElement.style;
+  r.setProperty('--serif-head', f.head);
+  r.setProperty('--serif-body', f.body);
+  r.setProperty('--sans', f.sans);
+  try { localStorage.setItem('botFont', name); } catch(e) {}
+  document.querySelectorAll('.font-picker button').forEach(b => {
+    b.classList.toggle('active', b.dataset.font === name);
+  });
+}
+document.addEventListener('DOMContentLoaded', () => {
+  document.querySelectorAll('.font-picker button').forEach(b => {
+    b.addEventListener('click', () => applyBotFont(b.dataset.font));
+  });
+  let saved = 'classic';
+  try { saved = localStorage.getItem('botFont') || 'classic'; } catch(e) {}
+  applyBotFont(saved);
+});
+</script>
+
+</body>
+</html>
