@@ -693,3 +693,22 @@
 - **news-reactive-disclosure@us** · `keep` · ✅ applied — It is inactive and holds Alpaca slot 3 but does not meet the demotion flag. Flagging for the human or the runtime backstop to reclaim the slot.
 - **mean-reverter-largecap-gap-reversal@us** · `promote` · ✅ applied — empty-slot backstop: highest-IC shadow US candidate (IC=+0.154, n=278) → Alpaca slot 2
   - details: `{"target_tier": "alpaca-paper", "alpaca_slot": 2, "enforcement": true, "slot_kind": "alpaca"}`
+
+## Weekly evolution — 2026-12-05
+
+- **ml-challenger@uk-eu** · `demote` · ⏭️ skipped — Strategy is evolution_frozen (experiment control) — 'demote' refused. (Dormant-execution case: 66,604 graded predictions, 0 trades, IC 0.023, and meets_demotion_criteria is true. The slot is refilled in the same run.)
+- **news-reactive-sentiment-gate@uk-eu** · `promote` · ⏭️ skipped — Does not meet promotion criteria
+  - details: `{"metrics": {"n_trades": 2, "hit_rate": 0.5, "total_pnl_gbp": 59.05, "avg_pnl_pct": 1.431, "max_drawdown_pct": -0.12, "n_predictions_graded": 473, "ic": 0.078, "decile_spread": -0.099}}`
+- **momentum-trader-llm-conviction-top3** · `deactivate` · ✅ applied — No edge in either region (IC 0.013 us, -0.026 uk-eu, decile spread -3.1 uk-eu) and 0 trades on 750 graded predictions. Frees a slot because the active count of 19 is over the cap of 18.
+  - details: `{"deactivated_at": "2026-12-05"}`
+- **mean-reverter-residual-return** · `deactivate` · ✅ applied — Superseded by mean-reverter-residual-return-weekly and mean-reverter-gap-industry-neutral, which have the same archetype and better IC (0.068 and 0.136 us). Its own IC is 0.03-0.06 with 0% hit rate at us. This brings the active count to 17, leaving room for one spawn.
+  - details: `{"deactivated_at": "2026-12-05"}`
+- **mean-reverter-gap-industry-neutral** · `spawn-variant` · ⏭️ skipped — variant_id 'mean-reverter-gap-industry-neutral-overnight-regime' is invalid — must match ^[a-z0-9][a-z0-9_-]{1,40}$
+- **news-reactive-sentiment-gate@us** · `mark-tier2-candidate` · ✅ applied — Leads on realised net-of-fee P&L and trade count. Its IC is modest, so it has not yet separated from the field.
+  - details: `{"tier2_marked_at": "2026-12-05", "thesis_present": true}`
+- **mean-reverter-gap-industry-neutral@us** · `mark-tier2-candidate` · ✅ applied — Replaces the collapsed largecap-gap as the runner-up. It has the best signal quality but no realised proof.
+  - details: `{"tier2_marked_at": "2026-12-05", "thesis_present": true}`
+- **mean-reverter-largecap-gap-reversal@us** · `unmark-tier2-candidate` · ✅ applied — The thesis missed: IC fell from 0.154 to -0.009 and decile spread to -3.6, and its one trade lost money. It is out-competed.
+- **mean-reverter-residual-return-weekly@uk-eu** · `unmark-tier2-candidate` · ✅ applied — IC has faded from 0.124 to 0.08 and it has 0 trades on 653 predictions. It is out-competed by the us-region leaders.
+- **mean-reverter-largecap-gap-reversal@us** · `keep` · ✅ applied — On Alpaca slot 2. It does not yet meet the demotion criteria (n=122 is below 150), so re-evaluate next week if IC stays near zero.
+- **news-reactive-agent-top-n@us** · `keep` · ✅ applied — On Alpaca slot 1 with IC 0.179 and decile spread 3.4. Its P&L is slightly negative on 7 trades, which is too small a sample to judge.

@@ -34,9 +34,12 @@ runs_in:
   tier: shadow
   alpaca_slot: null
   universe: t212_isa_us
-  tier2_candidate: false
-  tier2_marked_at: null
-  tier2_thesis: ''
+  tier2_candidate: true
+  tier2_marked_at: '2026-12-05'
+  tier2_thesis: "#1: only strategy with a real trade sample (14 trades, 64% hit rate,\
+    \ +\xA31,221, drawdown -0.36%) and IC 0.082 (n=443). Day-1 news edge is consistent\
+    \ with Lin et al. Next week it needs a hit rate above 55% at 20+ trades and IC\
+    \ above 0.10 to separate."
 - region: uk-eu
   tier: shadow
   t212_slot: null

@@ -6,7 +6,7 @@ description: 'Auto-spawned variant of mean-reverter on 2026-10-31 by the weekly 
   has IC 0.137, below the 0.20 spawn trigger, so a factor-adjusted signal is a fresh
   contender.'
 implementation: llm
-active: true
+active: false
 capital_gbp: 10000
 max_positions: 4
 max_position_pct: 30
@@ -49,3 +49,4 @@ prefilter_top_n: 100
 cost_gate_multiplier: 4.0
 last_tune_date: '2026-09-12'
 prefilter_sort_key: rsi_14_asc
+deactivated_at: '2026-12-05'

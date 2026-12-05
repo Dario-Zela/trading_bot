@@ -29,11 +29,9 @@ runs_in:
   tier: alpaca-paper
   alpaca_slot: 2
   universe: t212_isa_us
-  tier2_candidate: true
-  tier2_marked_at: '2026-11-28'
-  tier2_thesis: '#1: highest IC on the slate (0.154, n=278) with decile spread 4.2,
-    now on Alpaca paper. It must produce 10+ real trades with a hit rate above 50%
-    and hold IC above 0.12 to separate.'
+  tier2_candidate: false
+  tier2_marked_at: null
+  tier2_thesis: ''
 - region: uk-eu
   tier: shadow
   t212_slot: null
