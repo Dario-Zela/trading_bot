@@ -1,0 +1,122 @@
+{
+  "date": "2026-12-07",
+  "region": "us",
+  "universes_checked": [
+    "sp500"
+  ],
+  "n_tickers_checked": 503,
+  "summary": "Held 0 of today's 10 biggest US movers.\n\n\u2022 6 upside misses \u2014 FTNT +8%, AKAM +7%, ULTA +6%, F +6%, COO +6%. These cleared the universe screen but no strategy picked them up; the morning brief either filtered them on a catalyst/RSI/earnings rule or had nothing positive to trigger an entry.\n\n\u2022 4 downside moves (COHR -10%, ORCL -9%, MPWR -8%, AMD -8%) are unreachable on a long-only basket \u2014 no mechanism to express a short or pair-trade.\n\n\u2022 Most instructive miss: COHR (-9.53%) \u2014 No confirmed company-specific news found for 2026-12-07. The drop looks like a sector-wide pullback in optical/AI-hardware names, possibly with another block sale by a large holder. Why we passed: Outside any active strategy's universe: COHR is a mid/large-cap optical-components stock that no strategy includes. The move also had no identifiable catalyst, so a news-reactive bot had no signal. The bot can't short, so a -9.5% drop wouldn't have triggered an entry.",
+  "top_movers": [
+    {
+      "ticker": "FTNT",
+      "move_pct": 8.306,
+      "close": 178.25,
+      "in_universe_of": [],
+      "was_traded_by": [],
+      "catalyst": "No confirmed Dec 7 news found. FTNT rose ~12% on Dec 3 after executives outlined a subscription outlook at the UBS conference, so the +8.3% move likely extends that momentum or a cybersecurity sector rally.",
+      "miss_reason": "Outside any active strategy's universe: FTNT is a large-cap cybersecurity name that no strategy's universe includes. It also had no same-day catalyst, and the Dec 3 jump meant it was already extended by Dec 7, so the bot would have been late even with a momentum signal.",
+      "suggestion": "Add large-cap US tech/cybersecurity names (market cap > $20B, ADV > $200M) to the momentum-trader universe, with an entry rule such as a 5-day return > +10% on volume \u2265 1.5\u00d7 its 20-day average.",
+      "failed": false
+    },
+    {
+      "ticker": "AKAM",
+      "move_pct": 7.275,
+      "close": 108.82,
+      "in_universe_of": [],
+      "was_traded_by": [],
+      "catalyst": "Sector-wide cybersecurity rally after an NSA advisory urging faster migration to quantum-resistant encryption. Benzinga and GuruFocus found no AKAM-specific news; the +7.3% close is inferred from premarket moves.",
+      "miss_reason": "Outside any active strategy's universe (mid-cap ~$16B tech/CDN-security name not in any strategy's list). The move was a premarket sector-sentiment gap that a post-open momentum or news-reactive filter would see as already extended.",
+      "suggestion": "Add a sector-basket scanner (e.g. CIBR/HACK constituents) to the momentum universe, and admit any name gapping \u2265+5% premarket with \u22651.5\u00d7 average volume when \u22653 sector peers also gap \u2265+3%.",
+      "failed": false
+    },
+    {
+      "ticker": "ULTA",
+      "move_pct": 5.883,
+      "close": 673.89,
+      "in_universe_of": [],
+      "was_traded_by": [],
+      "catalyst": "No obvious news catalyst found for 2026-12-07. Searches only returned December 2025 Ulta stories (earnings beat and guidance raise, Jefferies upgrade). The move is likely sector or retail rotation, unconfirmed.",
+      "miss_reason": "Outside any active strategy's universe: ULTA is a roughly $30B mid/large-cap specialty retailer, and no strategy's list includes it. With no clear same-day catalyst, a news-reactive filter would also have had no trigger.",
+      "suggestion": "Add a daily 'top-gainer discovery' pass that admits any US name with a market cap above $5B, a close-to-close move of at least +4%, and volume at least 1.5x the 20-day average into momentum-trader's candidate list for the next session.",
+      "failed": false
+    },
+    {
+      "ticker": "F",
+      "move_pct": 5.83,
+      "close": 11.98,
+      "in_universe_of": [],
+      "was_traded_by": [],
+      "catalyst": "No dated catalyst found for Dec 7. Likely a sector or auto-stock rally, possibly tied to the Ford Energy storage story, but I could not confirm the date.",
+      "miss_reason": "Outside any active strategy's universe. F is a low-priced (~$12) large-cap auto stock, probably excluded by a price or sector filter. A +5.8% move with no clear news also gives a news-reactive bot nothing to trigger on.",
+      "suggestion": "Add liquid large-cap autos (F, GM, STLA) to the momentum universe, or relax the minimum-price filter to about $10. Gate entries on a close-to-close gain of at least 4% with volume at least 1.5x the 20-day average.",
+      "failed": false
+    },
+    {
+      "ticker": "COO",
+      "move_pct": 5.677,
+      "close": 61.06,
+      "in_universe_of": [],
+      "was_traded_by": [],
+      "catalyst": "No confirmed same-day driver. Search results show CooperCompanies' FQ4 report on Dec 3 (revenue growth under 1%, CEO Al White out, Rosebrough named executive chair). Today's +5.7% looks like a post-earnings and leadership-reset rebound.",
+      "miss_reason": "Outside any active strategy's universe: COO is a roughly $12B mid-cap medical-device/contact-lens name. The move is a drift or rebound several days after the catalyst, with no fresh gap or volume spike for momentum or news-reactive filters to trigger on.",
+      "suggestion": "Add mid-cap healthcare (market cap $5\u201320B) to the momentum universe, and add a post-earnings-drift rule that allows entry up to 5 sessions after the report when the close is up 5% or more on at least 1.5\u00d7 average volume.",
+      "failed": false
+    },
+    {
+      "ticker": "SBAC",
+      "move_pct": 4.576,
+      "close": 181.7,
+      "in_universe_of": [],
+      "was_traded_by": [],
+      "catalyst": "No dated Dec 7 article found. The likely driver is a tower-REIT rally tied to SpaceX's wireless and spectrum plans (towers as potential tenants hosts), alongside earlier SBA sale/takeover chatter.",
+      "miss_reason": "Outside any active strategy's universe: SBAC is a ~$20B mid-cap tower REIT, a defensive real-estate name that the momentum and news strategies don't screen. The move looks like a sector or narrative re-rating with no company-specific earnings event.",
+      "suggestion": "Add a tower/infrastructure REIT sector basket (SBAC, AMT, CCI) to the momentum-trader universe, with an entry rule on a sector-wide move of \u2265 +3% on \u22651.5\u00d7 average volume.",
+      "failed": false
+    },
+    {
+      "ticker": "COHR",
+      "move_pct": -9.532,
+      "close": 244.3,
+      "in_universe_of": [],
+      "was_traded_by": [],
+      "catalyst": "No confirmed company-specific news found for 2026-12-07. The drop looks like a sector-wide pullback in optical/AI-hardware names, possibly with another block sale by a large holder.",
+      "miss_reason": "Outside any active strategy's universe: COHR is a mid/large-cap optical-components stock that no strategy includes. The move also had no identifiable catalyst, so a news-reactive bot had no signal. The bot can't short, so a -9.5% drop wouldn't have triggered an entry.",
+      "suggestion": "Add high-beta AI-hardware names such as COHR to the mean-reversion universe. Flag any name with a one-day drop of 8% or more and no news as a candidate for a next-day bounce, subject to an RSI(2) < 10 filter.",
+      "failed": false
+    },
+    {
+      "ticker": "ORCL",
+      "move_pct": -9.444,
+      "close": 97.52,
+      "in_universe_of": [],
+      "was_traded_by": [],
+      "catalyst": "WSJ report that OpenAI's annualized revenue stalled near $50B (~20% below target) hit Oracle's OpenAI-dependent AI buildout, with record CDS spreads and a bondholder suit; stock fell to 2023 lows.",
+      "miss_reason": "Outside any active strategy's universe: ORCL is a mega-cap software and cloud name that no strategy includes. The drop was also a news and credit-driven gap-down, which a long-only momentum or mean-reversion bot wouldn't buy.",
+      "suggestion": "Add large-cap AI-infrastructure names like ORCL to the mean-reversion universe. Gate entries to skip catalyst-driven gap-downs (\u2264-8% with CDS or credit stress) until the earnings release (due next week) clears.",
+      "failed": false
+    },
+    {
+      "ticker": "MPWR",
+      "move_pct": -8.117,
+      "close": 1339.74,
+      "in_universe_of": [],
+      "was_traded_by": [],
+      "catalyst": "No company-specific news found. A Monday semiconductor and high-valuation tech selloff is the likely driver, but I couldn't date-confirm it to 12/7; a Benzinga/Webull item reports MPWR down ~7% on a Monday on that theme.",
+      "miss_reason": "Outside any active strategy's universe: MPWR is a ~$65B mid/large-cap analog/power semiconductor with a ~$1,340 share price. A sector-wide, newsless drop also gives a momentum or news-reactive bot no discrete entry signal.",
+      "suggestion": "Add a semiconductor sector-relative-weakness screen, e.g. SOXX down >3% with a name down >5% on >1.5x volume. Use it to block new longs, or to flag a mean-reversion watchlist entry the next day. Also consider adding high-priced semis to the universe.",
+      "failed": false
+    },
+    {
+      "ticker": "AMD",
+      "move_pct": -8.011,
+      "close": 451.14,
+      "in_universe_of": [],
+      "was_traded_by": [],
+      "catalyst": "No obvious news catalyst found for 2026-12-07; the -8% drop looks like an AI/semiconductor sector sell-off on AI valuation worries, not an AMD-specific event.",
+      "miss_reason": "Outside any active strategy's universe: AMD is a large-cap semiconductor name that no strategy's universe includes. A sector-wide technical drop with no discrete catalyst also gives a news-reactive bot nothing to trigger on.",
+      "suggestion": "Add large-cap semis (AMD, NVDA, AVGO) to a mean-reversion universe, with an entry rule like a close \u2264 -7% on \u22651.5\u00d7 20-day average volume; no change is needed for the long-only momentum strategies.",
+      "failed": false
+    }
+  ],
+  "generated_at": "2026-12-07T20:31:52.589462+00:00"
+}
