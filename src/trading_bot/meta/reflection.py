@@ -16,7 +16,11 @@ import logging
 import os
 from datetime import date
 
-from trading_bot.llm.claude_code import ClaudeCodeError, run_claude_for_json
+from trading_bot.llm.claude_code import (
+    ClaudeCodeError,
+    is_llm_configured,
+    run_claude_for_json,
+)
 from trading_bot.state.ledger import _iter_records  # noqa: WPS437 — internal but stable
 from trading_bot.state.paths import ledger_path, predictions_path
 from trading_bot.tools.history import get_history
@@ -134,8 +138,8 @@ def reflect_on_day(on_date: date, region: str | None = None) -> int:
     than one per trade — drastically cheaper and lets Claude see the full
     daily basket when reasoning about each pick.
     """
-    if not os.environ.get("CLAUDE_CODE_OAUTH_TOKEN"):
-        log.warning("Reflection skipped: CLAUDE_CODE_OAUTH_TOKEN not set")
+    if not is_llm_configured():
+        log.warning("Reflection skipped: no LLM credentials configured")
         return 0
 
     target = on_date.isoformat()
@@ -241,8 +245,8 @@ def reflect_predictions_on_day(on_date: date, region: str | None = None) -> int:
 
     Returns the number of prediction rows updated.
     """
-    if not os.environ.get("CLAUDE_CODE_OAUTH_TOKEN"):
-        log.warning("Prediction reflection skipped: CLAUDE_CODE_OAUTH_TOKEN not set")
+    if not is_llm_configured():
+        log.warning("Prediction reflection skipped: no LLM credentials configured")
         return 0
 
     target = on_date.isoformat()

@@ -19,7 +19,7 @@ permissions:
 
 jobs:
   run:
-    runs-on: ubuntu-latest
+    runs-on: ${{ vars.RUNNER_LABEL || 'ubuntu-latest' }}
     # 30 min was tight on a busy day: 42 candidates, 6 parallel Sonnet
     # article writers each doing WebSearch + WebFetch for images +
     # source verification. Worst-case path through the pipeline:
@@ -43,15 +43,21 @@ jobs:
           python -m pip install --upgrade pip
           pip install -e .
 
-      - name: Install Claude Code CLI
+      - name: Ensure LLM CLIs on PATH (Claude Code / Antigravity)
         run: |
-          curl -fsSL https://claude.ai/install.sh | bash
           echo "$HOME/.local/bin" >> $GITHUB_PATH
-          claude --version
+          export PATH="$HOME/.local/bin:$PATH"
+          if ! command -v claude >/dev/null 2>&1; then
+            curl -fsSL https://claude.ai/install.sh | bash || echo "Claude Code CLI install failed (will rely on Antigravity fallback)"
+          fi
+          claude --version || true
+          agy --version || echo "Antigravity CLI (agy) not installed on this runner"
 
       - name: Run daily news brief
         env:
           CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          LLM_PROVIDER: ${{ vars.LLM_PROVIDER || 'auto' }}
+          LLM_FALLBACK: ${{ vars.LLM_FALLBACK || 'true' }}
           ALPACA_API_KEY__1: ${{ secrets.ALPACA_API_KEY__1 }}
           ALPACA_API_SECRET__1: ${{ secrets.ALPACA_API_SECRET__1 }}
           BREVO_API_KEY: ${{ secrets.BREVO_API_KEY }}
@@ -104,6 +110,8 @@ jobs:
         if: failure()
         env:
           CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          LLM_PROVIDER: ${{ vars.LLM_PROVIDER || 'auto' }}
+          LLM_FALLBACK: ${{ vars.LLM_FALLBACK || 'true' }}
         run: |
           # Last-resort recovery: drive a Python helper that uses
           # the Claude Code CLI to actually read each conflicting

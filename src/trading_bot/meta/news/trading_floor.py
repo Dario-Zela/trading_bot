@@ -25,7 +25,11 @@ from dataclasses import dataclass, field
 from datetime import date, datetime
 from pathlib import Path
 
-from trading_bot.llm.claude_code import ClaudeCodeError, run_claude_for_json
+from trading_bot.llm.claude_code import (
+    ClaudeCodeError,
+    is_llm_configured,
+    run_claude_for_json,
+)
 from trading_bot.state.paths import ledger_path
 
 log = logging.getLogger(__name__)
@@ -102,8 +106,8 @@ def write_floor_briefs(today: date) -> list[FloorBrief]:
     if not pieces_spec:
         return []
 
-    if not os.environ.get("CLAUDE_CODE_OAUTH_TOKEN"):
-        log.error("CLAUDE_CODE_OAUTH_TOKEN not set — using fallback floor briefs")
+    if not is_llm_configured():
+        log.error("No LLM credentials configured — using fallback floor briefs")
         return [_fallback_floor_brief(kind, kicker_tag, data, day_to_use) for kind, kicker_tag, data in pieces_spec]
 
     briefs: list[FloorBrief] = []

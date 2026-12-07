@@ -233,6 +233,11 @@ def _take_profit_one_alpaca_slot(
         if ledger_row is None:
             log.debug("midday-tp: alpaca position %s has no open ledger row — skipping", symbol)
             continue
+        # Multi-day positions (hold_days >= 2) should let winners run
+        # under the trailing stop rather than getting clipped early on day 1.
+        if int(ledger_row.get("hold_days") or 1) >= 2:
+            continue
+
         sid = ledger_row.get("strategy_id") or ""
         tp_pct, factor, threshold = _strategy_thresholds(sid, default_factor)
         if tp_pct is None:
@@ -426,6 +431,11 @@ def _take_profit_one_t212_slot(
         # `pct_up` is unit-invariant — both prices share the same units.
         pct_up = (current_price_raw / avg_price_raw - 1.0) * 100.0
 
+        # Multi-day positions (hold_days >= 2) should let winners run
+        # under the trailing stop rather than getting clipped early on day 1.
+        if int(ledger_row.get("hold_days") or 1) >= 2:
+            continue
+
         sid = ledger_row.get("strategy_id") or ""
         tp_pct, factor, threshold = _strategy_thresholds(sid, default_factor)
         if tp_pct is None:
@@ -518,7 +528,7 @@ def _take_profit_one_t212_slot(
 
         _mark_exit(
             ledger_row=ledger_row, exit_price=exit_price_gbp,
-            reason="midday_take_profit",
+            reason="midday_take_profit", prices_are_gbp=True,
         )
         actions.append(TakeProfitAction(
             ticker=yf_ticker, slot=creds.slot, broker="t212",
@@ -579,6 +589,9 @@ def take_profit_shadow_strategies(
         if entry <= 0:
             continue
         pct_up = (current / entry - 1.0) * 100.0
+
+        if int(trade.get("hold_days") or 1) >= 2:
+            continue
 
         sid = trade.get("strategy_id") or ""
         tp_pct, factor, threshold = _strategy_thresholds(sid, default_tp_factor)
@@ -689,11 +702,18 @@ def _index_open_trades_by_ticker(*, tier: str) -> dict[str, dict]:
     return out
 
 
-def _mark_exit(*, ledger_row: dict, exit_price: float, reason: str) -> None:
-    """Write the exit to the ledger. Idempotent at the row level —
-    mark_trade_exited raises if the trade_id is already exited, so we
-    swallow the KeyError if we hit a race between this pass and the
-    EOD exit pipeline."""
+def _mark_exit(
+    *,
+    ledger_row: dict,
+    exit_price: float,
+    reason: str,
+    prices_are_gbp: bool = False,
+) -> None:
+    """Write the exit to the ledger with full FX conversion and fee deduction.
+
+    Idempotent at the row level — mark_trade_exited raises if the trade_id is
+    already exited, so we swallow the KeyError on race with the EOD pipeline.
+    """
     try:
         entry = float(ledger_row.get("entry_price") or 0)
         qty = float(ledger_row.get("quantity") or 0)
@@ -701,8 +721,16 @@ def _mark_exit(*, ledger_row: dict, exit_price: float, reason: str) -> None:
         return
     if entry <= 0 or qty <= 0:
         return
-    pnl_gbp = (exit_price - entry) * qty
-    pnl_pct = (exit_price / entry - 1.0) * 100.0
+    from trading_bot.executor.shadow import compute_exit_accounting
+    tier = ledger_row.get("tier") or "shadow"
+    pnl_gbp, pnl_pct, fees_gbp, fees_breakdown = compute_exit_accounting(
+        trade=ledger_row,
+        entry_price=entry,
+        exit_price=exit_price,
+        quantity=qty,
+        tier=tier,
+        prices_are_gbp=prices_are_gbp,
+    )
     try:
         mark_trade_exited(
             trade_id=ledger_row["trade_id"],
@@ -711,6 +739,8 @@ def _mark_exit(*, ledger_row: dict, exit_price: float, reason: str) -> None:
             pnl_gbp=pnl_gbp,
             pnl_pct=pnl_pct,
             exit_reason=reason,
+            fees_gbp=fees_gbp,
+            fees_breakdown=fees_breakdown,
         )
     except KeyError:
         log.info("midday-tp: trade %s already exited — skipping ledger update",

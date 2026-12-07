@@ -192,3 +192,48 @@ def test_shadow_take_profit_skips_when_price_lookup_fails(monkeypatch):
     actions = mt.take_profit_shadow_strategies(region="us")
     assert actions == []
     assert exits_called == []
+
+
+def test_shadow_take_profit_skips_multiday_positions(monkeypatch):
+    """Multi-day holds (hold_days >= 2) must not be clipped early by intraday TP."""
+    from trading_bot.executor import midday_take_profit as mt
+
+    _install("test-strat", _FakeCfg(take_profit_pct=5.0, midday_tp_factor=0.7))
+    fake_trade = {
+        "trade_id": "tx-md", "strategy_id": "test-strat", "region": "us",
+        "tier": "shadow", "ticker": "FAKE",
+        "entry_price": 100.0, "quantity": 1.0, "entry_date": "2026-05-27",
+        "hold_days": 3,
+    }
+    monkeypatch.setattr(mt, "read_open_trades", lambda **kw: [fake_trade])
+    monkeypatch.setattr(mt, "_current_prices_yf", lambda tickers: {"FAKE": 106.0})
+    exits_called: list[dict] = []
+    monkeypatch.setattr(mt, "_mark_exit", lambda **kw: exits_called.append(kw))
+
+    actions = mt.take_profit_shadow_strategies(region="us")
+    assert actions == []
+    assert exits_called == []
+
+
+def test_mark_exit_applies_fx_and_fees_for_shadow_usd(monkeypatch):
+    """_mark_exit must convert USD P&L to GBP and deduct round-trip FX fees."""
+    from trading_bot.executor import midday_take_profit as mt
+    from trading_bot.executor import shadow as sh
+
+    monkeypatch.setattr(sh, "to_gbp_multiplier", lambda ccy: 0.8 if ccy == "USD" else 1.0)
+    recorded: list[dict] = []
+    monkeypatch.setattr(mt, "mark_trade_exited", lambda **kw: recorded.append(kw))
+
+    row = {
+        "trade_id": "tx-fx", "ticker": "AAPL", "tier": "shadow",
+        "currency": "USD", "exchange": "NASDAQ", "instrument_type": "share",
+        "entry_price": 100.0, "quantity": 10.0,
+    }
+    mt._mark_exit(ledger_row=row, exit_price=110.0, reason="midday_take_profit")
+
+    assert len(recorded) == 1
+    call = recorded[0]
+    # Gross = (110 - 100) * 10 * 0.8 = £80.00; fees > £2 (0.15% FX each leg on £800 + £880)
+    assert call["fees_gbp"] > 2.0
+    assert abs((call["pnl_gbp"] + call["fees_gbp"]) - 80.0) < 1e-6
+    assert abs(call["pnl_pct"] - 10.0) < 1e-6

@@ -16,11 +16,15 @@ from dataclasses import dataclass, field
 from datetime import date, datetime, timedelta
 from pathlib import Path
 
+from trading_bot.executor.shadow import SHADOW_V2_CUTOVER_DATE
 from trading_bot.state.paths import ledger_path, predictions_path
 from trading_bot.state.predictions_archive import iter_predictions
 
 
 log = logging.getLogger(__name__)
+
+_REAL_PAPER_TIERS = {"alpaca-paper", "trading212-paper", "t212-live"}
+_REGION_BENCHMARKS = {"us": "SPY", "uk-eu": "VWRL.L"}
 
 
 @dataclass
@@ -36,10 +40,22 @@ class StrategyMetrics:
     n_wins: int = 0
     n_losses: int = 0
     total_pnl_gbp: float = 0.0
+    gross_pnl_gbp: float = 0.0
+    total_fees_gbp: float = 0.0
     avg_pnl_pct: float = 0.0
     hit_rate: float = 0.0       # n_wins / n_trades
     max_drawdown_pct: float = 0.0   # peak-to-trough on cumulative P&L
     pnl_per_week: list[float] = field(default_factory=list)
+
+    # Real paper-broker subset (never inflated by shadow simulation)
+    real_paper_n_trades: int = 0
+    real_paper_pnl_gbp: float = 0.0
+    real_paper_hit_rate: float = 0.0
+
+    # Benchmark comparison over the same window
+    benchmark_ticker: str | None = None
+    benchmark_return_pct: float | None = None
+    excess_return_pct: float | None = None
 
     # Prediction-derived
     n_predictions: int = 0
@@ -56,14 +72,13 @@ def compute_metrics(
     strategy_id: str,
     region: str,
     *,
-    window_days: int = 14,
+    window_days: int = 28,
     end_date: date | None = None,
 ) -> StrategyMetrics:
     """Compute metrics for a single (strategy, region) pair over the window.
 
-    Phase 11B — if the strategy has a `last_tune_date` (set by the
-    evolution agent on `tune` actions), the window starts from that
-    date so pre-tune trades don't dilute the post-tune signal.
+    Default window widened to 28 calendar days (~20 trading days) to curb
+    weekly promotion/demotion churn on small samples.
     """
     end = end_date or date.today()
     start = end - timedelta(days=window_days)
@@ -85,8 +100,10 @@ def compute_metrics(
         window_end=end.isoformat(),
     )
 
+    capital_gbp = _strategy_capital_gbp(strategy_id)
     trades_window = _read_trades(strategy_id, region, start, end)
-    _fill_trade_metrics(m, trades_window, _strategy_capital_gbp(strategy_id))
+    _fill_trade_metrics(m, trades_window, capital_gbp)
+    _fill_benchmark_metrics(m, region, start, end, capital_gbp)
 
     preds_window = _read_predictions(strategy_id, region, start, end)
     _fill_prediction_metrics(m, preds_window)
@@ -96,7 +113,7 @@ def compute_metrics(
 
 def compute_all_metrics(
     *,
-    window_days: int = 14,
+    window_days: int = 28,
     end_date: date | None = None,
 ) -> dict[tuple[str, str], StrategyMetrics]:
     """Compute metrics for every (strategy_id, region) pair seen in the window.
@@ -165,6 +182,8 @@ def _in_window(date_str: str | None, start: date, end: date) -> bool:
 
 def _read_trades(strategy_id: str, region: str, start: date, end: date) -> list[dict]:
     out = []
+    cutover = date.fromisoformat(SHADOW_V2_CUTOVER_DATE)
+    apply_shadow_cutover = end >= cutover
     for rec in _iter_lines(ledger_path()):
         if rec.get("strategy_id") != strategy_id:
             continue
@@ -177,6 +196,10 @@ def _read_trades(strategy_id: str, region: str, start: date, end: date) -> list[
         # Skip phantom trades (cancelled / cleared) — they're not real P&L
         if rec.get("exit_reason") in ("cancelled", "cleared"):
             continue
+        # Exclude pre-cutover distorted shadow rows once running post-cutover
+        if apply_shadow_cutover and (rec.get("tier") or "shadow").lower() == "shadow":
+            if (rec.get("entry_date") or "") < SHADOW_V2_CUTOVER_DATE:
+                continue
         out.append(rec)
     return out
 
@@ -211,23 +234,38 @@ def _fill_trade_metrics(m: StrategyMetrics, trades: list[dict], capital_gbp: flo
         return
     pnl_pcts: list[float] = []
     pnl_gbps: list[float] = []
+    fees_gbps: list[float] = []
     n_wins = n_losses = 0
+    rp_n = rp_wins = 0
+    rp_pnl = 0.0
     for t in trades:
         pnl_gbp = float(t.get("pnl_gbp") or 0.0)
+        fees_gbp = float(t.get("fees_gbp") or 0.0)
         pnl_pct = float(t.get("pnl_pct") or 0.0)
         pnl_gbps.append(pnl_gbp)
+        fees_gbps.append(fees_gbp)
         pnl_pcts.append(pnl_pct)
         if pnl_gbp > 0:
             n_wins += 1
         elif pnl_gbp < 0:
             n_losses += 1
+        if (t.get("tier") or "").lower() in _REAL_PAPER_TIERS:
+            rp_n += 1
+            rp_pnl += pnl_gbp
+            if pnl_gbp > 0:
+                rp_wins += 1
 
     m.n_trades = len(trades)
     m.n_wins = n_wins
     m.n_losses = n_losses
     m.total_pnl_gbp = round(sum(pnl_gbps), 2)
+    m.total_fees_gbp = round(sum(fees_gbps), 2)
+    m.gross_pnl_gbp = round(m.total_pnl_gbp + m.total_fees_gbp, 2)
     m.avg_pnl_pct = round(sum(pnl_pcts) / len(pnl_pcts), 3)
     m.hit_rate = round(n_wins / m.n_trades, 3) if m.n_trades else 0.0
+    m.real_paper_n_trades = rp_n
+    m.real_paper_pnl_gbp = round(rp_pnl, 2)
+    m.real_paper_hit_rate = round(rp_wins / rp_n, 3) if rp_n else 0.0
 
     # Max drawdown on the equity curve through the window
     sorted_trades = sorted(trades, key=lambda t: t.get("exit_date") or "")
@@ -243,6 +281,33 @@ def _fill_trade_metrics(m: StrategyMetrics, trades: list[dict], capital_gbp: flo
     # gate compares like-for-like across differently-sized strategies.
     denom = capital_gbp if capital_gbp > 0 else 10000.0
     m.max_drawdown_pct = round((max_dd / denom) * 100.0, 2)
+
+
+def _fill_benchmark_metrics(
+    m: StrategyMetrics,
+    region: str,
+    start: date,
+    end: date,
+    capital_gbp: float,
+) -> None:
+    """Populate passive benchmark return (SPY / VWRL.L) and excess return %."""
+    bench = _REGION_BENCHMARKS.get(region)
+    if not bench:
+        return
+    m.benchmark_ticker = bench
+    try:
+        from trading_bot.tools import get_history
+        lookback = max(5, (end - start).days + 5)
+        hist = get_history([bench], lookback_days=lookback, end_date=end)
+        bars = [b for b in (hist.get(bench) or []) if b.bar_date >= start]
+        if len(bars) >= 2 and bars[0].close > 0:
+            b_ret = (bars[-1].close / bars[0].close - 1.0) * 100.0
+            m.benchmark_return_pct = round(b_ret, 2)
+            denom = capital_gbp if capital_gbp > 0 else 10000.0
+            strat_ret = (m.total_pnl_gbp / denom) * 100.0
+            m.excess_return_pct = round(strat_ret - b_ret, 2)
+    except Exception:
+        pass
 
 
 def _fill_prediction_metrics(m: StrategyMetrics, preds: list[dict]) -> None:

@@ -138,19 +138,20 @@ def adjust_picks(
         except (TypeError, ValueError):
             pred_return_f = None
 
-        # Phase 12C — pick up the LLM's requested horizon. The cost gate
-        # scales linearly with hold_days so a 5-day pick must beat a 5×
-        # higher predicted-return bar than a 1-day pick. Rationale: the
-        # round-trip cost is paid once regardless, but the extra days
-        # carry extra market-exposure variance — only worth committing
-        # capital for if the thesis genuinely has more juice.
+        # Horizon handling: default to the strategy's configured hold_days
+        # (typically 3d swing rather than 1d intraday churn). UK LSE shares
+        # carry 0.5% entry stamp duty and require >= 5 trading days to
+        # amortize round-trip friction honestly.
+        default_hold = max(1, int(getattr(cfg, "hold_days", 3) or 3))
         try:
-            hold_days = int(item.get("hold_days") or 1)
+            hold_days = int(item.get("hold_days") or default_hold)
         except (TypeError, ValueError):
-            hold_days = 1
+            hold_days = default_hold
         if hold_days < 1:
-            hold_days = 1
-        horizon_multiplier = float(hold_days)
+            hold_days = default_hold
+        inst_type = infer_instrument_type(ticker)
+        if exch == "LSE" and inst_type == "share" and hold_days < 5:
+            hold_days = 5
 
         adj = PickAdjustment(
             ticker=ticker,
@@ -164,35 +165,33 @@ def adjust_picks(
         )
 
         if pred_return_f is not None:
-            # Base threshold: the configured multiplier × round-trip cost
-            # × horizon multiplier (Phase 12C). For hold_days=1 the
-            # horizon multiplier is 1.0 and behaviour matches Wave 1.
-            # If we're re-entering a recently trailed-out name, we DO pay
-            # the round-trip cost a second time within the pair — add ONE
-            # extra round-trip cost on top of the configured threshold
-            # (NOT a 2× multiplier on cost_pct, which would compound with
-            # cost_gate_multiplier to 4× the intended barrier).
-            base_threshold = cfg.cost_gate_multiplier * cost_pct * horizon_multiplier
+            # Round-trip cost is paid ONCE regardless of hold_days, while
+            # multi-day expected edge scales sub-linearly (~sqrt(hold_days))
+            # relative to the 1-day forecast. Previously multiplying cost by
+            # `hold_days` forced 5-day picks to beat 5× the fee bar on a 1d
+            # forecast, starving multi-day holds into dormancy.
+            import math
+            effective_expected_return = pred_return_f * math.sqrt(hold_days)
+            base_threshold = cfg.cost_gate_multiplier * cost_pct
             threshold = base_threshold
             if trail_record:
                 threshold += cost_pct
-            if pred_return_f < threshold:
+            if effective_expected_return < threshold:
                 adj.dropped = True
                 horizon_tag = (
-                    f" × {horizon_multiplier:.0f} (hold {hold_days}d)"
+                    f" (horizon-adj {effective_expected_return:+.2f}% over {hold_days}d)"
                     if hold_days > 1 else ""
                 )
                 if trail_record:
                     adj.drop_reason = (
-                        f"predicted {pred_return_f:+.2f}% < base {base_threshold:.2f}% "
-                        f"{horizon_tag} + re-entry surcharge {cost_pct:.2f}% = "
-                        f"{threshold:.2f}% threshold"
+                        f"predicted {pred_return_f:+.2f}%{horizon_tag} < base {base_threshold:.2f}% "
+                        f"+ re-entry surcharge {cost_pct:.2f}% = {threshold:.2f}% threshold"
                     )
                 else:
                     adj.drop_reason = (
-                        f"predicted {pred_return_f:+.2f}% < "
+                        f"predicted {pred_return_f:+.2f}%{horizon_tag} < "
                         f"{cfg.cost_gate_multiplier:.1f}× round-trip cost "
-                        f"{cost_pct:.2f}%{horizon_tag} (= {threshold:.2f}% threshold)"
+                        f"{cost_pct:.2f}% (= {threshold:.2f}% threshold)"
                     )
                 adjustments.append(adj)
                 continue
@@ -204,6 +203,7 @@ def adjust_picks(
         adjustments.append(adj)
         item = dict(item)
         item["allocation_pct"] = adjusted_alloc
+        item["hold_days"] = hold_days
         out.append(item)
 
     # Phase 11E — correlation-aware sizing. Once we know which picks

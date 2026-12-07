@@ -21,7 +21,7 @@ permissions:
 
 jobs:
   run:
-    runs-on: ubuntu-latest
+    runs-on: ${{ vars.RUNNER_LABEL || 'ubuntu-latest' }}
     steps:
       - name: Check out repo
         uses: actions/checkout@v5
@@ -39,11 +39,15 @@ jobs:
           python -m pip install --upgrade pip
           pip install -e .
 
-      - name: Install Claude Code CLI
+      - name: Ensure LLM CLIs on PATH (Claude Code / Antigravity)
         run: |
-          curl -fsSL https://claude.ai/install.sh | bash
           echo "$HOME/.local/bin" >> $GITHUB_PATH
-          claude --version
+          export PATH="$HOME/.local/bin:$PATH"
+          if ! command -v claude >/dev/null 2>&1; then
+            curl -fsSL https://claude.ai/install.sh | bash || echo "Claude Code CLI install failed (will rely on Antigravity fallback)"
+          fi
+          claude --version || true
+          agy --version || echo "Antigravity CLI (agy) not installed on this runner"
 
       - name: Restore OHLCV cache
         # missed-movers + reflection prep call get_history() during the
@@ -60,6 +64,8 @@ jobs:
       - name: Scan external research (Sonnet + WebSearch)
         env:
           CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          LLM_PROVIDER: ${{ vars.LLM_PROVIDER || 'auto' }}
+          LLM_FALLBACK: ${{ vars.LLM_FALLBACK || 'true' }}
         run: |
           # Runs BEFORE the evolution agent so the brief it produces
           # is the freshest available when the evolution prompt reads
@@ -73,6 +79,8 @@ jobs:
       - name: Run weekly evolution
         env:
           CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          LLM_PROVIDER: ${{ vars.LLM_PROVIDER || 'auto' }}
+          LLM_FALLBACK: ${{ vars.LLM_FALLBACK || 'true' }}
           ALPACA_API_KEY__1: ${{ secrets.ALPACA_API_KEY__1 }}
           ALPACA_API_SECRET__1: ${{ secrets.ALPACA_API_SECRET__1 }}
           ALPACA_API_KEY__2: ${{ secrets.ALPACA_API_KEY__2 }}

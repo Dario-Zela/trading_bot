@@ -13,8 +13,8 @@ max_position_pct: 30
 min_position_gbp: 50
 use_stops: true
 use_take_profits: true
-stop_loss_pct: -3.0
-take_profit_pct: 4.0
+stop_loss_pct: -4.5
+take_profit_pct: 8.0
 tools:
 - get_universe
 - get_history
@@ -49,3 +49,4 @@ prefilter_top_n: 100
 cost_gate_multiplier: 4.0
 last_tune_date: '2026-09-12'
 prefilter_sort_key: rsi_14_asc
+hold_days: 5

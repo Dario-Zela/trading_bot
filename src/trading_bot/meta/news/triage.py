@@ -21,7 +21,11 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from dataclasses import asdict, dataclass, field
 from datetime import date
 
-from trading_bot.llm.claude_code import ClaudeCodeError, run_claude_for_json
+from trading_bot.llm.claude_code import (
+    ClaudeCodeError,
+    is_llm_configured,
+    run_claude_for_json,
+)
 from trading_bot.meta.news.discovery import Candidate
 
 log = logging.getLogger(__name__)
@@ -60,8 +64,8 @@ def triage_candidates(
     descending. Publisher applies its own cut."""
     if not candidates:
         return []
-    if not os.environ.get("CLAUDE_CODE_OAUTH_TOKEN"):
-        log.error("CLAUDE_CODE_OAUTH_TOKEN not set — triage cannot run, returning candidates as-is")
+    if not is_llm_configured():
+        log.error("No LLM credentials configured — triage cannot run, returning candidates as-is")
         return [_fallback_triaged(c) for c in candidates]
 
     log.info("Triage: scoring %d candidates (max %d in parallel)", len(candidates), _MAX_PARALLEL)

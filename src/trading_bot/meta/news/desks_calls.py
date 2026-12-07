@@ -28,7 +28,11 @@ import uuid
 from dataclasses import dataclass, field
 from datetime import date, datetime, timedelta, timezone
 
-from trading_bot.llm.claude_code import ClaudeCodeError, run_claude_for_json
+from trading_bot.llm.claude_code import (
+    ClaudeCodeError,
+    is_llm_configured,
+    run_claude_for_json,
+)
 from trading_bot.meta.news.publisher import NewsPlan
 from trading_bot.meta.news.triage import TriagedCandidate
 from trading_bot.state.predictions_log import (
@@ -60,8 +64,8 @@ def build_desks_calls(plan: NewsPlan, triaged: list[TriagedCandidate], today: da
 
 
 def _generate_predictions(plan: NewsPlan, triaged: list[TriagedCandidate], today: date) -> list[Prediction]:
-    if not os.environ.get("CLAUDE_CODE_OAUTH_TOKEN"):
-        log.error("CLAUDE_CODE_OAUTH_TOKEN not set — no fresh predictions written")
+    if not is_llm_configured():
+        log.error("No LLM credentials configured — no fresh predictions written")
         return []
     if not plan.pieces:
         return []

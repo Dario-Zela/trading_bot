@@ -29,6 +29,7 @@ from dataclasses import asdict
 from datetime import date, datetime, timezone
 from pathlib import Path
 
+from trading_bot.llm.claude_code import is_llm_configured
 from trading_bot.meta.news.article_writer import articles_to_json, write_articles
 from trading_bot.meta.news.bot_summary import compress_bot_summary
 from trading_bot.meta.news.brief_writer import briefs_to_json, write_briefs
@@ -48,9 +49,9 @@ def run_daily_news_brief(today: date) -> dict:
 
     Returns a summary dict with stage counts + the public URL.
     """
-    if not os.environ.get("CLAUDE_CODE_OAUTH_TOKEN"):
-        log.error("CLAUDE_CODE_OAUTH_TOKEN not set — skipping daily news brief")
-        return {"skipped": True, "reason": "no oauth token"}
+    if not is_llm_configured():
+        log.error("No LLM credentials configured — skipping daily news brief")
+        return {"skipped": True, "reason": "no llm credentials"}
 
     pipeline_state: dict = {"date": today.isoformat(), "stages": {}}
 

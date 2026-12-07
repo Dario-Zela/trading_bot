@@ -19,7 +19,11 @@ from datetime import date
 from pathlib import Path
 
 from trading_bot.executor.base import TradeIntent
-from trading_bot.llm.claude_code import ClaudeCodeError, run_claude_for_json
+from trading_bot.llm.claude_code import (
+    ClaudeCodeError,
+    is_llm_configured,
+    run_claude_for_json,
+)
 from trading_bot.state.predictions import PredictionRecord, append_prediction
 from trading_bot.strategy.base import Strategy
 from trading_bot.tools import (
@@ -249,11 +253,10 @@ class LLMStrategy(Strategy):
 
         # Fail fast if auth isn't configured — pre-fetching yfinance data for
         # 500 tickers takes ~40s and we'd rather skip the strategy cleanly.
-        import os
-        if not os.environ.get("CLAUDE_CODE_OAUTH_TOKEN"):
+        if not is_llm_configured():
             log.error(
-                "%s: CLAUDE_CODE_OAUTH_TOKEN not set — skipping LLM strategy. "
-                "Run `claude setup-token` locally and add the token as a repo secret.",
+                "%s: no LLM credentials configured (CLAUDE_CODE_OAUTH_TOKEN or Gemini CLI auth) "
+                "— skipping LLM strategy.",
                 cfg.id,
             )
             return []
@@ -590,13 +593,12 @@ class LLMStrategy(Strategy):
             f"fee floor — they cost the strategy money even when the price "
             f"call is right.\n"
             f"\n"
-            f"**Multi-day holds raise the bar.** The gate's threshold is "
-            f"multiplied by `hold_days` — a 5-day pick must beat "
-            f"5 × {cfg.cost_gate_multiplier:.1f}× round-trip cost. So if "
-            f"the cost is 0.4%, a 1-day pick needs >{cfg.cost_gate_multiplier * 0.4:.1f}% "
-            f"predicted return; a 5-day pick needs >{cfg.cost_gate_multiplier * 0.4 * 5:.1f}%. "
-            f"Don't reach for a longer hold to get more conviction — pick "
-            f"the shortest horizon the thesis allows.\n"
+            f"**Multi-day swings amortize costs.** Round-trip fees (FX + stamp duty) "
+            f"are paid ONCE per trade. The cost gate scales your 1-day forecast by "
+            f"`sqrt(hold_days)` against {cfg.cost_gate_multiplier:.1f}× round-trip cost. "
+            f"Prefer `3` or `5` trading days as the default swing horizon (UK LSE shares "
+            f"carrying 0.5% stamp duty automatically enforce `hold_days >= 5`). Only use "
+            f"`1` day for exceptional intraday catalysts that clear fees on their own.\n"
         )
 
         # Trading-cost awareness — strategies are routed through
@@ -818,22 +820,20 @@ class LLMStrategy(Strategy):
             "and `take_profit_pct` > 0 if set, or both null. Cash is a valid position — "
             "return `picks: []` if nothing is compelling, but still score every "
             "candidate in `predictions`.\n\n"
-            "**`hold_days` — pick the right horizon for the thesis.** "
-            "Choose from {1, 2, 3, 5, 10} trading days. The cost gate scales "
-            "linearly with horizon, so a 5-day pick must clear a 5× higher "
-            "predicted-return bar than a 1-day pick — only ask for the longer "
-            "hold if the thesis genuinely needs it. Guidance:\n"
-            "- `1` — event-driven, earnings reaction, catalyst-priced-in-today, "
-            "gap continuation. Default for momentum scalps.\n"
-            "- `2-3` — multi-day momentum continuation, breakout confirmation, "
-            "sector rotation that needs a couple of sessions to play out.\n"
-            "- `5` — mean reversion to 20d SMA, macro-aligned overshoots, "
-            "post-earnings drift, technical setups with stop wider than 1d "
-            "noise allows.\n"
-            "- `10` — strategic/positional plays where the thesis is structural "
-            "(macro regime shift, central-bank pivot, commodity supercycle).\n"
-            "If unsure, `1` is always safe. Stops + take-profits remain bracket "
-            "orders that fire intra-day regardless of `hold_days`.\n\n"
+            "**`hold_days` — prefer multi-day swing horizons (`3` or `5` days).** "
+            "Choose from {1, 2, 3, 5, 10} trading days. Round-trip costs are paid "
+            "once, so multi-day holds amortize spread, FX, and stamp duty far better "
+            "than same-day round-trips. Guidance:\n"
+            "- `3` — default swing horizon for momentum, breakout continuation, "
+            "or news follow-through.\n"
+            "- `5` — mean reversion, post-earnings drift, macro setups, and ALL "
+            "UK LSE shares subject to 0.5% stamp duty (enforced automatically).\n"
+            "- `10` — structural/positional macro or sector-rotation plays.\n"
+            "- `1` or `2` — only for high-conviction short catalysts where expected "
+            "edge cleanly beats round-trip fees without overnight exposure.\n"
+            f"If unsure, default to `{getattr(cfg, 'hold_days', 3)}`. Stops + take-profits "
+            "remain bracket orders that fire intra-day; use wider stops (-4% to -6%) "
+            "with >=1.5x reward-to-risk on multi-day swings.\n\n"
             "Full required shape:\n\n"
             "```json\n"
             "{ \"predictions\": [...], \"picks\": [...] }\n"
@@ -1117,23 +1117,22 @@ class LLMStrategy(Strategy):
             stop = item.get("stop_loss_pct")
             tp = item.get("take_profit_pct")
 
-            # Phase 12B — hold_days must be in the whitelist or we fall back
-            # to 1 (Wave 1 same-day behaviour). The whitelist is small so the
-            # LLM can't pick e.g. 17 days, which would slip past every cost-
-            # gate calibration we've done.
+            default_hold = int(getattr(cfg, "hold_days", 3) or 3)
+            if default_hold not in (1, 2, 3, 5, 10):
+                default_hold = 3
             hold_raw = item.get("hold_days")
-            hold_days = 1
+            hold_days = default_hold
             if hold_raw is not None:
                 try:
                     hold_int = int(float(hold_raw))
                 except (TypeError, ValueError):
-                    hold_int = 1
+                    hold_int = default_hold
                 if hold_int in (1, 2, 3, 5, 10):
                     hold_days = hold_int
                 else:
                     log.warning(
-                        "%s: %s hold_days=%s not in {1,2,3,5,10} — defaulting to 1",
-                        cfg.id, ticker, hold_raw,
+                        "%s: %s hold_days=%s not in {1,2,3,5,10} — defaulting to %d",
+                        cfg.id, ticker, hold_raw, default_hold,
                     )
 
             intents.append(

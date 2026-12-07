@@ -46,7 +46,12 @@ from pathlib import Path
 
 import markdown as md_lib
 
-from trading_bot.llm.claude_code import ClaudeCodeError, run_claude, run_claude_for_json
+from trading_bot.llm.claude_code import (
+    ClaudeCodeError,
+    is_llm_configured,
+    run_claude,
+    run_claude_for_json,
+)
 from trading_bot.meta.news.article_writer import FullArticle, articles_to_json, write_articles
 from trading_bot.meta.news.brief_writer import Brief, briefs_to_json, write_briefs
 from trading_bot.meta.news.publisher import NewsPlan, PlannedPiece, plan_to_json
@@ -112,9 +117,9 @@ def run_macro_v2(today: date) -> dict:
 
     Skipped silently if OAUTH token unavailable (returns the existing
     legacy macro agent's behaviour for compatibility)."""
-    if not os.environ.get("CLAUDE_CODE_OAUTH_TOKEN"):
-        log.error("CLAUDE_CODE_OAUTH_TOKEN not set — skipping macro v2")
-        return {"skipped": True, "reason": "no oauth token"}
+    if not is_llm_configured():
+        log.error("No LLM credentials configured — skipping macro v2")
+        return {"skipped": True, "reason": "no llm credentials"}
 
     week_id = _iso_week(today)
     log.info("=== Macro v2 — week %s ===", week_id)
@@ -221,7 +226,7 @@ def _gather_snapshot_safely() -> dict:
 def _publish_macro_plan(today: date, week_id: str, snapshot: dict) -> NewsPlan:
     """Run the macro publisher. Falls back to a heuristic plan on
     failure so the page still renders."""
-    if not os.environ.get("CLAUDE_CODE_OAUTH_TOKEN"):
+    if not is_llm_configured():
         return _heuristic_macro_plan(today, week_id, snapshot)
     prompt = _build_publish_prompt(today, week_id, snapshot)
     try:
@@ -466,7 +471,7 @@ def _build_synthetic_triaged(plan: NewsPlan, snapshot: dict) -> list[TriagedCand
 # ---------------------------------------------------------------------------
 
 def _generate_predictions(today: date, week_id: str, snapshot: dict, plan: NewsPlan) -> list[Prediction]:
-    if not os.environ.get("CLAUDE_CODE_OAUTH_TOKEN"):
+    if not is_llm_configured():
         return []
     if not plan.pieces:
         return []
@@ -622,7 +627,7 @@ def _gather_macro_homework() -> list[Prediction]:
 # ---------------------------------------------------------------------------
 
 def _compress_for_strategies(today: date, snapshot: dict, plan: NewsPlan) -> str:
-    if not os.environ.get("CLAUDE_CODE_OAUTH_TOKEN"):
+    if not is_llm_configured():
         return _fallback_for_strategies(snapshot)
 
     plan_block = "\n".join(

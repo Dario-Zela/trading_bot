@@ -25,7 +25,7 @@ from dataclasses import dataclass, field
 from datetime import date, datetime, timezone
 from pathlib import Path
 
-from trading_bot.llm.claude_code import ClaudeCodeError, run_claude
+from trading_bot.llm.claude_code import ClaudeCodeError, is_llm_configured, run_claude
 from trading_bot.state.paths import STATE_ROOT
 from trading_bot.tools import (
     get_commodity_prices,
@@ -60,9 +60,9 @@ class MacroPrediction:
 
 def run_weekly_macro(today: date) -> dict:
     """Run one full weekly cycle. Returns a small summary dict for logging."""
-    if not os.environ.get("CLAUDE_CODE_OAUTH_TOKEN"):
-        log.error("CLAUDE_CODE_OAUTH_TOKEN not set — skipping macro agent")
-        return {"skipped": True, "reason": "no oauth token"}
+    if not is_llm_configured():
+        log.error("No LLM credentials configured — skipping macro agent")
+        return {"skipped": True, "reason": "no llm credentials"}
 
     week_id = _iso_week(today)
     log.info("macro: starting weekly run for %s", week_id)

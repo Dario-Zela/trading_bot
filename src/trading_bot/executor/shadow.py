@@ -21,15 +21,71 @@ from trading_bot.tools.fx import to_gbp_multiplier
 
 _TIER = "shadow"
 
+# Date from which ShadowExecutor uses live intraday / same-day verified
+# fills with proper FX sizing and midday-TP fee accounting. Evolution
+# metrics and dashboard views use this cutover to separate honest shadow
+# telemetry from legacy distorted rows without fabricating past prices.
+SHADOW_V2_CUTOVER_DATE = "2026-12-07"
+
+# Conservative simulated slippage on shadow market entries (5 bps).
+SHADOW_ENTRY_SLIPPAGE_BPS = 5.0
+
+
+def _fetch_live_prices(tickers: list[str]) -> dict[str, float]:
+    """Fetch live intraday prices (GBp-normalised for .L) via yfinance."""
+    from trading_bot.executor.midday_take_profit import _current_prices_yf
+    return _current_prices_yf(tickers)
+
+
+def compute_exit_accounting(
+    *,
+    trade: dict,
+    entry_price: float,
+    exit_price: float,
+    quantity: float,
+    tier: str,
+    prices_are_gbp: bool = False,
+) -> tuple[float, float, float, dict]:
+    """Compute net GBP P&L, raw price return %, total fees GBP, and fee breakdown.
+
+    Shared by ShadowExecutor.exit_scheduled() and midday_take_profit._mark_exit()
+    so every exit path applies identical FX conversion and fee deduction.
+    """
+    ticker = trade.get("ticker") or ""
+    native_ccy = (trade.get("currency") or "USD").upper()
+    exch = trade.get("exchange") or (yf_ticker_classify(ticker)[0] if ticker else "")
+    if prices_are_gbp or native_ccy == "GBP":
+        native_to_gbp = 1.0
+    else:
+        native_to_gbp = to_gbp_multiplier(native_ccy) or float(trade.get("entry_fx_rate") or 1.0)
+
+    gross_pnl_gbp = (exit_price - entry_price) * quantity * native_to_gbp
+    entry_notional_gbp = abs(entry_price * quantity * native_to_gbp)
+    exit_notional_gbp = abs(exit_price * quantity * native_to_gbp)
+    fees = compute_fees(TradeContext(
+        tier=tier,
+        currency=native_ccy,
+        exchange=exch,
+        instrument_type=trade.get("instrument_type") or "share",
+        entry_notional_gbp=entry_notional_gbp,
+        exit_notional_gbp=exit_notional_gbp,
+        quantity=abs(quantity),
+    ))
+    fees_gbp = fees.total_gbp
+    fees_breakdown = fees.as_dict()
+    pnl_gbp = gross_pnl_gbp - fees_gbp
+    pnl_pct = (exit_price / entry_price - 1.0) * 100.0 if entry_price > 0 else 0.0
+    return pnl_gbp, pnl_pct, fees_gbp, fees_breakdown
+
 
 class ShadowExecutor(Executor):
     """Records trades on paper using real market prices. No orders placed anywhere.
 
-    Entry: looks up the most recent close as the assumed fill price (Wave 1 simplification —
-    we'll switch to the day's open price once we run intraday and have access to that bar).
-    Exit: looks up the close on the exit date, computes P&L.
-    Stops / take-profits: simulated at end-of-day by checking the intra-day high/low against
-    the trigger prices and recording the trigger fill if hit.
+    Entry: prefers live intraday quote (+ slippage) so shadow matches real
+    broker entry timing and cannot capture overnight gaps via yesterday's close.
+    Falls back to today's verified open bar; refuses yesterday's close.
+    Exit: uses today's verified bar or live intraday quote at EOD, computes
+    FX-converted net-of-fee P&L.
     """
 
     def enter(
@@ -45,44 +101,51 @@ class ShadowExecutor(Executor):
             return
 
         tickers = [i.ticker for i in intents]
-        # Phase 11A — pull a longer history so we can compute a 20-day
-        # average and catch anomalous prints. Earlier we only fetched
-        # 2 days which gave the sanity check no basis to judge.
-        history = get_history(tickers, lookback_days=22, end_date=on_date)
+        # Phase 11A — pull 22d history for price-sanity check; max_grace_days=0
+        # ensures we never silently treat yesterday's cached bar as today's open.
+        try:
+            history = get_history(tickers, lookback_days=22, end_date=on_date, max_grace_days=0)
+        except TypeError:
+            # Back-compat for unit-test stubs that don't accept max_grace_days.
+            history = get_history(tickers, lookback_days=22, end_date=on_date)
+        live_prices = _fetch_live_prices(tickers)
 
         from trading_bot.tools.price_sanity import is_price_anomalous
 
         for intent in intents:
-            bars = history.get(intent.ticker)
-            if not bars:
-                # No price data available; skip this intent. Wave 1 doesn't have
-                # a richer fallback — we just don't record the trade.
-                continue
-            # Use today's open when today's bar is available — exit will
-            # use today's close, so a same-day round-trip captures the
-            # day's actual move. Without this, both legs read .close of
-            # the same bar and pnl collapses to 0.
-            entry_bar = bars[-1]
-            if entry_bar.bar_date == on_date:
-                entry_price = entry_bar.open
+            bars = history.get(intent.ticker) or []
+            live_px = live_prices.get(intent.ticker)
+            if live_px is not None and live_px > 0:
+                entry_price = live_px * (1.0 + SHADOW_ENTRY_SLIPPAGE_BPS / 10_000.0)
+            elif bars and bars[-1].bar_date == on_date and bars[-1].open > 0:
+                entry_price = bars[-1].open
             else:
-                entry_price = entry_bar.close
+                log.warning(
+                    "%s: skipping shadow entry on %s — no live quote or %s open bar "
+                    "(refusing yesterday's close to avoid overnight-gap look-ahead)",
+                    strategy_id, intent.ticker, on_date.isoformat(),
+                )
+                continue
 
             # Phase 11A — drop on anomalous prices. Catches the
             # SNDK-at-$1407 case where yfinance returned a split-
             # not-adjusted close so the shadow filled at a fictional
             # notional 30× the real one.
-            bad, reason = is_price_anomalous(close=entry_price, bars=bars)
-            if bad:
-                log.warning(
-                    "%s: skipping shadow entry on %s — %s",
-                    strategy_id, intent.ticker, reason,
-                )
-                continue
-            allocation_gbp = capital_gbp * (intent.allocation_pct / 100.0)
-            quantity = allocation_gbp / entry_price if entry_price > 0 else 0.0
+            if bars:
+                bad, reason = is_price_anomalous(close=entry_price, bars=bars)
+                if bad:
+                    log.warning(
+                        "%s: skipping shadow entry on %s — %s",
+                        strategy_id, intent.ticker, reason,
+                    )
+                    continue
 
             exch, ccy = yf_ticker_classify(intent.ticker)
+            native_to_gbp = 1.0 if ccy == "GBP" else (to_gbp_multiplier(ccy) or 1.0)
+            allocation_gbp = capital_gbp * (intent.allocation_pct / 100.0)
+            allocation_native = allocation_gbp / native_to_gbp if native_to_gbp > 0 else allocation_gbp
+            quantity = allocation_native / entry_price if entry_price > 0 else 0.0
+
             # Phase 12A — compute target_exit_date from hold_days.
             from trading_bot.tools.calendar import add_trading_days
             hold_days = max(1, int(intent.hold_days))
@@ -107,6 +170,7 @@ class ShadowExecutor(Executor):
                 currency=ccy,
                 exchange=exch,
                 instrument_type="share",
+                entry_fx_rate=native_to_gbp,
                 hold_days=hold_days,
                 target_exit_date=target_exit.isoformat(),
             )
@@ -120,10 +184,6 @@ class ShadowExecutor(Executor):
         on_date: date,
     ) -> list[dict]:
         # Sweep ALL open trades for this strategy+region, not just today's.
-        # If a prior session missed its exit (holiday, workflow failure, etc),
-        # those trades sit stranded with exit_date=None. We close them here
-        # at today's yfinance close — small mark-to-market drift but no
-        # silent strand.
         # Tier-filter — after a shadow strategy gets demoted from a
         # broker tier, lingering shadow rows are this executor's job;
         # broker rows belong to the broker executor.
@@ -134,8 +194,7 @@ class ShadowExecutor(Executor):
             return []
 
         # Phase 12A — only close trades whose target_exit_date is
-        # on-or-before today. Legacy rows with no target exit today
-        # (matches Wave 1 same-day round-trip behaviour).
+        # on-or-before today. Legacy rows with no target exit today.
         due_trades = filter_due_for_exit(open_trades, on_date)
         held_over = len(open_trades) - len(due_trades)
         if held_over:
@@ -148,39 +207,47 @@ class ShadowExecutor(Executor):
         open_trades = due_trades
 
         tickers = list({t["ticker"] for t in open_trades})
-        history = get_history(tickers, lookback_days=1, end_date=on_date)
+        try:
+            history = get_history(tickers, lookback_days=1, end_date=on_date, max_grace_days=0)
+        except TypeError:
+            history = get_history(tickers, lookback_days=1, end_date=on_date)
+        live_prices = _fetch_live_prices(tickers)
 
         closed: list[dict] = []
         for trade in open_trades:
-            bars = history.get(trade["ticker"])
-            if not bars:
+            ticker = trade["ticker"]
+            bars = history.get(ticker) or []
+            today_bar = bars[-1] if (bars and bars[-1].bar_date == on_date) else None
+            live_px = live_prices.get(ticker)
+            if today_bar is None and (live_px is None or live_px <= 0):
+                log.warning(
+                    "shadow EOD: skipping %s/%s — no %s bar or live quote "
+                    "(refusing stale prior-day close)",
+                    strategy_id, ticker, on_date.isoformat(),
+                )
                 continue
-            bar = bars[-1]
+
             entry_price = float(trade["entry_price"])
             quantity = float(trade["quantity"])
 
+            if today_bar is not None:
+                day_high = max(today_bar.high, live_px) if (live_px and live_px > 0) else today_bar.high
+                day_low = min(today_bar.low, live_px) if (live_px and live_px > 0) else today_bar.low
+                day_close = live_px if (live_px and live_px > 0) else today_bar.close
+            else:
+                assert live_px is not None
+                day_high = day_low = day_close = live_px
+
             exit_price, exit_reason = _resolve_exit(
                 entry_price=entry_price,
-                day_high=bar.high,
-                day_low=bar.low,
-                day_close=bar.close,
+                day_high=day_high,
+                day_low=day_low,
+                day_close=day_close,
                 stop_loss_pct=trade.get("stop_loss_pct"),
                 take_profit_pct=trade.get("take_profit_pct"),
             )
 
-            # Corporate-action guard. yfinance back-fills can lag a
-            # reverse-split / consolidation by days, so a tiny-priced
-            # LSE leveraged ETP entered pre-action can read out today's
-            # post-action bar at ~100x its prior magnitude. Strategies
-            # cap their take-profit at 8–15%, so anything booking at
-            # |1-day return| > 80% is almost certainly a units mismatch,
-            # not a real intraday move. Leave the trade open and let
-            # the next session reconcile (by then either yf.splits has
-            # the action or the user has fixed the ledger).
-            #
-            # 2026-06-10: caught 3SSI.L commodity-momentum @ uk-eu post-hoc;
-            # added pre-hoc here so the EOD pipeline doesn't repeat
-            # the midday-TP's mistake on tomorrow's roll.
+            # Corporate-action guard.
             if entry_price > 0 and exit_price > 0:
                 implied_pct = (exit_price / entry_price - 1.0) * 100.0
                 if abs(implied_pct) > 80.0:
@@ -189,40 +256,18 @@ class ShadowExecutor(Executor):
                         "%+.0f%% one-day return looks like an unreported "
                         "corporate action (entry %.4f → bar close %.4f). "
                         "Leaving trade open for next-session reconciliation.",
-                        trade.get("strategy_id"), trade["ticker"],
+                        trade.get("strategy_id"), ticker,
                         implied_pct, entry_price, exit_price,
                     )
                     continue
 
-            # Shadow mirrors whichever live broker we'd use for this
-            # region. yfinance prices are in the instrument's native
-            # currency — except for LSE listings where yfinance returns
-            # pence-corrected pounds (so .L tickers are GBP-priced by the
-            # time we see them, no conversion needed). Convert to GBP at
-            # spot for everything else.
-            native_ccy = (trade.get("currency") or "USD").upper()
-            exch = trade.get("exchange") or yf_ticker_classify(trade["ticker"])[0]
-            if native_ccy == "GBP":
-                native_to_gbp = 1.0
-            else:
-                native_to_gbp = to_gbp_multiplier(native_ccy) or 1.0
-            gross_pnl_gbp = (exit_price - entry_price) * quantity * native_to_gbp
-            entry_notional_gbp = abs(entry_price * quantity * native_to_gbp)
-            exit_notional_gbp = abs(exit_price * quantity * native_to_gbp)
-            fees = compute_fees(TradeContext(
-                tier=_TIER, currency=native_ccy, exchange=exch,
-                instrument_type=trade.get("instrument_type") or "share",
-                entry_notional_gbp=entry_notional_gbp,
-                exit_notional_gbp=exit_notional_gbp,
-                quantity=abs(quantity),
-            ))
-            fees_gbp = fees.total_gbp
-            fees_breakdown = fees.as_dict()
-            pnl_gbp = gross_pnl_gbp - fees_gbp
-            # pnl_pct is the raw price-side return; fees do not factor in
-            # here because the dashboard already shows fees as a separate
-            # line and we want the % to mean "the price moved by this".
-            pnl_pct = (exit_price / entry_price - 1.0) * 100.0 if entry_price > 0 else 0.0
+            pnl_gbp, pnl_pct, fees_gbp, fees_breakdown = compute_exit_accounting(
+                trade=trade,
+                entry_price=entry_price,
+                exit_price=exit_price,
+                quantity=quantity,
+                tier=_TIER,
+            )
 
             outcome_notes, risks_observed = _templated_reflection(
                 pnl_pct=pnl_pct, exit_reason=exit_reason, ticker=trade["ticker"]

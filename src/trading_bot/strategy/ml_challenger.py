@@ -129,21 +129,38 @@ class MLChallengerStrategy(Strategy):
                     if not _earnings_within(t, on_date, cfg.skip_if_earnings_in_days)]
             shortlist = shortlist[shortlist["ticker"].isin(keep)]
 
-        # Stamp-duty-aware cost gate (the reason UK-EU waited for v1.1):
-        # a pick must predict at least cost_gate_multiplier × its
-        # estimated round-trip cost. On US names the cost is ~0.3% and
-        # this rarely binds; on LSE names stamp duty alone is 0.5%.
+        # Stamp-duty-aware cost gate: compare cumulative expected return over
+        # the candidate's selected hold_days horizon (hold × per_day_h{hold})
+        # against cost_gate_multiplier × one-time round-trip cost. Comparing
+        # only the 1-day score against 0.5% UK stamp duty previously dropped
+        # almost every UK-EU pick to 0 trades even when h=5 had clear edge.
+        selected_holds: dict[str, int] = {}
+        for _, row in shortlist.iterrows():
+            tk = row["ticker"]
+            best_h = max(per_day_by_h, key=lambda h: row[f"per_day_h{h}"])
+            # For UK LSE equities carrying 0.5% stamp duty, prefer the longest
+            # horizon head (e.g. h=5) if available so round-trip cost amortizes.
+            if tk.upper().endswith(".L") and max(per_day_by_h) >= 5:
+                eligible_h = [h for h in per_day_by_h if h >= 5]
+                best_h = max(eligible_h, key=lambda h: row[f"per_day_h{h}"])
+            selected_holds[tk] = best_h
+
         if not shortlist.empty and cfg.cost_gate_multiplier > 0:
             kept, dropped = [], []
             for _, row in shortlist.iterrows():
-                cost = _round_trip_cost_pct_for(row["ticker"])
-                if cost is None or row["score"] >= cfg.cost_gate_multiplier * cost:
-                    kept.append(row["ticker"])
+                tk = row["ticker"]
+                hold = selected_holds.get(tk, 1)
+                cum_expected = float(hold) * float(row[f"per_day_h{hold}"])
+                cost = _round_trip_cost_pct_for(tk)
+                if cost is None or cum_expected >= cfg.cost_gate_multiplier * cost:
+                    kept.append(tk)
                 else:
-                    dropped.append((row["ticker"], row["score"], cost))
+                    dropped.append((tk, cum_expected, hold, cost))
             if dropped:
-                log.info("%s: cost gate dropped %d picks: %s", cfg.id, len(dropped),
-                         ", ".join(f"{t} ({s:+.2f}% vs {c:.2f}% cost)" for t, s, c in dropped))
+                log.info(
+                    "%s: cost gate dropped %d picks: %s", cfg.id, len(dropped),
+                    ", ".join(f"{t} ({s:+.2f}%/{h}d vs {c:.2f}% cost)" for t, s, h, c in dropped),
+                )
             shortlist = shortlist[shortlist["ticker"].isin(kept)]
 
         picks = shortlist.nlargest(cfg.max_positions, "edge")
@@ -151,10 +168,10 @@ class MLChallengerStrategy(Strategy):
         intents: list[TradeIntent] = []
         allocation_each = 100.0 / cfg.max_positions
         for _, row in picks.iterrows():
-            # hold_days = the horizon with the best per-day expected
-            # return for THIS name — exercises the Phase 12A multi-day
-            # machinery without touching what gets graded.
-            hold = max(per_day_by_h, key=lambda h: row[f"per_day_h{h}"])
+            hold = selected_holds.get(
+                row["ticker"],
+                max(per_day_by_h, key=lambda h: row[f"per_day_h{h}"]),
+            )
             intents.append(TradeIntent(
                 ticker=row["ticker"],
                 allocation_pct=allocation_each,

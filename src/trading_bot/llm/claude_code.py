@@ -1,9 +1,18 @@
-"""Subprocess wrapper around the Claude Code CLI.
+"""Subprocess wrappers around the Claude Code CLI and Antigravity CLI (`agy`).
 
-Authenticates via the CLAUDE_CODE_OAUTH_TOKEN env var (generated locally with
-`claude setup-token`, stored as a repo secret in CI). For our use case — one-shot
-analysis calls from inside a pipeline — we always run with `-p` (print mode)
-and `--output-format json`.
+Historically this module only wrapped Claude Code (`CLAUDE_CODE_OAUTH_TOKEN`).
+It now supports both Claude Code and Gemini models via Google Antigravity CLI
+(`agy`, using your signed-in Google account — no API key required) behind the
+same `run_claude` / `run_claude_for_json` (and `run_llm` / `run_llm_for_json`)
+entry points so every strategy, meta-agent, and CI script gets multi-provider
+support and automatic fallback transparently.
+
+Configuration env vars:
+- `LLM_PROVIDER`: `"auto"` (default), `"claude"`, `"gemini"` (or `"agy"` /
+  `"antigravity"`), or a comma-separated preference order like `"gemini,claude"`.
+- `LLM_FALLBACK`: `"true"` (default) to fall back to the other configured
+  provider when the primary fails (quota, auth, CLI error, or invalid JSON);
+  set `"false"` / `"0"` to disable fallback.
 """
 from __future__ import annotations
 
@@ -13,21 +22,41 @@ import os
 import re
 import subprocess
 import time
+from collections.abc import Sequence
 from dataclasses import dataclass
 
+from trading_bot.llm.antigravity_cli import _run_gemini_once, is_gemini_configured
 
 log = logging.getLogger(__name__)
 
 _DEFAULT_TIMEOUT = 1200  # 20 min — tool-heavy strategies (macro-aligned, news-reactive) blew through 600s on the UK-EU run
 
+_NON_RETRYABLE_ERROR_MARKERS = (
+    "not set",
+    "not configured",
+    "not found on path",
+    "rate limit",
+    "rate_limit",
+    "usage limit",
+    "quota",
+    "resource_exhausted",
+    "429",
+    "credit balance",
+    "billing",
+    "unauthorized",
+    "authentication",
+    "invalid_grant",
+    "expired",
+)
+
 
 class ClaudeCodeError(RuntimeError):
-    """Wrapped error from a Claude Code CLI invocation."""
+    """Wrapped error from an LLM CLI invocation (Claude Code or Gemini CLI)."""
 
 
 @dataclass(frozen=True)
 class ClaudeCodeResult:
-    """What a `claude -p --output-format json` invocation returns to us."""
+    """What a headless LLM CLI invocation returns to us."""
 
     text: str           # the final assistant message
     total_cost_usd: float | None
@@ -35,42 +64,225 @@ class ClaudeCodeResult:
     raw: dict           # the full parsed JSON for diagnostics / logging
 
 
+def is_claude_configured() -> bool:
+    """True if Claude Code OAuth credentials are present."""
+    return bool(os.environ.get("CLAUDE_CODE_OAUTH_TOKEN"))
+
+
+def _fallback_enabled() -> bool:
+    val = os.environ.get("LLM_FALLBACK", "true").strip().lower()
+    return val not in {"0", "false", "no", "off"}
+
+
+def _normalize_provider_name(name: str) -> str:
+    n = name.strip().lower()
+    if n in {"agy", "antigravity"}:
+        return "gemini"
+    return n
+
+
+def is_llm_configured() -> bool:
+    """True if at least one usable LLM provider (Claude or Gemini via agy) is
+    configured, respecting `LLM_PROVIDER` and `LLM_FALLBACK`."""
+    raw = os.environ.get("LLM_PROVIDER", "auto").strip().lower()
+    claude_ok = is_claude_configured()
+    gemini_ok = is_gemini_configured()
+    if not raw or raw == "auto":
+        return claude_ok or gemini_ok
+
+    parts = [_normalize_provider_name(p) for p in raw.split(",") if p.strip()]
+    if len(parts) > 1:
+        return any(
+            (p == "claude" and claude_ok) or (p == "gemini" and gemini_ok)
+            for p in parts
+        )
+
+    primary = parts[0]
+    if _fallback_enabled():
+        return claude_ok or gemini_ok
+    if primary == "gemini":
+        return gemini_ok
+    if primary == "claude":
+        return claude_ok
+    return claude_ok or gemini_ok
+
+
+def resolve_providers(model: str = "sonnet") -> list[str]:
+    """Return the ordered list of LLM providers to attempt for this call."""
+    raw = os.environ.get("LLM_PROVIDER", "").strip().lower()
+
+    # Backwards compatibility: if a test monkeypatched `_run_claude_once` and
+    # did not explicitly set `LLM_PROVIDER`, keep routing directly to Claude so
+    # unit tests never accidentally invoke a locally signed-in Antigravity CLI.
+    if not raw and _run_claude_once is not _DEFAULT_RUN_CLAUDE_ONCE:
+        return ["claude"]
+
+    claude_ok = is_claude_configured()
+    gemini_ok = is_gemini_configured()
+    allow_fallback = _fallback_enabled()
+
+    # Explicit comma-separated provider order, e.g. "gemini,claude".
+    if "," in raw:
+        explicit = [
+            _normalize_provider_name(p)
+            for p in raw.split(",")
+            if _normalize_provider_name(p) in {"claude", "gemini"}
+        ]
+        if explicit:
+            configured = [
+                p for p in explicit
+                if (p == "claude" and claude_ok) or (p == "gemini" and gemini_ok)
+            ]
+            return configured or [explicit[0]]
+
+    normalized = _normalize_provider_name(raw)
+
+    # Model-name hint when LLM_PROVIDER is auto/unset.
+    model_lower = (model or "").strip().lower()
+    model_prefers_gemini = model_lower.startswith("gemini-")
+
+    if normalized == "gemini" or ((not normalized or normalized == "auto") and model_prefers_gemini):
+        order = ["gemini"]
+        if allow_fallback and claude_ok:
+            order.append("claude")
+        return order
+
+    if normalized == "claude":
+        order = ["claude"]
+        if allow_fallback and gemini_ok:
+            order.append("gemini")
+        return order
+
+    # Default "auto" mode.
+    if claude_ok and gemini_ok:
+        return ["claude", "gemini"] if allow_fallback else ["claude"]
+    if gemini_ok:
+        return ["gemini"]
+    return ["claude"]
+
+
+def _is_non_retryable_for_fallback(err: Exception) -> bool:
+    """True when an error indicates quota/auth/missing-CLI rather than a
+    transient glitch, so we should fail over immediately instead of sleeping."""
+    msg = str(err).lower()
+    return any(marker in msg for marker in _NON_RETRYABLE_ERROR_MARKERS)
+
+
+def _resolve_claude_model(model: str) -> str:
+    """Map Gemini model names back to Claude tiers if falling back to Claude."""
+    raw = (model or "").strip()
+    lower = raw.lower()
+    if lower.startswith("gemini-"):
+        if "hydrogen" in lower or "flash" in lower or lower.endswith("-low"):
+            return "haiku"
+        return "sonnet"
+    return raw or "sonnet"
+
+
+def _invoke_provider_once(
+    provider: str,
+    prompt: str,
+    *,
+    model: str,
+    timeout_seconds: int,
+    extra_args: Sequence[str] | None,
+) -> ClaudeCodeResult:
+    if provider == "gemini":
+        return _run_gemini_once(
+            prompt,
+            model=model,
+            timeout_seconds=timeout_seconds,
+            extra_args=extra_args,
+        )
+    return _run_claude_once(
+        prompt,
+        model=_resolve_claude_model(model),
+        timeout_seconds=timeout_seconds,
+        extra_args=list(extra_args) if extra_args else None,
+    )
+
+
+def _run_provider_with_retries(
+    provider: str,
+    prompt: str,
+    *,
+    model: str,
+    timeout_seconds: int,
+    extra_args: Sequence[str] | None,
+    retries: int,
+    has_fallback: bool,
+) -> ClaudeCodeResult:
+    attempts = max(1, retries + 1)
+    last_err: ClaudeCodeError | None = None
+    for attempt in range(attempts):
+        try:
+            return _invoke_provider_once(
+                provider,
+                prompt,
+                model=model,
+                timeout_seconds=timeout_seconds,
+                extra_args=extra_args,
+            )
+        except ClaudeCodeError as e:
+            last_err = e
+            if has_fallback and _is_non_retryable_for_fallback(e):
+                log.warning(
+                    "%s failed with non-retryable error (%s) — skipping retries to fall back",
+                    provider, e,
+                )
+                break
+            if attempt + 1 < attempts:
+                backoff = 5 * (attempt + 1)  # 5s, 10s, ...
+                log.warning(
+                    "%s attempt %d/%d failed (%s) — retrying in %ds",
+                    provider, attempt + 1, attempts, e, backoff,
+                )
+                time.sleep(backoff)
+    assert last_err is not None
+    raise last_err
+
+
 def run_claude(
     prompt: str,
     *,
     model: str = "sonnet",
     timeout_seconds: int = _DEFAULT_TIMEOUT,
-    extra_args: list[str] | None = None,
+    extra_args: Sequence[str] | None = None,
     retries: int = 0,
 ) -> ClaudeCodeResult:
-    """Invoke `claude -p <prompt>` and return the parsed result.
+    """Invoke the configured LLM CLI (Claude Code and/or Gemini CLI with
+    automatic fallback) and return the parsed result.
 
-    Raises ClaudeCodeError on non-zero exit code or unparseable output.
+    Raises ClaudeCodeError if all configured providers fail.
 
-    `retries` — number of *additional* attempts on ClaudeCodeError (timeouts,
-    transient non-zero exits), with exponential backoff between them. Default 0
+    `retries` — number of *additional* attempts per provider on transient
+    ClaudeCodeError, with exponential backoff between them. Default 0
     (single attempt) preserves behaviour for the many per-item callers
     (per-strategy picks, per-prediction grading) where one failure shouldn't
     multiply runtime. Weekly one-shot jobs (evolution, macro) set retries>0 so
     a single transient blip doesn't cost the whole cycle.
     """
-    attempts = max(1, retries + 1)
+    providers = resolve_providers(model)
     last_err: ClaudeCodeError | None = None
-    for attempt in range(attempts):
+    for idx, provider in enumerate(providers):
+        has_next = idx + 1 < len(providers)
         try:
-            return _run_claude_once(
-                prompt, model=model, timeout_seconds=timeout_seconds,
+            return _run_provider_with_retries(
+                provider,
+                prompt,
+                model=model,
+                timeout_seconds=timeout_seconds,
                 extra_args=extra_args,
+                retries=retries,
+                has_fallback=has_next,
             )
         except ClaudeCodeError as e:
             last_err = e
-            if attempt + 1 < attempts:
-                backoff = 5 * (attempt + 1)  # 5s, 10s, ...
+            if has_next:
                 log.warning(
-                    "claude attempt %d/%d failed (%s) — retrying in %ds",
-                    attempt + 1, attempts, e, backoff,
+                    "LLM provider %s failed (%s) — falling back to %s",
+                    provider, e, providers[idx + 1],
                 )
-                time.sleep(backoff)
     assert last_err is not None
     raise last_err
 
@@ -110,6 +322,7 @@ def _run_claude_once(
             capture_output=True,
             text=True,
             timeout=timeout_seconds,
+            check=False,
         )
     except subprocess.TimeoutExpired as e:
         raise ClaudeCodeError(f"Claude Code timed out after {timeout_seconds}s") from e
@@ -151,25 +364,56 @@ def _run_claude_once(
     )
 
 
+_DEFAULT_RUN_CLAUDE_ONCE = _run_claude_once
+
+
 def run_claude_for_json(
     prompt: str,
     *,
     model: str = "sonnet",
     timeout_seconds: int = _DEFAULT_TIMEOUT,
-    extra_args: list[str] | None = None,
+    extra_args: Sequence[str] | None = None,
     retries: int = 0,
 ) -> dict | list:
-    """Convenience: invoke Claude and extract a JSON block from the response.
+    """Convenience: invoke the configured LLM CLI and extract a JSON block
+    from the response, with automatic provider fallback if either the call or
+    JSON extraction fails.
 
     Looks for a JSON code fence first (```json ... ```), falls back to the
     first {...} or [...] in the text. Raises ClaudeCodeError if none is found.
-    `retries` is forwarded to run_claude (see its docstring).
+    `retries` is forwarded to each provider attempt (see run_claude).
     """
-    result = run_claude(
-        prompt, model=model, timeout_seconds=timeout_seconds,
-        extra_args=extra_args, retries=retries,
-    )
-    return _extract_json(result.text)
+    providers = resolve_providers(model)
+    last_err: ClaudeCodeError | None = None
+    for idx, provider in enumerate(providers):
+        has_next = idx + 1 < len(providers)
+        try:
+            result = _run_provider_with_retries(
+                provider,
+                prompt,
+                model=model,
+                timeout_seconds=timeout_seconds,
+                extra_args=extra_args,
+                retries=retries,
+                has_fallback=has_next,
+            )
+            return _extract_json(result.text)
+        except ClaudeCodeError as e:
+            last_err = e
+            if has_next:
+                log.warning(
+                    "LLM provider %s failed JSON call (%s) — falling back to %s",
+                    provider, e, providers[idx + 1],
+                )
+    assert last_err is not None
+    raise last_err
+
+
+# Provider-neutral aliases for new callers.
+LLMError = ClaudeCodeError
+LLMResult = ClaudeCodeResult
+run_llm = run_claude
+run_llm_for_json = run_claude_for_json
 
 
 def _loads_lenient(s: str):

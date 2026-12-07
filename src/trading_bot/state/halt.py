@@ -27,6 +27,10 @@ log = logging.getLogger(__name__)
 
 # Default threshold: halt if yesterday's live-tier P&L < -3% of capital
 DEFAULT_LOSS_THRESHOLD_PCT = -3.0
+# Cumulative rolling peak-to-trough live drawdown breakers
+CUMULATIVE_WARN_DRAWDOWN_PCT = -6.0   # halve position sizing
+CUMULATIVE_HALT_DRAWDOWN_PCT = -10.0  # hard halt new live entries
+DRAWDOWN_LOOKBACK_DAYS = 28
 # Tiers that count as "live" for the kill switch. shadow is excluded —
 # it's a simulation, not real money risk.
 LIVE_TIERS = {"alpaca-paper", "trading212-paper", "t212-live"}
@@ -123,33 +127,42 @@ def evaluate_and_set_halt(
     *,
     total_live_capital_gbp: float,
     threshold_pct: float = DEFAULT_LOSS_THRESHOLD_PCT,
+    cumulative_halt_pct: float = CUMULATIVE_HALT_DRAWDOWN_PCT,
 ) -> HaltRecord | None:
-    """Compute yesterday's live-tier P&L from the ledger. If it's
-    worse than `threshold_pct` of `total_live_capital_gbp`, write the
-    halt file and return the record. Otherwise return None.
-
-    Idempotent — if halt.json already exists with halted=True, we
-    don't overwrite it (the human needs to clear it manually).
-    """
+    """Check yesterday's single-day live P&L AND rolling 28-day peak-to-trough
+    live drawdown. Trips state/halt.json if either breaches its threshold."""
     existing_halted, _ = is_halted()
     if existing_halted:
         log.warning("Kill switch already engaged; entry will skip live-tier strategies")
         return None
 
-    yesterday_pnl = _yesterday_live_pnl(today)
     if total_live_capital_gbp <= 0:
         return None
-    pnl_pct = (yesterday_pnl / total_live_capital_gbp) * 100.0
 
+    yesterday_pnl = _yesterday_live_pnl(today)
+    pnl_pct = (yesterday_pnl / total_live_capital_gbp) * 100.0
+    dd_gbp, dd_pct = _rolling_live_drawdown(today, total_live_capital_gbp)
+
+    trigger_reason: str | None = None
     if pnl_pct <= threshold_pct:
+        trigger_reason = (
+            f"Yesterday's live-tier P&L of £{yesterday_pnl:+,.2f} "
+            f"({pnl_pct:+.2f}%) breached the {threshold_pct:.1f}% single-day loss "
+            f"threshold. Entry halted for live-tier strategies. Resolve "
+            f"by reviewing the day and deleting state/halt.json."
+        )
+    elif dd_pct <= cumulative_halt_pct:
+        trigger_reason = (
+            f"Rolling {DRAWDOWN_LOOKBACK_DAYS}d live-tier drawdown of £{dd_gbp:+,.2f} "
+            f"({dd_pct:+.2f}%) breached the {cumulative_halt_pct:.1f}% cumulative "
+            f"drawdown threshold. Entry halted for live-tier strategies. Resolve "
+            f"by reviewing recent fills and deleting state/halt.json."
+        )
+
+    if trigger_reason:
         rec = HaltRecord(
             halted=True,
-            reason=(
-                f"Yesterday's live-tier P&L of £{yesterday_pnl:+,.2f} "
-                f"({pnl_pct:+.2f}%) breached the {threshold_pct:.1f}% loss "
-                f"threshold. Entry halted for live-tier strategies. Resolve "
-                f"by reviewing the day and deleting state/halt.json."
-            ),
+            reason=trigger_reason,
             set_at=datetime.now(timezone.utc).isoformat(),
             yesterday_pnl_gbp=round(yesterday_pnl, 2),
             yesterday_pnl_pct=round(pnl_pct, 3),
@@ -161,16 +174,79 @@ def evaluate_and_set_halt(
             "at": rec.set_at,
             "yesterday_pnl_gbp": rec.yesterday_pnl_gbp,
             "yesterday_pnl_pct": rec.yesterday_pnl_pct,
+            "rolling_dd_pct": round(dd_pct, 3),
             "reason": rec.reason,
         })
         log.error("KILL SWITCH ENGAGED: %s", rec.reason)
         return rec
 
     log.info(
-        "Kill-switch check: yesterday %+.2f%% of live capital (threshold %+.2f%%) — OK",
-        pnl_pct, threshold_pct,
+        "Kill-switch check: yesterday %+.2f%% (limit %+.2f%%), %dd DD %+.2f%% (limit %+.2f%%) — OK",
+        pnl_pct, threshold_pct, DRAWDOWN_LOOKBACK_DAYS, dd_pct, cumulative_halt_pct,
     )
     return None
+
+
+def drawdown_size_scale(
+    today: date,
+    *,
+    total_live_capital_gbp: float,
+    warn_pct: float = CUMULATIVE_WARN_DRAWDOWN_PCT,
+) -> float:
+    """Return 0.5 when rolling live drawdown is in the warning band (<= -6%),
+    otherwise 1.0. Lets the bot throttle risk automatically before hard halt."""
+    if total_live_capital_gbp <= 0:
+        return 1.0
+    _, dd_pct = _rolling_live_drawdown(today, total_live_capital_gbp)
+    if dd_pct <= warn_pct:
+        log.warning(
+            "Rolling %dd live drawdown %.2f%% <= %.1f%% — halving live position sizes",
+            DRAWDOWN_LOOKBACK_DAYS, dd_pct, warn_pct,
+        )
+        return 0.5
+    return 1.0
+
+
+def _rolling_live_drawdown(
+    today: date,
+    total_live_capital_gbp: float,
+    lookback_days: int = DRAWDOWN_LOOKBACK_DAYS,
+) -> tuple[float, float]:
+    """Peak-to-trough drawdown (GBP, %) over closed live-tier trades in the window."""
+    from datetime import timedelta
+    from trading_bot.state.paths import ledger_path
+    p = ledger_path()
+    if not p.exists() or total_live_capital_gbp <= 0:
+        return 0.0, 0.0
+    cutoff = (today - timedelta(days=lookback_days)).isoformat()
+    iso_today = today.isoformat()
+    rows: list[tuple[str, float]] = []
+    with p.open() as f:
+        for line in f:
+            line = line.strip()
+            if not line:
+                continue
+            try:
+                rec = json.loads(line)
+            except json.JSONDecodeError:
+                continue
+            ed = rec.get("exit_date")
+            if not ed or ed < cutoff or ed >= iso_today:
+                continue
+            if rec.get("tier") not in LIVE_TIERS:
+                continue
+            if rec.get("exit_reason") in ("cancelled", "cleared"):
+                continue
+            rows.append((ed, float(rec.get("pnl_gbp") or 0.0)))
+    if not rows:
+        return 0.0, 0.0
+    rows.sort(key=lambda x: x[0])
+    cum = peak = max_dd = 0.0
+    for _, pnl in rows:
+        cum += pnl
+        peak = max(peak, cum)
+        max_dd = min(max_dd, cum - peak)
+    return round(max_dd, 2), round((max_dd / total_live_capital_gbp) * 100.0, 3)
 
 
 def _yesterday_live_pnl(today: date) -> float:

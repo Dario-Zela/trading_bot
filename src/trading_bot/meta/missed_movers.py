@@ -26,7 +26,11 @@ from dataclasses import asdict, dataclass, field
 from datetime import date, datetime, timezone
 from pathlib import Path
 
-from trading_bot.llm.claude_code import ClaudeCodeError, run_claude_for_json
+from trading_bot.llm.claude_code import (
+    ClaudeCodeError,
+    is_llm_configured,
+    run_claude_for_json,
+)
 from trading_bot.state.paths import STATE_ROOT
 from trading_bot.tools import get_history
 from trading_bot.tools.universe import get_universe
@@ -197,7 +201,7 @@ def analyze_missed_movers(today: date, region: str) -> MissedMoversReport:
 
     # 6) LLM-classify each mover (catalyst + miss reason) in parallel.
     # Skip on missing OAUTH — leaves catalyst/miss_reason empty.
-    if os.environ.get("CLAUDE_CODE_OAUTH_TOKEN") and movers:
+    if is_llm_configured() and movers:
         _classify_all(movers, today, region)
 
     # 7) Synthesise a one-paragraph summary for downstream consumers

@@ -34,7 +34,7 @@ permissions:
 
 jobs:
   recover:
-    runs-on: ubuntu-latest
+    runs-on: ${{ vars.RUNNER_LABEL || 'ubuntu-latest' }}
     # Reflect mode chunks Sonnet calls per (date, region, strategy)
     # so a single workflow run is bounded by REFLECT_DAYS_LIMIT, not
     # by total history. 30 minutes leaves comfortable headroom for
@@ -61,12 +61,16 @@ jobs:
           python -m pip install --upgrade pip
           pip install -e .
 
-      - name: Install Claude Code CLI
+      - name: Ensure LLM CLIs on PATH (Claude Code / Antigravity)
         if: ${{ inputs.mode == 'reflect' }}
         run: |
-          curl -fsSL https://claude.ai/install.sh | bash
           echo "$HOME/.local/bin" >> $GITHUB_PATH
-          claude --version
+          export PATH="$HOME/.local/bin:$PATH"
+          if ! command -v claude >/dev/null 2>&1; then
+            curl -fsSL https://claude.ai/install.sh | bash || echo "Claude Code CLI install failed (will rely on Antigravity fallback)"
+          fi
+          claude --version || true
+          agy --version || echo "Antigravity CLI (agy) not installed on this runner"
 
       - name: Diagnostic — dump T212 history for stranded trades
         if: ${{ inputs.mode == 'diag' }}
@@ -83,6 +87,8 @@ jobs:
         if: ${{ inputs.mode == 'reflect' }}
         env:
           CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          LLM_PROVIDER: ${{ vars.LLM_PROVIDER || 'auto' }}
+          LLM_FALLBACK: ${{ vars.LLM_FALLBACK || 'true' }}
         run: python scripts/reflect_recovered_trades.py
 
       - name: Rebuild dashboard data

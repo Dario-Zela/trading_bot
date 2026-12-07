@@ -37,7 +37,7 @@ permissions:
 
 jobs:
   run:
-    runs-on: ubuntu-latest
+    runs-on: ${{ vars.RUNNER_LABEL || 'ubuntu-latest' }}
     timeout-minutes: 90
     steps:
       - name: Check out repo
@@ -60,12 +60,16 @@ jobs:
           python -m pip install --upgrade pip
           pip install -e .
 
-      - name: Install Claude Code CLI
+      - name: Ensure LLM CLIs on PATH (Claude Code / Antigravity)
         if: steps.mode.outputs.mode == 'entry' || steps.mode.outputs.mode == 'exit'
         run: |
-          curl -fsSL https://claude.ai/install.sh | bash
           echo "$HOME/.local/bin" >> $GITHUB_PATH
-          claude --version || (echo "claude not on PATH after install"; exit 1)
+          export PATH="$HOME/.local/bin:$PATH"
+          if ! command -v claude >/dev/null 2>&1; then
+            curl -fsSL https://claude.ai/install.sh | bash || echo "Claude Code CLI install failed (will rely on Antigravity fallback)"
+          fi
+          claude --version || true
+          agy --version || echo "Antigravity CLI (agy) not installed on this runner"
 
       - name: Restore OHLCV cache
         uses: actions/cache/restore@v5
@@ -87,6 +91,8 @@ jobs:
           ALPACA_API_KEY__3: ${{ secrets.ALPACA_API_KEY__3 }}
           ALPACA_API_SECRET__3: ${{ secrets.ALPACA_API_SECRET__3 }}
           CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          LLM_PROVIDER: ${{ vars.LLM_PROVIDER || 'auto' }}
+          LLM_FALLBACK: ${{ vars.LLM_FALLBACK || 'true' }}
           STOOQ_API_KEY: ${{ secrets.STOOQ_API_KEY }}
         run: |
           case "${{ steps.mode.outputs.mode }}" in

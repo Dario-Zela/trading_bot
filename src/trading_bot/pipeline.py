@@ -51,10 +51,12 @@ _MAX_PARALLEL_STRATEGIES = 4
 # Exit targets: the cron fires AT these times directly, no lead,
 # and the exit pipeline submits immediately. Post-trade work
 # (reflection, missed-movers, dashboard, email) happens after.
+# Shifted 15 min past the opening auction (09:50 ET / 08:50 UK) to avoid
+# peak bid-ask spreads and overnight-news opening whipsaw.
 _MARKET_TARGETS: dict[tuple[str, str], tuple[str, int, int]] = {
-    ("us", "entry"):    ("America/New_York",  9, 35),
+    ("us", "entry"):    ("America/New_York",  9, 50),
     ("us", "exit"):     ("America/New_York", 15, 30),
-    ("uk-eu", "entry"): ("Europe/London",     8, 35),
+    ("uk-eu", "entry"): ("Europe/London",     8, 50),
     ("uk-eu", "exit"):  ("Europe/London",    16,  0),
 }
 _MAX_SLEEP_SECONDS = 60 * 60   # 1h hard cap — if cron is mis-set, fail loud rather than block all day
@@ -117,12 +119,14 @@ def run_entry(region: str, on_date: date) -> dict[str, list[dict]]:
     # region's. Otherwise a region with small live capital divided by
     # the cross-region loss spuriously trips the halt.
     from trading_bot.state.halt import (
-        LIVE_TIERS, evaluate_and_set_halt, is_halted,
+        LIVE_TIERS, drawdown_size_scale, evaluate_and_set_halt, is_halted,
     )
     all_active = load_active_strategies(region=None)
     live_capital = sum(s.config.capital_gbp for s in all_active if s.config.tier in LIVE_TIERS)
+    live_size_scale = 1.0
     if live_capital > 0:
         evaluate_and_set_halt(on_date, total_live_capital_gbp=live_capital)
+        live_size_scale = drawdown_size_scale(on_date, total_live_capital_gbp=live_capital)
     halted, halt_rec = is_halted()
     if halted:
         log.error("Kill switch ENGAGED — skipping live-tier strategies (%s)",
@@ -194,11 +198,35 @@ def run_entry(region: str, on_date: date) -> dict[str, list[dict]]:
             intents = intents[:slots_remaining]
         intents_by_id[sid] = (strategy, intents)
 
-    # Phase 2: enter() sequentially. Broker API calls — we want
-    # deterministic rate against Alpaca / T212 (already throttled per
-    # request). Sequential here keeps the order in logs stable too.
+    # Phase 2: cross-slot concentration guard + drawdown throttling + enter().
+    # Prevent sibling live-tier strategies in the same region from doubling up
+    # on the exact same ticker across paper broker slots.
+    live_tickers_committed: set[str] = {
+        (t.get("ticker") or "").upper()
+        for t in read_open_trades(region=region)
+        if t.get("tier") in LIVE_TIERS and t.get("ticker")
+    }
     entries: dict[str, list[dict]] = {}
     for sid, (strategy, intents) in intents_by_id.items():
+        if strategy.config.tier in LIVE_TIERS and intents:
+            deduped = []
+            for intent in intents:
+                tk = intent.ticker.upper()
+                if tk in live_tickers_committed:
+                    log.info(
+                        "%s: skipping %s — already committed in another live paper slot",
+                        sid, tk,
+                    )
+                    continue
+                if live_size_scale < 1.0:
+                    from dataclasses import replace
+                    intent = replace(
+                        intent,
+                        allocation_pct=round(intent.allocation_pct * live_size_scale, 2),
+                    )
+                deduped.append(intent)
+                live_tickers_committed.add(tk)
+            intents = deduped
         try:
             executor = _executor_for_strategy(strategy.config)
             executor.enter(
@@ -277,6 +305,20 @@ def run_exit(region: str, on_date: date) -> dict[str, list[dict]]:
         )
     except Exception as e:
         log.warning("missed-movers analysis failed (non-fatal): %s", e)
+
+    # Stale-open guard: flag any open trade in this region > 3 days past target_exit_date.
+    from datetime import timedelta as _td
+    stale_cutoff = (on_date - _td(days=3)).isoformat()
+    stale_open = [
+        t for t in read_open_trades(region=region)
+        if (t.get("target_exit_date") or t.get("entry_date") or "") < stale_cutoff
+    ]
+    if stale_open:
+        log.warning(
+            "run_exit(%s): %d open position(s) are >3 days past target_exit_date: %s",
+            region, len(stale_open),
+            ", ".join(f"{t.get('ticker')}({t.get('strategy_id')})" for t in stale_open[:5]),
+        )
 
     return dict(exits)
 

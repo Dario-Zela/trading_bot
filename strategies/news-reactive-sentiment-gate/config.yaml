@@ -14,8 +14,8 @@ max_position_pct: 25.0
 min_position_gbp: 50
 use_stops: true
 use_take_profits: true
-stop_loss_pct: -3.0
-take_profit_pct: 3.0
+stop_loss_pct: -4.0
+take_profit_pct: 7.0
 last_tune_date: '2026-07-18'
 tools:
 - get_universe
@@ -34,12 +34,9 @@ runs_in:
   tier: shadow
   alpaca_slot: null
   universe: t212_isa_us
-  tier2_candidate: true
-  tier2_marked_at: '2026-12-05'
-  tier2_thesis: "#1: only strategy with a real trade sample (14 trades, 64% hit rate,\
-    \ +\xA31,221, drawdown -0.36%) and IC 0.082 (n=443). Day-1 news edge is consistent\
-    \ with Lin et al. Next week it needs a hit rate above 55% at 20+ trades and IC\
-    \ above 0.10 to separate."
+  tier2_candidate: false
+  tier2_marked_at: null
+  tier2_thesis: ''
 - region: uk-eu
   tier: shadow
   t212_slot: null
@@ -48,3 +45,4 @@ runs_in:
 prefilter_mode: llm
 prefilter_top_n: 50
 cost_gate_multiplier: 4.0
+hold_days: 3

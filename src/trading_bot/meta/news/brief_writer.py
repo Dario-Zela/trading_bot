@@ -20,7 +20,11 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from dataclasses import asdict, dataclass, field
 from datetime import date
 
-from trading_bot.llm.claude_code import ClaudeCodeError, run_claude_for_json
+from trading_bot.llm.claude_code import (
+    ClaudeCodeError,
+    is_llm_configured,
+    run_claude_for_json,
+)
 from trading_bot.meta.news.publisher import BYLINES, NewsPlan, PlannedPiece
 from trading_bot.meta.news.triage import TriagedCandidate
 
@@ -54,8 +58,8 @@ def write_briefs(
     map so assembly can render them straight."""
     if not plan.pieces:
         return {}
-    if not os.environ.get("CLAUDE_CODE_OAUTH_TOKEN"):
-        log.error("CLAUDE_CODE_OAUTH_TOKEN not set — using fallback briefs for all pieces")
+    if not is_llm_configured():
+        log.error("No LLM credentials configured — using fallback briefs for all pieces")
         return {p.slug: _fallback_brief(p, triaged) for p in plan.pieces}
 
     log.info("Briefs: writing %d pieces (max %d in parallel)", len(plan.pieces), _MAX_PARALLEL)

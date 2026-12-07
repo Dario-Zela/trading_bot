@@ -26,7 +26,11 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from dataclasses import asdict
 from datetime import date, datetime, timezone
 
-from trading_bot.llm.claude_code import ClaudeCodeError, run_claude_for_json
+from trading_bot.llm.claude_code import (
+    ClaudeCodeError,
+    is_llm_configured,
+    run_claude_for_json,
+)
 from trading_bot.state.predictions_log import (
     Prediction,
     mark_prediction_graded,
@@ -63,9 +67,9 @@ _GRADER_TOOLS = ["--allowedTools", "WebSearch,WebFetch"]
 def run_daily_grading(today: date) -> dict:
     """Score every open prediction whose target_date has passed.
     Returns a summary dict for logging."""
-    if not os.environ.get("CLAUDE_CODE_OAUTH_TOKEN"):
-        log.error("CLAUDE_CODE_OAUTH_TOKEN not set — skipping prediction grading")
-        return {"skipped": True, "reason": "no oauth token"}
+    if not is_llm_configured():
+        log.error("No LLM credentials configured — skipping prediction grading")
+        return {"skipped": True, "reason": "no llm credentials"}
 
     due = open_predictions_due_by(today)
     if not due:

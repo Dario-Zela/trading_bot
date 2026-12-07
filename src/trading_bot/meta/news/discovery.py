@@ -29,7 +29,11 @@ from datetime import date
 
 import requests
 
-from trading_bot.llm.claude_code import ClaudeCodeError, run_claude_for_json
+from trading_bot.llm.claude_code import (
+    ClaudeCodeError,
+    is_llm_configured,
+    run_claude_for_json,
+)
 from trading_bot.tools.news import get_recent_news
 
 
@@ -106,8 +110,8 @@ def discover_stories(today: date) -> list[Candidate]:
         len(market_seed), len(rss_seed),
     )
 
-    if not os.environ.get("CLAUDE_CODE_OAUTH_TOKEN"):
-        log.error("CLAUDE_CODE_OAUTH_TOKEN not set — discovery cannot run, returning seed only")
+    if not is_llm_configured():
+        log.error("No LLM credentials configured — discovery cannot run, returning seed only")
         return _candidates_from_seed_only(market_seed + rss_seed)
 
     prompt = _build_prompt(today, market_seed, rss_seed)

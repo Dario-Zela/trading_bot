@@ -36,7 +36,11 @@ from typing import Any
 
 import yaml
 
-from trading_bot.llm.claude_code import ClaudeCodeError, run_claude_for_json
+from trading_bot.llm.claude_code import (
+    ClaudeCodeError,
+    is_llm_configured,
+    run_claude_for_json,
+)
 from trading_bot.meta.metrics import StrategyMetrics, compute_all_metrics
 from trading_bot.state.paths import STATE_ROOT
 from trading_bot.strategy.registry import _strategies_dir  # noqa: WPS437 — internal but stable
@@ -51,13 +55,23 @@ log = logging.getLogger(__name__)
 # ---------------------------------------------------------------------------
 
 MAX_ALPACA_SLOTS = 3  # how many paper accounts we've provisioned
-MAX_TOTAL_STRATEGIES = 18  # ceiling on spawned variants. Bumped 12→18:
-                            # the 2026-05-30 weekly run explicitly flagged
-                            # the previous cap as blocking 2 queued
-                            # research-anchored spawns (quality-tilted
-                            # sector-rotator, reversal-hedged momentum).
-                            # A tournament needs contenders; the cap was
-                            # actively suppressing exploration.
+MAX_TOTAL_STRATEGIES = 10  # ceiling on active strategies — tightened from 18 to
+                            # cut daily LLM spend and curb weekly winner's curse.
+EVOLUTION_WINDOW_DAYS = 28
+MIN_PAPER_TENURE_DAYS = 14
+DEMOTION_EARLY_DRAWDOWN_PCT = -8.0
+
+# Minimum shadow evidence floor for the empty-slot backstop. Below this floor,
+# leave a paper slot idle rather than forcing dormant or zero-edge strategies live.
+BACKSTOP_MIN_IC = 0.03
+BACKSTOP_MIN_GRADED = 150
+BACKSTOP_MIN_TRADES = 5
+
+# Hard Tier-2 (real-money) qualification gate — real paper-broker fills only.
+TIER2_CANDIDATE_MIN_PAPER_TRADES = 10
+TIER2_REQUEST_MIN_PAPER_TRADES = 30
+TIER2_REQUEST_MIN_HIT_RATE = 0.48
+TIER2_REQUEST_MAX_DRAWDOWN_PCT = -6.0
 PROMOTION_MIN_TRADES = 10
 PROMOTION_MIN_HIT_RATE = 0.50
 # Phase 10C — tunable so we can promote net-positive-but-marginal
@@ -95,8 +109,9 @@ TUNABLE_FIELDS = {
     "max_positions": (1, 10),
     "max_position_pct": (5.0, 60.0),
     "min_position_gbp": (10.0, 1000.0),
-    "stop_loss_pct": (-15.0, -1.0),
-    "take_profit_pct": (1.0, 20.0),
+    "stop_loss_pct": (-15.0, -2.5),
+    "take_profit_pct": (2.0, 20.0),
+    "hold_days": (2, 10),
     "capital_gbp": (1000.0, 30000.0),
     # cost_gate_multiplier — minimum predicted-return / round-trip-cost
     # ratio for a pick to survive the gate. 2.0 = "pick must clear 2×
@@ -165,13 +180,13 @@ class ActionLog:
 # ---------------------------------------------------------------------------
 
 def run_weekly_evolution(today: date) -> dict:
-    if not os.environ.get("CLAUDE_CODE_OAUTH_TOKEN"):
-        log.error("CLAUDE_CODE_OAUTH_TOKEN not set — skipping evolution")
-        return {"skipped": True, "reason": "no oauth token"}
+    if not is_llm_configured():
+        log.error("No LLM credentials configured — skipping evolution")
+        return {"skipped": True, "reason": "no llm credentials"}
 
     log.info("evolution: starting weekly run for %s", today.isoformat())
 
-    metrics = compute_all_metrics(window_days=14, end_date=today)
+    metrics = compute_all_metrics(window_days=EVOLUTION_WINDOW_DAYS, end_date=today)
     configs = _load_all_configs()
 
     snapshot = _build_snapshot(configs, metrics)
@@ -892,7 +907,7 @@ def _apply_action(
         return ActionLog(sid, region, action, True, reason, {})
 
     if action == "mark-tier2-candidate":
-        return _do_mark_tier2(sid, region, cfg, entry, reason, raw)
+        return _do_mark_tier2(sid, region, cfg, entry, reason, raw, metrics.get((sid, region)))
     if action == "unmark-tier2-candidate":
         return _do_unmark_tier2(sid, region, cfg, entry, reason)
 
@@ -903,6 +918,14 @@ def _apply_action(
         return _do_demote(sid, region, cfg, entry, metrics.get((sid, region)), reason)
 
     if action == "request-tier-2":
+        m = metrics.get((sid, region))
+        ok, gate_reason = _meets_tier2_request(m, entry)
+        if not ok:
+            return ActionLog(
+                sid, region, action, False,
+                f"Does not meet Tier-2 qualification gate: {gate_reason}",
+                {"metrics": _metrics_to_dict(m) if m else None},
+            )
         # Recorded only; the issue creator picks these up
         return ActionLog(sid, region, action, False, reason, {"requires_human_approval": True})
 
@@ -952,43 +975,72 @@ def _do_tune(sid: str, raw: dict, cfg: dict, reason: str) -> ActionLog:
 
 
 def _do_deactivate(sid: str, cfg: dict, reason: str) -> ActionLog:
-    """Archive a strategy entirely — sets `active: false` so it stops
-    generating predictions and frees its slot in the
-    MAX_TOTAL_STRATEGIES cap. Distinct from `demote`: demote keeps the
-    strategy running on shadow tier, deactivate retires it. Paired
-    with `spawn-variant` when the parent has been proven structurally
-    broken and the variant strictly supersedes it.
-
-    No-op if the strategy was already inactive — the action log
-    records `applied=False` with the reason `already inactive` so
-    next week's run can see the agent already considered this.
-    """
+    """Archive a strategy entirely — sets `active: false` AND frees any paper
+    broker slots (`alpaca-paper` / `trading212-paper`) so deactivated zombies
+    can never permanently occupy broker slots."""
     from datetime import date as _date
     if not cfg.get("active", True):
         return ActionLog(sid, None, "deactivate", False, "Strategy already inactive", {})
     cfg["active"] = False
     cfg["deactivated_at"] = _date.today().isoformat()
+
+    freed_slots: list[dict] = []
+    entries = cfg.get("runs_in") if isinstance(cfg.get("runs_in"), list) else [cfg]
+    for entry in entries:
+        if not isinstance(entry, dict):
+            continue
+        tier = entry.get("tier")
+        if tier == "alpaca-paper" or entry.get("alpaca_slot") is not None:
+            slot = entry.get("alpaca_slot")
+            cleared = _try_clear_slot(slot) if slot else False
+            entry["alpaca_slot"] = None
+            entry["tier"] = "shadow"
+            freed_slots.append({"region": entry.get("region"), "alpaca_slot": slot, "cleared": cleared})
+        elif tier == "trading212-paper" or entry.get("t212_slot") is not None:
+            slot = entry.get("t212_slot")
+            entry["t212_slot"] = None
+            entry["tier"] = "shadow"
+            freed_slots.append({"region": entry.get("region"), "t212_slot": slot, "cleared": False})
+        entry["tier2_candidate"] = False
+        entry["tier2_marked_at"] = None
+        entry["tier2_thesis"] = ""
+
     _write_config(sid, cfg)
     return ActionLog(
         sid, None, "deactivate", True, reason,
-        {"deactivated_at": cfg["deactivated_at"]},
+        {"deactivated_at": cfg["deactivated_at"], "freed_slots": freed_slots},
     )
 
 
-def _do_mark_tier2(sid: str, region: str, cfg: dict, entry: dict, reason: str, raw: dict) -> ActionLog:
-    """Flag a (strategy, region) sleeve as a Tier 2 candidate. Per-
-    region as of 2026-05-30 — the leaderboard distinguishes
-    news-reactive@us from news-reactive@uk-eu because they're
-    effectively different exposures (different tiers, different IC,
-    different P&L).
+def _do_mark_tier2(
+    sid: str,
+    region: str,
+    cfg: dict,
+    entry: dict,
+    reason: str,
+    raw: dict,
+    m: StrategyMetrics | None = None,
+) -> ActionLog:
+    """Flag a (strategy, region) sleeve as a Tier 2 candidate.
 
-    `thesis` (≤300 chars) is the agent's one-line justification —
-    used by next week's run as the prediction being graded.
-
-    Legacy back-compat: if the top-level `tier2_candidate` flag is
-    set, leave it alone (older code paths may still read it). Going
-    forward, both reads and writes prefer the per-region entry."""
+    Requires the sleeve to be on a real paper-broker tier (alpaca-paper or
+    trading212-paper) — shadow P&L alone can no longer justify Tier-2 candidacy.
+    """
     from datetime import date as _date
+    tier = (entry.get("tier") or "shadow").lower()
+    if tier not in ("alpaca-paper", "trading212-paper"):
+        return ActionLog(
+            sid, region, "mark-tier2-candidate", False,
+            f"Tier-2 candidacy requires paper-broker execution (currently tier={tier})",
+            {},
+        )
+    if m is not None and m.real_paper_n_trades < TIER2_CANDIDATE_MIN_PAPER_TRADES:
+        return ActionLog(
+            sid, region, "mark-tier2-candidate", False,
+            f"Requires >= {TIER2_CANDIDATE_MIN_PAPER_TRADES} real paper-broker trades "
+            f"(has {m.real_paper_n_trades})",
+            {"real_paper_n_trades": m.real_paper_n_trades},
+        )
     thesis = str(raw.get("thesis") or "").strip()[:300]
     today_iso = _date.today().isoformat()
     entry["tier2_candidate"] = True
@@ -1043,6 +1095,7 @@ def _do_promote(
             )
         entry["tier"] = "trading212-paper"
         entry["t212_slot"] = 1
+        entry["promoted_at"] = date.today().isoformat()
         _write_config(sid, cfg)
         return ActionLog(
             sid, region, "promote", True, reason,
@@ -1058,16 +1111,18 @@ def _do_promote(
 
     entry["tier"] = "alpaca-paper"
     entry["alpaca_slot"] = free_slot
+    entry["promoted_at"] = date.today().isoformat()
     _write_config(sid, cfg)
     return ActionLog(sid, region, "promote", True, reason, {"target_tier": "alpaca-paper", "alpaca_slot": free_slot})
 
 
 def _t212_committed_capital(configs: dict[str, dict]) -> float:
-    """Sum of `capital_gbp` across every strategy already on
-    `trading212-paper` (across all its runs_in entries). The T212 demo
-    account is one shared £50k pool, so this is the budget gate."""
+    """Sum of `capital_gbp` across every ACTIVE strategy already on
+    `trading212-paper` (across all its runs_in entries)."""
     total = 0.0
     for cfg in configs.values():
+        if not cfg.get("active", True):
+            continue
         on_t212 = False
         for entry in _regions_for_config(cfg):
             if entry.get("tier") == "trading212-paper":
@@ -1134,9 +1189,19 @@ def _has_t212_live(cfg: dict) -> bool:
     return False
 
 
+def _sanitize_variant_id(raw_id: str) -> str:
+    """Normalise an LLM-suggested variant slug into a valid 2..41-char ID."""
+    cleaned = re.sub(r"[^a-z0-9_-]+", "-", raw_id.lower().strip())
+    cleaned = re.sub(r"-{2,}", "-", cleaned).strip("-_")
+    if len(cleaned) > 41:
+        cleaned = cleaned[:41].rstrip("-_")
+    return cleaned
+
+
 def _do_spawn(raw: dict, configs: dict[str, dict]) -> ActionLog:
     parent_id = raw.get("strategy_id")
-    variant_id = raw.get("variant_id") or f"{parent_id}-v2"
+    raw_variant_id = str(raw.get("variant_id") or f"{parent_id}-v2")
+    variant_id = _sanitize_variant_id(raw_variant_id)
     reason = str(raw.get("reason", "")).strip()
 
     if parent_id not in configs:
@@ -1144,9 +1209,6 @@ def _do_spawn(raw: dict, configs: dict[str, dict]) -> ActionLog:
     if variant_id in configs:
         return ActionLog(parent_id, None, "spawn-variant", False, f"Variant id {variant_id} already exists", {})
 
-    # Validate variant_id is filesystem-safe. The LLM occasionally
-    # suggests names with spaces, slashes, or capitals — those would
-    # create awkward strategy directories or shell-quoting bugs.
     if not _SAFE_VARIANT_ID_RE.match(variant_id):
         return ActionLog(
             parent_id, None, "spawn-variant", False,
@@ -1300,6 +1362,27 @@ def _ic_lower_bound(ic: float, n: int) -> float | None:
     return (e2z - 1) / (e2z + 1)
 
 
+def _meets_tier2_request(m: StrategyMetrics | None, entry: dict) -> tuple[bool, str]:
+    """Strict real-money graduation gate — real paper-broker fills only."""
+    tier = (entry.get("tier") or "shadow").lower()
+    if tier not in ("alpaca-paper", "trading212-paper"):
+        return False, f"tier={tier} is not a real paper-broker tier"
+    if not m:
+        return False, "no metrics available"
+    if m.real_paper_n_trades < TIER2_REQUEST_MIN_PAPER_TRADES:
+        return False, f"only {m.real_paper_n_trades} real paper trades (need >= {TIER2_REQUEST_MIN_PAPER_TRADES})"
+    if m.real_paper_pnl_gbp <= 0:
+        return False, f"real paper P&L £{m.real_paper_pnl_gbp:.2f} <= 0"
+    if m.real_paper_hit_rate < TIER2_REQUEST_MIN_HIT_RATE:
+        return False, f"real paper hit rate {m.real_paper_hit_rate:.1%} < {TIER2_REQUEST_MIN_HIT_RATE:.0%}"
+    if m.max_drawdown_pct <= TIER2_REQUEST_MAX_DRAWDOWN_PCT:
+        return False, f"drawdown {m.max_drawdown_pct:.2f}% <= {TIER2_REQUEST_MAX_DRAWDOWN_PCT:.1f}%"
+    ic_lb = _ic_lower_bound(m.ic, m.n_predictions_graded) if m.ic is not None else None
+    if ic_lb is None or ic_lb <= 0.0:
+        return False, f"IC lower 95% bound ({ic_lb}) <= 0"
+    return True, "ok"
+
+
 def _meets_demotion(m: StrategyMetrics | None, entry: dict) -> bool:
     # Both broker paper tiers are demotable back to shadow when a
     # strategy stops earning its slot. `t212-live` stays out — that
@@ -1308,16 +1391,21 @@ def _meets_demotion(m: StrategyMetrics | None, entry: dict) -> bool:
         return False
     if m.max_drawdown_pct <= DEMOTION_MAX_DRAWDOWN_PCT:
         return True
+
+    # Minimum paper tenure guard: give newly promoted strategies at least
+    # MIN_PAPER_TENURE_DAYS before hit-rate/dormancy demotion unless drawdown
+    # breaches DEMOTION_EARLY_DRAWDOWN_PCT.
+    promoted_at = entry.get("promoted_at")
+    if promoted_at:
+        try:
+            tenure_days = (date.today() - date.fromisoformat(str(promoted_at))).days
+            if tenure_days < MIN_PAPER_TENURE_DAYS:
+                return m.max_drawdown_pct <= DEMOTION_EARLY_DRAWDOWN_PCT
+        except ValueError:
+            pass
+
     if m.n_trades >= PROMOTION_MIN_TRADES and m.hit_rate < DEMOTION_MIN_HIT_RATE:
         return True
-    # Dormant-execution clause: the strategy IS predicting daily
-    # (n_predictions_graded ≥ 150 over the rolling window is ~15
-    # active days) but the prefilter / entry rules are too tight
-    # to actually engage the market (n_trades ≤ 5). That's a slot
-    # held without being earned — free it for a strategy that does
-    # trade. Surfaces the W22 case where mean-reverter@us produced
-    # 294 graded predictions but only 4 trades over 14 days, blocking
-    # the Alpaca slot that sector-rotator@us needs to promote into.
     if m.n_predictions_graded >= 150 and m.n_trades <= 5:
         return True
     return False
@@ -1346,9 +1434,11 @@ def _find_region_entry(cfg: dict, region: str) -> dict | None:
 
 
 def _next_free_slot(configs: dict[str, dict]) -> int | None:
-    """Scan every runs_in entry and every top-level config for used slots."""
+    """Scan every ACTIVE runs_in entry and top-level config for used Alpaca slots."""
     used: set[int] = set()
     for cfg in configs.values():
+        if not cfg.get("active", True):
+            continue
         for entry in _regions_for_config(cfg):
             slot = entry.get("alpaca_slot")
             if slot is not None and entry.get("tier") == "alpaca-paper":
@@ -1373,27 +1463,28 @@ def _pick_highest_ic_shadow(
     metrics: dict[tuple[str, str], "StrategyMetrics"],
     configs: dict[str, dict],
 ) -> tuple[str, dict] | None:
-    """Highest-IC active shadow strategy in `region`. Returns (sid, cfg)
-    or None. Used by the empty-slot backstop. Ranking: IC desc, then
-    n_predictions_graded desc as tiebreaker. Strategies with IC=None
-    rank below any IC-populated row but still beat nothing — when no
-    shadow row has IC, we pick the one with the most graded predictions
-    on the theory that *some* live-test data is better than none.
-
-    The caller must use `_find_region_entry(cfg, region)` to get a
-    mutable entry — `_regions_for_config` returns copies, so we don't
-    cache an entry reference here."""
+    """Highest-IC active, non-frozen shadow strategy in `region` clearing the
+    minimum backstop evidence floor. Returns None (leaving the paper slot idle)
+    when no candidate clears the floor."""
     ranked: list[tuple[float, int, str, dict]] = []
     for sid, cfg in configs.items():
         if not cfg.get("active"):
+            continue
+        if cfg.get("evolution_frozen"):
             continue
         entry = _find_region_entry(cfg, region)
         if entry is None or entry.get("tier") != "shadow":
             continue
         m = metrics.get((sid, region))
-        ic = m.ic if (m and m.ic is not None) else float("-inf")
-        n = m.n_predictions_graded if m else 0
-        ranked.append((ic, n, sid, cfg))
+        if not m or m.ic is None:
+            continue
+        if m.ic < BACKSTOP_MIN_IC:
+            continue
+        if m.n_predictions_graded < BACKSTOP_MIN_GRADED:
+            continue
+        if m.n_trades < BACKSTOP_MIN_TRADES:
+            continue
+        ranked.append((m.ic, m.n_predictions_graded, sid, cfg))
     if not ranked:
         return None
     ranked.sort(key=lambda t: (t[0], t[1]), reverse=True)
@@ -1406,18 +1497,16 @@ def _force_fill_empty_paper_slots(
     configs: dict[str, dict],
 ) -> list[ActionLog]:
     """Backstop the "Slot-filling rule" prompt directive. After the
-    agent's actions are applied, scan the resulting config state. For
-    every empty paper slot (Alpaca 1..MAX or the T212 UK-EU sleeve),
-    promote the highest-IC shadow candidate in that region.
-
-    Bypasses `_meets_promotion` — the whole point is to fill slots
-    even when no candidate clears the strict bar. The T212 budget
-    headroom IS still respected (we'd never blow the £40k ceiling)."""
+    agent's actions are applied, scan active configs. For every empty paper
+    slot, promote the highest-IC eligible non-frozen shadow candidate in that
+    region — or leave the slot idle if none clears the minimum evidence floor."""
     out: list[ActionLog] = []
 
     # ── Alpaca slots ──────────────────────────────────────────────────
     used_alpaca: set[int] = set()
     for cfg in configs.values():
+        if not cfg.get("active", True):
+            continue
         for entry in _regions_for_config(cfg):
             if entry.get("tier") == "alpaca-paper" and entry.get("alpaca_slot") is not None:
                 used_alpaca.add(int(entry["alpaca_slot"]))
@@ -1428,7 +1517,8 @@ def _force_fill_empty_paper_slots(
         if pick is None:
             out.append(ActionLog(
                 "(none)", "us", "promote", False,
-                f"empty-slot backstop: no shadow US candidate available for Alpaca slot {slot}",
+                f"empty-slot backstop: no eligible shadow US candidate (IC>={BACKSTOP_MIN_IC}, "
+                f"n>={BACKSTOP_MIN_GRADED}, trades>={BACKSTOP_MIN_TRADES}) — leaving Alpaca slot {slot} idle",
                 {"slot_kind": "alpaca", "alpaca_slot": slot, "enforcement": True},
             ))
             continue
@@ -1436,6 +1526,7 @@ def _force_fill_empty_paper_slots(
         entry = _find_region_entry(cfg, "us")
         entry["tier"] = "alpaca-paper"
         entry["alpaca_slot"] = slot
+        entry["promoted_at"] = date.today().isoformat()
         _write_config(sid, cfg)
         used_alpaca.add(slot)
         m = metrics.get((sid, "us"))
@@ -1450,7 +1541,9 @@ def _force_fill_empty_paper_slots(
 
     # ── T212 UK-EU sleeve ─────────────────────────────────────────────
     has_t212 = any(
-        entry.get("tier") == "trading212-paper" and entry.get("region") == "uk-eu"
+        cfg.get("active", True)
+        and entry.get("tier") == "trading212-paper"
+        and entry.get("region") == "uk-eu"
         for cfg in configs.values()
         for entry in _regions_for_config(cfg)
     )
@@ -1459,7 +1552,8 @@ def _force_fill_empty_paper_slots(
         if pick is None:
             out.append(ActionLog(
                 "(none)", "uk-eu", "promote", False,
-                "empty-slot backstop: no shadow UK-EU candidate available for T212 sleeve",
+                f"empty-slot backstop: no eligible shadow UK-EU candidate (IC>={BACKSTOP_MIN_IC}, "
+                f"n>={BACKSTOP_MIN_GRADED}, trades>={BACKSTOP_MIN_TRADES}) — leaving T212 slot idle",
                 {"slot_kind": "trading212", "enforcement": True},
             ))
         else:
@@ -1478,6 +1572,7 @@ def _force_fill_empty_paper_slots(
             else:
                 entry["tier"] = "trading212-paper"
                 entry["t212_slot"] = 1
+                entry["promoted_at"] = date.today().isoformat()
                 _write_config(sid, cfg)
                 m = metrics.get((sid, "uk-eu"))
                 ic_str = f"{m.ic:+.3f}" if (m and m.ic is not None) else "n/a"

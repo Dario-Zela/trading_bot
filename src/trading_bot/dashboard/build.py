@@ -11,6 +11,7 @@ from typing import Iterator
 
 import yaml
 
+from trading_bot.executor.shadow import SHADOW_V2_CUTOVER_DATE
 from trading_bot.state.paths import STATE_ROOT, ledger_path
 from trading_bot.state.predictions_archive import iter_predictions
 from trading_bot.strategy.registry import _strategies_dir
@@ -83,12 +84,6 @@ def _summary_stats(trades: list[dict], predictions: list[dict]) -> dict:
     closed = [t for t in trades if t.get("exit_date") and t.get("pnl_gbp") is not None]
     n = len(closed)
     open_trades = [t for t in trades if not t.get("exit_date")]
-    # Phase 12F — break the open-positions count into "multi-day"
-    # (intentionally held across sessions) vs total. A multi-day
-    # position is one with hold_days > 1 OR target_exit_date in the
-    # future. Legacy rows (no hold_days / no target) are treated as
-    # same-day stranded so the dashboard shows them on the "needs
-    # attention" side, not the "intentional carryover" side.
     from datetime import date as _date
     today_iso = _date.today().isoformat()
     n_open_multi_day = 0
@@ -97,17 +92,47 @@ def _summary_stats(trades: list[dict], predictions: list[dict]) -> dict:
         target = t.get("target_exit_date") or ""
         if hd > 1 or (target and target > today_iso):
             n_open_multi_day += 1
+
+    real_closed = [t for t in closed if (t.get("tier") or "").lower() in _REAL_BROKER_TIERS]
+    shadow_closed = [t for t in closed if (t.get("tier") or "").lower() not in _REAL_BROKER_TIERS]
+    shadow_v2_closed = [
+        t for t in shadow_closed if (t.get("entry_date") or "") >= SHADOW_V2_CUTOVER_DATE
+    ]
+
+    def _tier_agg(rows: list[dict]) -> tuple[int, float, float, float]:
+        if not rows:
+            return 0, 0.0, 0.0, 0.0
+        net = sum(float(r["pnl_gbp"]) for r in rows)
+        fees = sum(float(r.get("fees_gbp") or 0.0) for r in rows)
+        wins_r = sum(1 for r in rows if float(r["pnl_gbp"]) > 0)
+        return len(rows), round(net, 2), round(net + fees, 2), round(wins_r / len(rows), 3)
+
+    rb_n, rb_net, rb_gross, rb_hr = _tier_agg(real_closed)
+    sh_n, sh_net, _, _ = _tier_agg(shadow_closed)
+    sh2_n, sh2_net, _, _ = _tier_agg(shadow_v2_closed)
+
     if n == 0:
         return {
             "n_closed": 0,
             "n_open": len(open_trades),
             "n_open_multi_day": n_open_multi_day,
             "total_pnl_gbp": 0.0,
+            "gross_pnl_gbp": 0.0,
+            "total_fees_gbp": 0.0,
             "avg_pnl_pct": 0.0,
             "hit_rate": 0.0,
             "n_predictions": len(predictions),
+            "real_broker_n_closed": 0,
+            "real_broker_pnl_gbp": 0.0,
+            "real_broker_gross_pnl_gbp": 0.0,
+            "real_broker_hit_rate": 0.0,
+            "shadow_n_closed": 0,
+            "shadow_pnl_gbp": 0.0,
+            "shadow_v2_n_closed": 0,
+            "shadow_v2_pnl_gbp": 0.0,
         }
     total_pnl = sum(float(t["pnl_gbp"]) for t in closed)
+    total_fees = sum(float(t.get("fees_gbp") or 0.0) for t in closed)
     avg_pnl_pct = sum(float(t["pnl_pct"]) for t in closed) / n
     wins = sum(1 for t in closed if float(t["pnl_gbp"]) > 0)
     return {
@@ -115,9 +140,19 @@ def _summary_stats(trades: list[dict], predictions: list[dict]) -> dict:
         "n_open": len(open_trades),
         "n_open_multi_day": n_open_multi_day,
         "total_pnl_gbp": round(total_pnl, 2),
+        "gross_pnl_gbp": round(total_pnl + total_fees, 2),
+        "total_fees_gbp": round(total_fees, 2),
         "avg_pnl_pct": round(avg_pnl_pct, 2),
         "hit_rate": round(wins / n, 3),
         "n_predictions": len(predictions),
+        "real_broker_n_closed": rb_n,
+        "real_broker_pnl_gbp": rb_net,
+        "real_broker_gross_pnl_gbp": rb_gross,
+        "real_broker_hit_rate": rb_hr,
+        "shadow_n_closed": sh_n,
+        "shadow_pnl_gbp": sh_net,
+        "shadow_v2_n_closed": sh2_n,
+        "shadow_v2_pnl_gbp": sh2_net,
     }
 
 
@@ -245,11 +280,15 @@ def build_dashboard_data() -> dict:
     # scan hasn't run yet the dashboard panel just hides.
     external_research = _build_external_research_snapshot()
 
+    benchmarks = _build_benchmarks_snapshot(as_of_iso)
+
     return {
         "generated_at": datetime.now(timezone.utc).isoformat(),
         "as_of_iso": as_of_iso,
+        "shadow_v2_cutover_date": SHADOW_V2_CUTOVER_DATE,
         "regions": sorted(regions_seen) if regions_seen else ["us"],
         "global_overview": global_overview,
+        "benchmarks": benchmarks,
         "sector_exposure": sector_exposure,
         "halt": halt_info,
         "external_research": external_research,
@@ -455,17 +494,48 @@ def _build_sector_exposure(entries: list[dict], region: str | None = None) -> di
 
 
 _REAL_BROKER_TIERS = {"alpaca-paper", "trading212-paper", "t212-live"}
+_REGION_BENCHMARKS = {"us": "SPY", "uk-eu": "VWRL.L"}
+
+
+def _build_benchmarks_snapshot(as_of_iso: str) -> dict:
+    """Compute passive benchmark returns (14d / 28d) per region for dashboard comparison."""
+    from datetime import date as _date
+    try:
+        from trading_bot.tools import get_history
+        end = _date.fromisoformat(as_of_iso)
+        tickers = list(_REGION_BENCHMARKS.values())
+        hist = get_history(tickers, lookback_days=35, end_date=end)
+    except Exception:
+        return {}
+    out: dict[str, dict] = {}
+    for region, ticker in _REGION_BENCHMARKS.items():
+        bars = hist.get(ticker) or []
+        if len(bars) < 2:
+            continue
+        last_close = bars[-1].close
+        ret_14d = None
+        ret_28d = None
+        if len(bars) >= 10 and bars[-10].close > 0:
+            ret_14d = round((last_close / bars[-10].close - 1.0) * 100.0, 2)
+        if len(bars) >= 20 and bars[-20].close > 0:
+            ret_28d = round((last_close / bars[-20].close - 1.0) * 100.0, 2)
+        out[region] = {
+            "ticker": ticker,
+            "as_of": bars[-1].bar_date.isoformat(),
+            "return_14d_pct": ret_14d,
+            "return_28d_pct": ret_28d,
+        }
+    return out
 
 
 def _build_global_overview(entries: list[dict], as_of_iso: str | None = None) -> dict:
-    """Aggregate trades across every strategy + region into two buckets:
-    real-broker fills (Alpaca / T212) and shadow simulation. Each bucket
-    reports today's P&L, all-time P&L, hit rate, and number of trades.
+    """Aggregate trades across every strategy + region into two buckets by
+    each trade's ACTUAL execution tier (real-broker fills vs shadow simulation).
 
-    `as_of_iso` (Phase 10D) — what "today" means for the headline P&L.
-    Defaults to UTC today, but the caller passes the latest exit-date
-    in the ledger so the UK/US trading day's exits aren't lost around
-    midnight UTC."""
+    Grouping by `trade['tier']` rather than the strategy's current config tier
+    prevents prior shadow profits from inflating real-broker totals and preserves
+    real-broker losses of strategies later demoted or retired.
+    """
     today = as_of_iso or datetime.now(timezone.utc).date().isoformat()
 
     def _bucket() -> dict:
@@ -474,9 +544,13 @@ def _build_global_overview(entries: list[dict], as_of_iso: str | None = None) ->
             "today_pnl_gbp": 0.0,
             "today_n_trades": 0,
             "alltime_pnl_gbp": 0.0,
+            "alltime_gross_pnl_gbp": 0.0,
+            "alltime_fees_gbp": 0.0,
             "alltime_n_trades": 0,
             "alltime_n_wins": 0,
             "alltime_hit_rate": None,
+            "post_cutover_pnl_gbp": 0.0,
+            "post_cutover_n_trades": 0,
             "regions": {},
         }
 
@@ -485,28 +559,41 @@ def _build_global_overview(entries: list[dict], as_of_iso: str | None = None) ->
     seen_real_tiers: set[str] = set()
 
     for e in entries:
-        tier = (e.get("tier") or "").lower()
-        target = real if tier in _REAL_BROKER_TIERS else shadow
-        if tier in _REAL_BROKER_TIERS:
-            seen_real_tiers.add(tier)
+        fallback_tier = (e.get("tier") or "shadow").lower()
         region = e.get("region") or "us"
-        region_row = target["regions"].setdefault(region, {
-            "today_pnl_gbp": 0.0,
-            "today_n_trades": 0,
-            "alltime_pnl_gbp": 0.0,
-            "alltime_n_trades": 0,
-        })
         for trade in e.get("executed", []):
             pnl = trade.get("pnl_gbp")
             if pnl is None or trade.get("exit_date") is None:
                 continue  # still open or pnl unrecorded
+            trade_tier = (trade.get("tier") or fallback_tier).lower()
+            is_real = trade_tier in _REAL_BROKER_TIERS
+            target = real if is_real else shadow
+            if is_real:
+                seen_real_tiers.add(trade_tier)
+            region_row = target["regions"].setdefault(region, {
+                "today_pnl_gbp": 0.0,
+                "today_n_trades": 0,
+                "alltime_pnl_gbp": 0.0,
+                "alltime_gross_pnl_gbp": 0.0,
+                "alltime_fees_gbp": 0.0,
+                "alltime_n_trades": 0,
+            })
             pnl_f = float(pnl)
+            fees_f = float(trade.get("fees_gbp") or 0.0)
+            gross_f = pnl_f + fees_f
             target["alltime_pnl_gbp"] += pnl_f
+            target["alltime_gross_pnl_gbp"] += gross_f
+            target["alltime_fees_gbp"] += fees_f
             target["alltime_n_trades"] += 1
             region_row["alltime_pnl_gbp"] += pnl_f
+            region_row["alltime_gross_pnl_gbp"] += gross_f
+            region_row["alltime_fees_gbp"] += fees_f
             region_row["alltime_n_trades"] += 1
             if pnl_f > 0:
                 target["alltime_n_wins"] += 1
+            if (trade.get("entry_date") or "") >= SHADOW_V2_CUTOVER_DATE:
+                target["post_cutover_pnl_gbp"] += pnl_f
+                target["post_cutover_n_trades"] += 1
             if trade.get("exit_date") == today:
                 target["today_pnl_gbp"] += pnl_f
                 target["today_n_trades"] += 1
@@ -520,9 +607,14 @@ def _build_global_overview(entries: list[dict], as_of_iso: str | None = None) ->
             )
         bucket["today_pnl_gbp"] = round(bucket["today_pnl_gbp"], 2)
         bucket["alltime_pnl_gbp"] = round(bucket["alltime_pnl_gbp"], 2)
+        bucket["alltime_gross_pnl_gbp"] = round(bucket["alltime_gross_pnl_gbp"], 2)
+        bucket["alltime_fees_gbp"] = round(bucket["alltime_fees_gbp"], 2)
+        bucket["post_cutover_pnl_gbp"] = round(bucket["post_cutover_pnl_gbp"], 2)
         for region_row in bucket["regions"].values():
             region_row["today_pnl_gbp"] = round(region_row["today_pnl_gbp"], 2)
             region_row["alltime_pnl_gbp"] = round(region_row["alltime_pnl_gbp"], 2)
+            region_row["alltime_gross_pnl_gbp"] = round(region_row["alltime_gross_pnl_gbp"], 2)
+            region_row["alltime_fees_gbp"] = round(region_row["alltime_fees_gbp"], 2)
 
     real["tiers"] = sorted(seen_real_tiers)
     shadow["tiers"] = ["shadow"]

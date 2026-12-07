@@ -30,7 +30,11 @@ from pathlib import Path
 
 import markdown as md_lib
 
-from trading_bot.llm.claude_code import ClaudeCodeError, run_claude_for_json
+from trading_bot.llm.claude_code import (
+    ClaudeCodeError,
+    is_llm_configured,
+    run_claude_for_json,
+)
 
 log = logging.getLogger(__name__)
 
@@ -194,8 +198,8 @@ def _write_archive_index(*, docs_root: Path, shell_fn) -> Path:
 
 def _build_edition(today: date, snapshot: list[dict], applied_actions: list[dict]) -> EvolutionEdition:
     """Run the editorial + per-strategy report stages."""
-    if not os.environ.get("CLAUDE_CODE_OAUTH_TOKEN"):
-        log.error("CLAUDE_CODE_OAUTH_TOKEN not set — using fallback edition")
+    if not is_llm_configured():
+        log.error("No LLM credentials configured — using fallback edition")
         return _fallback_edition(today, snapshot, applied_actions)
 
     # Group snapshot rows by strategy
@@ -256,7 +260,7 @@ def _build_edition(today: date, snapshot: list[dict], applied_actions: list[dict
 def _write_editorial(today: date, snapshot: list[dict], applied_actions: list[dict],
                      similarity_pairs: list[tuple] | None = None) -> str:
     """Run the editorial-intro Sonnet call."""
-    if not os.environ.get("CLAUDE_CODE_OAUTH_TOKEN"):
+    if not is_llm_configured():
         return _fallback_editorial(today, snapshot, applied_actions)
     prompt = _build_editorial_prompt(today, snapshot, applied_actions, similarity_pairs or [])
     try:

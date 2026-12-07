@@ -22,7 +22,7 @@ import logging
 import os
 from datetime import date
 
-from trading_bot.llm.claude_code import ClaudeCodeError, run_claude
+from trading_bot.llm.claude_code import ClaudeCodeError, is_llm_configured, run_claude
 from trading_bot.meta.news.brief_writer import Brief
 from trading_bot.meta.news.desks_calls import DesksCalls
 from trading_bot.meta.news.publisher import NewsPlan
@@ -44,8 +44,8 @@ def compress_bot_summary(
     *something* — when the LLM is unavailable we synthesise a
     minimal version from the plan headlines so strategies don't get
     an empty brief."""
-    if not os.environ.get("CLAUDE_CODE_OAUTH_TOKEN"):
-        log.error("CLAUDE_CODE_OAUTH_TOKEN not set — using fallback bot summary")
+    if not is_llm_configured():
+        log.error("No LLM credentials configured — using fallback bot summary")
         return _fallback_summary(plan, today)
 
     prompt = _build_prompt(plan, briefs, floor, desks, today)

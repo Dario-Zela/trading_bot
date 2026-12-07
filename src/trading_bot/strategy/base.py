@@ -107,6 +107,11 @@ class StrategyConfig:
     # 0.7 = lock in at 70% of TP. Tunable by the evolution agent.
     midday_tp_factor: float = 0.7
 
+    # Default holding period in trading days. Multi-day swings (3-5d)
+    # amortize round-trip FX/stamp-duty costs far better than 1d churn.
+    # Tunable by the evolution agent within (2, 10).
+    hold_days: int = 3
+
 
 class Strategy(ABC):
     """Base class for any tradeable strategy. Rule-based subclass overrides

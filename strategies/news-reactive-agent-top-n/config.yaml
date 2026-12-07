@@ -13,8 +13,8 @@ max_position_pct: 30.0
 min_position_gbp: 50
 use_stops: true
 use_take_profits: true
-stop_loss_pct: -3.0
-take_profit_pct: 5.0
+stop_loss_pct: -4.0
+take_profit_pct: 7.0
 last_tune_date: '2026-06-20'
 tools:
 - get_universe
@@ -47,3 +47,4 @@ runs_in:
 prefilter_mode: llm
 prefilter_top_n: 30
 cost_gate_multiplier: 3.0
+hold_days: 3

@@ -261,8 +261,10 @@ marker; the result must apply cleanly.
 
 
 def main() -> int:
-    if not os.environ.get("CLAUDE_CODE_OAUTH_TOKEN"):
-        log.error("CLAUDE_CODE_OAUTH_TOKEN missing — cannot run Claude resolution")
+    from trading_bot.llm.claude_code import is_llm_configured
+
+    if not is_llm_configured():
+        log.error("No LLM credentials configured — cannot run conflict resolution")
         return 2
 
     conflicts = _trigger_conflict_state()

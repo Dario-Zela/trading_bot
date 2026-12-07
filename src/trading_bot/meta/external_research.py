@@ -24,7 +24,11 @@ from dataclasses import dataclass, asdict
 from datetime import date
 from pathlib import Path
 
-from trading_bot.llm.claude_code import ClaudeCodeError, run_claude_for_json
+from trading_bot.llm.claude_code import (
+    ClaudeCodeError,
+    is_llm_configured,
+    run_claude_for_json,
+)
 from trading_bot.state.paths import STATE_ROOT
 
 
@@ -87,9 +91,9 @@ def latest_brief() -> ResearchBrief | None:
 def run_external_research(today: date) -> dict:
     """Generate this week's research brief via Sonnet+WebSearch.
     Skips silently if CLAUDE_CODE_OAUTH_TOKEN is missing."""
-    if not os.environ.get("CLAUDE_CODE_OAUTH_TOKEN"):
-        log.warning("external_research: OAuth token missing — skipping")
-        return {"skipped": True, "reason": "no oauth token"}
+    if not is_llm_configured():
+        log.warning("external_research: no LLM credentials configured — skipping")
+        return {"skipped": True, "reason": "no llm credentials"}
 
     log.info("external_research: starting weekly scan for %s", today.isoformat())
     prompt = _build_prompt(today)

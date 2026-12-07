@@ -62,6 +62,10 @@ def main(argv: list[str] | None = None) -> int:
     findings: list[HealthFinding] = []
     findings.extend(_check_workflow_failures(args.repo))
     findings.extend(_check_ledger_staleness(args.ledger_stale_days))
+    findings.extend(_check_paper_tier_staleness())
+    findings.extend(_check_slot_invariants())
+    findings.extend(_check_stranded_open_trades())
+    findings.extend(_check_shadow_integrity())
     findings.extend(_check_predictions_corruption())
     findings.extend(_check_halt_state())
     findings.extend(_check_state_growth())
@@ -334,6 +338,185 @@ def _check_prediction_archive() -> list[HealthFinding]:
         out.append(HealthFinding(
             "info", "predictions-archive",
             f"{len(months)} shard(s), {total} archived rows, watermark {watermark}",
+        ))
+    return out
+
+
+def _iter_ledger_rows() -> list[dict]:
+    p = ledger_path()
+    if not p.exists():
+        return []
+    rows: list[dict] = []
+    for line in p.read_text().splitlines():
+        line = line.strip()
+        if not line:
+            continue
+        try:
+            rows.append(json.loads(line))
+        except json.JSONDecodeError:
+            continue
+    return rows
+
+
+def _check_slot_invariants() -> list[HealthFinding]:
+    """Flag inactive or evolution_frozen strategies holding real paper-broker slots."""
+    out: list[HealthFinding] = []
+    try:
+        import yaml
+        from trading_bot.strategy.registry import _strategies_dir
+    except Exception:
+        return out
+
+    paper_tiers = {"alpaca-paper", "trading212-paper", "t212-live"}
+    for path in sorted(_strategies_dir().glob("*/config.yaml")):
+        try:
+            cfg = yaml.safe_load(path.read_text()) or {}
+        except Exception:
+            continue
+        sid = cfg.get("id") or path.parent.name
+        active = bool(cfg.get("active", True))
+        frozen = bool(cfg.get("evolution_frozen", False))
+        entries = cfg.get("runs_in") if isinstance(cfg.get("runs_in"), list) else [cfg]
+        for entry in entries:
+            if not isinstance(entry, dict):
+                continue
+            tier = (entry.get("tier") or "shadow").lower()
+            region = entry.get("region") or "us"
+            has_slot = entry.get("alpaca_slot") is not None or entry.get("t212_slot") is not None
+            if (tier in paper_tiers or has_slot) and not active:
+                out.append(HealthFinding(
+                    "error", "slot-invariant",
+                    f"{sid}@{region} is active=false yet holds tier={tier} "
+                    f"(alpaca_slot={entry.get('alpaca_slot')}, t212_slot={entry.get('t212_slot')})",
+                ))
+            if (tier in paper_tiers or has_slot) and frozen:
+                out.append(HealthFinding(
+                    "error", "slot-invariant",
+                    f"{sid}@{region} is evolution_frozen=true yet holds tier={tier} "
+                    "— evolution cannot demote it if dormant",
+                ))
+    return out
+
+
+def _check_paper_tier_staleness(max_idle_calendar_days: int = 14) -> list[HealthFinding]:
+    """Warn if an active real paper-broker tier (Alpaca / T212) has had 0 closed
+    trades for longer than `max_idle_calendar_days` while slots are assigned."""
+    out: list[HealthFinding] = []
+    try:
+        import yaml
+        from trading_bot.strategy.registry import _strategies_dir
+    except Exception:
+        return out
+
+    active_paper_tiers: set[str] = set()
+    for path in _strategies_dir().glob("*/config.yaml"):
+        try:
+            cfg = yaml.safe_load(path.read_text()) or {}
+        except Exception:
+            continue
+        if not cfg.get("active", True):
+            continue
+        entries = cfg.get("runs_in") if isinstance(cfg.get("runs_in"), list) else [cfg]
+        for entry in entries:
+            if not isinstance(entry, dict):
+                continue
+            tier = (entry.get("tier") or "shadow").lower()
+            if tier in ("alpaca-paper", "trading212-paper"):
+                active_paper_tiers.add(tier)
+
+    if not active_paper_tiers:
+        return out
+
+    rows = _iter_ledger_rows()
+    today = date.today()
+    for tier in sorted(active_paper_tiers):
+        exits = [
+            r.get("exit_date") for r in rows
+            if (r.get("tier") or "").lower() == tier
+            and r.get("exit_date")
+            and r.get("exit_reason") not in ("cancelled", "cleared")
+        ]
+        if not exits:
+            out.append(HealthFinding(
+                "warning", "paper-staleness",
+                f"{tier} has active slot(s) configured but 0 filled closed trades ever",
+            ))
+            continue
+        latest = max(exits)
+        try:
+            gap = (today - date.fromisoformat(latest)).days
+        except ValueError:
+            continue
+        if gap > max_idle_calendar_days:
+            out.append(HealthFinding(
+                "warning", "paper-staleness",
+                f"{tier} has had 0 filled closed trades for {gap} days (last exit {latest})",
+            ))
+    return out
+
+
+def _check_stranded_open_trades(grace_days: int = 3) -> list[HealthFinding]:
+    """Warn when open ledger positions are past target_exit_date + grace_days."""
+    out: list[HealthFinding] = []
+    cutoff = (date.today() - timedelta(days=grace_days)).isoformat()
+    stranded = [
+        r for r in _iter_ledger_rows()
+        if not r.get("exit_date")
+        and (r.get("target_exit_date") or r.get("entry_date") or "") < cutoff
+    ]
+    if stranded:
+        sample = ", ".join(
+            f"{r.get('ticker')}({r.get('tier')},{r.get('entry_date')})"
+            for r in stranded[:5]
+        )
+        out.append(HealthFinding(
+            "warning", "stranded-open",
+            f"{len(stranded)} open ledger row(s) are >{grace_days}d past target_exit_date: {sample}",
+        ))
+    return out
+
+
+def _check_shadow_integrity(lookback_days: int = 14) -> list[HealthFinding]:
+    """Catch shadow simulator regressions: stale entry==exit bars or £0 fees."""
+    out: list[HealthFinding] = []
+    try:
+        from trading_bot.executor.shadow import SHADOW_V2_CUTOVER_DATE
+    except Exception:
+        SHADOW_V2_CUTOVER_DATE = "2026-12-07"
+    cutoff = max(
+        (date.today() - timedelta(days=lookback_days)).isoformat(),
+        SHADOW_V2_CUTOVER_DATE,
+    )
+    rows = [
+        r for r in _iter_ledger_rows()
+        if (r.get("tier") or "").lower() == "shadow"
+        and r.get("exit_date")
+        and (r.get("entry_date") or "") >= cutoff
+        and r.get("exit_reason") not in ("cancelled", "cleared", "corporate_action_voided")
+    ]
+    if len(rows) < 5:
+        return out
+
+    sched = [r for r in rows if r.get("exit_reason") == "scheduled"]
+    if len(sched) >= 5:
+        same_px = sum(1 for r in sched if r.get("entry_price") == r.get("exit_price"))
+        ratio = same_px / len(sched)
+        if ratio > 0.15:
+            out.append(HealthFinding(
+                "warning", "shadow-integrity",
+                f"{same_px}/{len(sched)} ({ratio*100:.0f}%) recent shadow scheduled exits "
+                "have entry_price == exit_price (possible stale bar regression)",
+            ))
+
+    zero_fee = sum(
+        1 for r in rows
+        if float(r.get("fees_gbp") or 0.0) == 0.0
+        and (r.get("currency") or "USD").upper() != "GBP"
+    )
+    if zero_fee > 0:
+        out.append(HealthFinding(
+            "warning", "shadow-integrity",
+            f"{zero_fee}/{len(rows)} recent non-GBP shadow exits recorded fees_gbp == 0.0",
         ))
     return out
 

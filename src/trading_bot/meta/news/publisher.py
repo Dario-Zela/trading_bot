@@ -33,7 +33,11 @@ import re
 from dataclasses import asdict, dataclass, field
 from datetime import date
 
-from trading_bot.llm.claude_code import ClaudeCodeError, run_claude_for_json
+from trading_bot.llm.claude_code import (
+    ClaudeCodeError,
+    is_llm_configured,
+    run_claude_for_json,
+)
 from trading_bot.meta.news.triage import TriagedCandidate
 
 log = logging.getLogger(__name__)
@@ -147,8 +151,8 @@ def plan_edition(
             notes="empty triage",
         )
 
-    if not os.environ.get("CLAUDE_CODE_OAUTH_TOKEN"):
-        log.error("CLAUDE_CODE_OAUTH_TOKEN not set — publisher cannot run, using heuristic plan")
+    if not is_llm_configured():
+        log.error("No LLM credentials configured — publisher cannot run, using heuristic plan")
         return _heuristic_plan(triaged, today)
 
     prompt = _build_prompt(triaged, today)
