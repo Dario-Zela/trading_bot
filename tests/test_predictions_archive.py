@@ -131,11 +131,12 @@ def test_trim_splits_on_whole_days(state_root):
 def test_watermark_never_moves_backwards(state_root):
     _write_hot(state_root, [_row(pdate="2026-01-01"), _row(ticker="B", pdate="2026-06-01")])
     trim.main(["--keep-days", "0", "--max-bytes", "0"])
-    pa.write_watermark("2026-09-09", rows_archived=0)
+    future = (date.today() + timedelta(days=30)).isoformat()
+    pa.write_watermark(future, rows_archived=0)
 
     _write_hot(state_root, [_row(ticker="C", pdate="2026-07-01")])
     trim.main(["--keep-days", "0", "--max-bytes", "0"])
-    assert pa.read_watermark() == "2026-09-09"
+    assert pa.read_watermark() == future
 
 
 def test_shard_merge_dedups_on_primary_key(state_root):
