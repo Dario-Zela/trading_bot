@@ -1,0 +1,122 @@
+{
+  "date": "2026-12-07",
+  "region": "uk-eu",
+  "universes_checked": [
+    "uk_eu_blue_chips"
+  ],
+  "n_tickers_checked": 203,
+  "summary": "Held 0 of today's 10 biggest UK/EU movers.\n\n\u2022 6 upside misses \u2014 REN.AS +5%, WPP.L +5%, REL.L +5%, RHM.DE +5%, CAP.PA +4%. These cleared the universe screen but no strategy picked them up; the morning brief either filtered them on a catalyst/RSI/earnings rule or had nothing positive to trigger an entry.\n\n\u2022 4 downside moves (ASM.AS -5%, STMPA.PA -3%, PCT.L -3%, BESI.AS -3%) are unreachable on a long-only basket \u2014 no mechanism to express a short or pair-trade.\n\n\u2022 Most instructive miss: REN.AS (+4.85%) \u2014 No confirmed catalyst found. REN.AS is most likely RELX (Euronext Amsterdam line). Searches turned up only undated buyback and analyst-upgrade items, nothing tied to 2026-12-07, so this may be a sector or technical rebound. Why we passed: Outside any active strategy's universe: REN.AS is a large-cap, UK-domiciled information-analytics stock with a secondary Amsterdam listing, and no strategy includes it. A +4.85% move without a clear catalyst on a low-volatility compounder also wouldn't pass gap or volume filters.",
+  "top_movers": [
+    {
+      "ticker": "REN.AS",
+      "move_pct": 4.849,
+      "close": 38.92,
+      "in_universe_of": [],
+      "was_traded_by": [],
+      "catalyst": "No confirmed catalyst found. REN.AS is most likely RELX (Euronext Amsterdam line). Searches turned up only undated buyback and analyst-upgrade items, nothing tied to 2026-12-07, so this may be a sector or technical rebound.",
+      "miss_reason": "Outside any active strategy's universe: REN.AS is a large-cap, UK-domiciled information-analytics stock with a secondary Amsterdam listing, and no strategy includes it. A +4.85% move without a clear catalyst on a low-volatility compounder also wouldn't pass gap or volume filters.",
+      "suggestion": "Add secondary-listing tickers of FTSE 100 / Stoxx 600 constituents (e.g. REN.AS alongside REL.L) to the uk-eu momentum universe. De-duplicate by ISIN, and keep the existing \u22651.5\u00d7 avg-volume gap-up filter unchanged.",
+      "failed": false
+    },
+    {
+      "ticker": "WPP.L",
+      "move_pct": 4.627,
+      "close": 4.183,
+      "in_universe_of": [],
+      "was_traded_by": [],
+      "catalyst": "No obvious news catalyst found for 2026-12-07. Searches only surfaced Nov 2025 takeover chatter (Havas/PE), so this is likely a rebound or sector move in a beaten-down ad stock.",
+      "miss_reason": "Outside any active strategy's universe: WPP.L is a UK mid-cap advertising name that has been ejected from the FTSE 100, so it is probably filtered out by cap or index membership. A +4.6% move with no clear news also gives a news-reactive bot nothing to trigger on.",
+      "suggestion": "Add FTSE 250 and ex-FTSE 100 names with 20-day ADV above a set liquidity floor to the momentum universe, so a +4% move on 1.5x or higher volume can pass the gap-up filter.",
+      "failed": false
+    },
+    {
+      "ticker": "REL.L",
+      "move_pct": 4.582,
+      "close": 32.41,
+      "in_universe_of": [],
+      "was_traded_by": [],
+      "catalyst": "no obvious news catalyst found for 2026-12-07; searches only returned routine buyback filings. Likely a rebound or sector move in UK data/analytics and information-services names.",
+      "miss_reason": "Outside any active strategy's universe: REL.L (RELX) is a FTSE 100 large-cap information-services stock, and no strategy includes it. A +4.6% move without a catalyst also wouldn't trip gap or news-reactive triggers.",
+      "suggestion": "Add FTSE 100 constituents to the momentum-trader universe, with a gate of \u2265+3% close-to-close on \u22651.2\u00d7 20-day average volume. Cap UK large-cap exposure at 2 positions so existing slots aren't crowded out.",
+      "failed": false
+    },
+    {
+      "ticker": "RHM.DE",
+      "move_pct": 4.547,
+      "close": 800.2,
+      "in_universe_of": [],
+      "was_traded_by": [],
+      "catalyst": "No confirmed company-specific news found for 2026-12-07; likely a sector-wide European defence rally (Ukraine peace-talk or NATO\u2013Russia headline sensitivity). The cause is unverified.",
+      "miss_reason": "Outside any active strategy's universe: RHM.DE is a large-cap German defence name on Xetra, and no strategy's universe covers it. The move also looks headline-driven, so a momentum filter would only have caught it after the gap-up.",
+      "suggestion": "Add a defence/aerospace basket (RHM.DE, BA.L, LDO.MI, HO.PA) to the uk-eu momentum universe, with a sector-breadth trigger such as \u22653 names up \u22653% on the same day.",
+      "failed": false
+    },
+    {
+      "ticker": "CAP.PA",
+      "move_pct": 4.282,
+      "close": 127.85,
+      "in_universe_of": [],
+      "was_traded_by": [],
+      "catalyst": "No obvious news catalyst found for 2026-12-07. Searches returned no dated Capgemini news, so this is likely a rebound or an IT-services sector move.",
+      "miss_reason": "Outside any active strategy's universe. CAP.PA is a Paris-listed large-cap IT services stock, and no strategy's universe includes it. With no pre-market catalyst, a +4.3% drift would also fail news-reactive gap filters.",
+      "suggestion": "Add CAC 40 / Euronext Paris IT-services names to the uk-eu momentum universe, or add a sector-relative-strength screen that admits any name with a close-to-close gain of at least 4% on above-average volume.",
+      "failed": false
+    },
+    {
+      "ticker": "WKL.AS",
+      "move_pct": 4.122,
+      "close": 91.94,
+      "in_universe_of": [],
+      "was_traded_by": [],
+      "catalyst": "No confirmed news catalyst found for 2026-12-07. Likely a pre-positioning rally or AI-sentiment rebound ahead of the company's AI Teach-In (listed on the investor site for 8 Dec; year unconfirmed), or a sector move.",
+      "miss_reason": "Outside any active strategy's universe: WKL.AS is a large-cap Amsterdam-listed information-services stock, and no strategy's universe covers Euronext Amsterdam names. With no discrete catalyst, there was also no news signal to trigger a reactive entry.",
+      "suggestion": "Add large-cap Euronext Amsterdam/AEX constituents (e.g. WKL.AS) to the momentum strategy's universe list, with the existing volume floor and gap filters. Make no other change, since the move had no clear catalyst.",
+      "failed": false
+    },
+    {
+      "ticker": "ASM.AS",
+      "move_pct": -4.525,
+      "close": 633.0,
+      "in_universe_of": [],
+      "was_traded_by": [],
+      "catalyst": "no obvious news catalyst found for 2026-12-07 \u2014 likely a semiconductor-equipment sector sell-off or profit-taking, not a company-specific event.",
+      "miss_reason": "Outside any active strategy's universe: ASM.AS is a large-cap Amsterdam-listed semi-equipment name that no strategy includes. With no company-specific news, a news-reactive trigger would not have fired either.",
+      "suggestion": "Add large-cap Euronext Amsterdam semicap names (ASM.AS, ASML.AS, BESI.AS) to the uk-eu momentum/mean-reversion universe, or add a sector-basket rule that flags days when \u22653 semicap names fall more than 3%.",
+      "failed": false
+    },
+    {
+      "ticker": "STMPA.PA",
+      "move_pct": -3.468,
+      "close": 39.8,
+      "in_universe_of": [],
+      "was_traded_by": [],
+      "catalyst": "No confirmed news catalyst for 2026-12-07. Searches found nothing dated that day, so this is likely a sector-wide semiconductor pullback.",
+      "miss_reason": "Outside any active strategy's universe: STMPA.PA is a large-cap Paris-listed European semiconductor (STMicroelectronics) that no strategy covers. A -3.5% move with no company news also wouldn't trip a news-reactive or gap filter.",
+      "suggestion": "Add STMPA.PA and other EU large-cap semis (ASML, Infineon) to the mean-reversion universe, and require a sector-relative drop of at least 2\u03c3 (peer-basket residual) before entry so sector-wide moves aren't traded as idiosyncratic.",
+      "failed": false
+    },
+    {
+      "ticker": "PCT.L",
+      "move_pct": -2.989,
+      "close": 5.68,
+      "in_universe_of": [],
+      "was_traded_by": [],
+      "catalyst": "No obvious news catalyst found. PCT.L is Polar Capital Technology Trust, a tech investment trust, so the -2.99% move was likely a tech/AI sector sell-off or a discount-to-NAV widening.",
+      "miss_reason": "Outside any active strategy's universe. It is a UK-listed investment trust (closed-end fund), not an operating company, so it has no earnings or news triggers. A -3% move that tracks its holdings (sector beta) gives news-reactive and momentum filters nothing to act on.",
+      "suggestion": "(no actionable change \u2014 a fund-wrapper tracking its underlying tech holdings; trade the US tech constituents or a Nasdaq proxy directly instead of adding closed-end trusts to the universe.)",
+      "failed": false
+    },
+    {
+      "ticker": "BESI.AS",
+      "move_pct": -2.864,
+      "close": 142.45,
+      "in_universe_of": [],
+      "was_traded_by": [],
+      "catalyst": "no obvious news catalyst found for 2026-12-07; a -2.9% drop in a high-beta semi-equipment name looks like a technical or sector-wide tech/semis move.",
+      "miss_reason": "Outside any active strategy's universe: BESI.AS is an Amsterdam-listed mid/large-cap semiconductor-equipment stock, not covered by the US/UK-EU strategy universes. A -2.9% move with no catalyst also likely falls below gap and volume thresholds.",
+      "suggestion": "Add a small 'EU semi-equipment' sleeve (BESI.AS, ASML.AS, ASM.AS) to the sector-momentum universe, with a sector-relative drop filter such as a move of at least 2 sigma below the SOXX/ASML peer average.",
+      "failed": false
+    }
+  ],
+  "generated_at": "2026-12-07T16:02:33.031547+00:00"
+}
