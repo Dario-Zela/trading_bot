@@ -1,0 +1,122 @@
+{
+  "date": "2026-12-08",
+  "region": "us",
+  "universes_checked": [
+    "sp500"
+  ],
+  "n_tickers_checked": 503,
+  "summary": "Held 0 of today's 10 biggest US movers.\n\n\u2022 6 upside misses \u2014 COIN +8%, CHTR +6%, DASH +5%, DXCM +5%, META +4%. These cleared the universe screen but no strategy picked them up; the morning brief either filtered them on a catalyst/RSI/earnings rule or had nothing positive to trigger an entry.\n\n\u2022 4 downside moves (SNDK -12%, TSLA -10%, BE -10%, OKTA -9%) are unreachable on a long-only basket \u2014 no mechanism to express a short or pair-trade.\n\n\u2022 Most instructive miss: SNDK (-11.67%) \u2014 Bernstein downgraded Micron to Market Perform, saying NAND/DRAM prices peak within 6-12 months. Sandisk, a pure-play NAND maker, fell most, with Micron also down. Goldman had also cut its SNDK target. Why we passed: Outside any active strategy's universe. SNDK is a recently re-listed (2025 spin-off) large-cap memory name that no strategy covers. It was also an analyst-downgrade gap-down, which is hard to catch, and a long-only bot can't short it.",
+  "top_movers": [
+    {
+      "ticker": "COIN",
+      "move_pct": 7.523,
+      "close": 98.19,
+      "in_universe_of": [],
+      "was_traded_by": [],
+      "catalyst": "Crypto-beta rebound: COIN rose about 7% as bitcoin recovered from a weekend sell-off, helped by bottom-call commentary and easing quantum-risk fears. No company-specific news was confirmed.",
+      "miss_reason": "Outside any active strategy's universe: COIN is a volatile mid/large-cap crypto-beta financial that no strategy lists. The move was a sector rebound after a drawdown, so a momentum or news-reactive filter would see no clean trigger.",
+      "suggestion": "Add a crypto-proxy basket (COIN, MSTR, HOOD, MARA) to the momentum universe, entered only when BTC reclaims its 5-day high with COIN volume \u22651.5\u00d7 the 20-day average.",
+      "failed": false
+    },
+    {
+      "ticker": "CHTR",
+      "move_pct": 6.165,
+      "close": 159.555,
+      "in_universe_of": [],
+      "was_traded_by": [],
+      "catalyst": "No confirmed news catalyst found for 12/8. Searches show a monthlong CHTR rally (+8.2% on 11/25, +3.8% on 12/2 with no company news), so this looks like a continuation or recovery trade, possibly short covering.",
+      "miss_reason": "Outside any active strategy's universe: CHTR is a large-cap cable/broadband name that no strategy includes. With no discrete catalyst, a news-reactive bot would also have had no trigger, and the rally was a multi-week grind.",
+      "suggestion": "Add large-cap communication-services names with persistent multi-week relative strength to the momentum universe, e.g. a 20-day return rank in the top decile with a \u22651.2\u00d7 average volume floor, rather than relying on news triggers.",
+      "failed": false
+    },
+    {
+      "ticker": "DASH",
+      "move_pct": 5.371,
+      "close": 180.595,
+      "in_universe_of": [],
+      "was_traded_by": [],
+      "catalyst": "No confirmed Dec 8 news found. The last known DASH drivers were the Oct 29 Instacart deal (~$17B) and record Q3 results, so today's +5.4% looks like a sector or macro rebound.",
+      "miss_reason": "Outside any active strategy's universe: DASH is a ~$75B+ large-cap consumer-internet name that no strategy lists. With no identifiable same-day catalyst, a news-reactive filter would have had nothing to trigger on.",
+      "suggestion": "Add large-cap consumer-internet names like DASH to the momentum-trader universe, or add a dynamic rule that admits any ticker with \u2265+5% close-to-close and \u22651.5\u00d7 20-day average volume. Backtest this first, since the move had no confirmed catalyst.",
+      "failed": false
+    },
+    {
+      "ticker": "DXCM",
+      "move_pct": 5.006,
+      "close": 76.15,
+      "in_universe_of": [],
+      "was_traded_by": [],
+      "catalyst": "No obvious news catalyst found for 2026-12-08. Search returned no same-day Dexcom news, so this is likely a rebound or sector move in medtech/CGM names after a drawdown from the ~$90 high.",
+      "miss_reason": "Outside any active strategy's universe: DXCM is a mid-cap healthcare/medtech name that no strategy's universe includes. With no pre-market catalyst, a +5% drift also wouldn't trip a news-reactive or gap-up trigger.",
+      "suggestion": "Add a liquid mid-cap healthcare/medtech sleeve (e.g. S&P 400/500 health-care names with ADV > $100M) to the momentum-trader universe, gated by the existing \u22651.5\u00d7 volume and gap-up filters.",
+      "failed": false
+    },
+    {
+      "ticker": "META",
+      "move_pct": 4.023,
+      "close": 650.87,
+      "in_universe_of": [],
+      "was_traded_by": [],
+      "catalyst": "Analyst upgrades (Stifel initiated at Buy, $765 target; Morgan Stanley reiterated Overweight) and Muse AI agent's EU rollout drove a rotation into AI names. Sources conflict on the day: the ~+4% move at ~$650 is reported for Dec 7.",
+      "miss_reason": "Outside any active strategy's universe: META is a mega-cap (~$1.6T) and none of the strategies include it. The move was also a slow analyst-driven drift on no earnings or gap, so a gap-up or news-reactive filter wouldn't have fired.",
+      "suggestion": "Add mega-cap tech (META, GOOGL, AMZN) to the momentum universe with a rule like 'close >+3% on \u22651.2\u00d7 20d avg volume while Nasdaq is flat/down', so relative-strength moves on analyst upgrades are caught.",
+      "failed": false
+    },
+    {
+      "ticker": "AXON",
+      "move_pct": 3.838,
+      "close": 381.23,
+      "in_universe_of": [],
+      "was_traded_by": [],
+      "catalyst": "No obvious news catalyst found for 2026-12-08. Searches returned only undated or older items. Likely a technical rebound or sector move, since AXON closed at 381.23, far below the ~570 levels cited earlier in 2026.",
+      "miss_reason": "Outside any active strategy's universe: AXON is a mid/large-cap Nasdaq public-safety tech name that no strategy lists. With no identifiable catalyst, a news-reactive bot had no trigger either, and a +3.84% move is modest for a momentum gap-up filter.",
+      "suggestion": "Add a dynamic universe slot (e.g. top-N by 20-day dollar volume among US mid/large caps not already listed) so momentum-trader screens names like AXON. Keep its existing gap/volume filters, such as \u22651.5\u00d7 avg volume, unchanged.",
+      "failed": false
+    },
+    {
+      "ticker": "SNDK",
+      "move_pct": -11.671,
+      "close": 90.5014,
+      "in_universe_of": [],
+      "was_traded_by": [],
+      "catalyst": "Bernstein downgraded Micron to Market Perform, saying NAND/DRAM prices peak within 6-12 months. Sandisk, a pure-play NAND maker, fell most, with Micron also down. Goldman had also cut its SNDK target.",
+      "miss_reason": "Outside any active strategy's universe. SNDK is a recently re-listed (2025 spin-off) large-cap memory name that no strategy covers. It was also an analyst-downgrade gap-down, which is hard to catch, and a long-only bot can't short it.",
+      "suggestion": "Add SNDK and the memory/semis peers (MU, WDC, STX) to the momentum universe. Add a sector-wide drawdown filter that pauses new longs when \u22653 peers fall more than 7% on the same day.",
+      "failed": false
+    },
+    {
+      "ticker": "TSLA",
+      "move_pct": -10.403,
+      "close": 367.93,
+      "in_universe_of": [],
+      "was_traded_by": [],
+      "catalyst": "Tesla and SpaceX called off merger talks after their special committees couldn't agree on valuation, and TSLA fell about 10\u201311%. Some coverage dates the drop to Dec 7, so the exact day is uncertain.",
+      "miss_reason": "Outside any active strategy's universe: TSLA is a mega-cap that no strategy lists. It was also a gap-down on an overnight deal-collapse headline, which a long-only momentum or mean-reversion bot has no way to short.",
+      "suggestion": "Add mega-cap names like TSLA to the news-reactive universe, with a rule that flags any \u22658% one-day drop on an M&A-termination headline. Use it as a no-entry or exit signal for correlated longs, since we can't short.",
+      "failed": false
+    },
+    {
+      "ticker": "BE",
+      "move_pct": -9.628,
+      "close": 194.76,
+      "in_universe_of": [],
+      "was_traded_by": [],
+      "catalyst": "No confirmed same-day catalyst found. The drop looks like a high-beta AI-power/fuel-cell sell-off (AI-capex and valuation worries) after a volatile stretch, but I couldn't tie it to dated news.",
+      "miss_reason": "Outside any active strategy's universe: BE is a volatile mid-cap clean-energy/AI-power name that no strategy includes. With no pre-market news trigger, a news-reactive filter had nothing to act on, and the bot has no short capability.",
+      "suggestion": "Add high-beta AI-power names (BE, VRT, OKLO) to the mean-reversion universe, gated by a volatility cap such as ATR% \u2264 8. Then a \u22659% single-day drop with RSI(2) < 10 can qualify as a bounce candidate.",
+      "failed": false
+    },
+    {
+      "ticker": "OKTA",
+      "move_pct": -9.417,
+      "close": 206.9,
+      "in_universe_of": [],
+      "was_traded_by": [],
+      "catalyst": "No obvious news catalyst found: searches returned no Dec 8, 2026 coverage of OKTA. The -9.4% move is likely an analyst action or a software/cybersecurity sector selloff, unconfirmed.",
+      "miss_reason": "Outside any active strategy's universe: OKTA is a mid-cap software/identity-security name that no strategy includes. With no pre-market news or earnings gap, a news-reactive or gap-based signal would not have flagged it before the drop either.",
+      "suggestion": "Add a software/cybersecurity mid-cap sleeve (e.g. IGV/CIBR top-30 holdings) to the mean-reversion universe, with a sector-relative filter that fires when a name drops \u22658% on \u22652\u00d7 20-day average volume with no earnings flag.",
+      "failed": false
+    }
+  ],
+  "generated_at": "2026-12-08T20:31:47.312451+00:00"
+}
