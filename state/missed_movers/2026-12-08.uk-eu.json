@@ -1,0 +1,122 @@
+{
+  "date": "2026-12-08",
+  "region": "uk-eu",
+  "universes_checked": [
+    "uk_eu_blue_chips"
+  ],
+  "n_tickers_checked": 203,
+  "summary": "Held 0 of today's 10 biggest UK/EU movers.\n\n\u2022 6 upside misses \u2014 GLE.PA +3%, AUTO.L +3%, BTRW.L +2%, VOD.L +2%, MUV2.DE +2%. These cleared the universe screen but no strategy picked them up; the morning brief either filtered them on a catalyst/RSI/earnings rule or had nothing positive to trigger an entry.\n\n\u2022 4 downside moves (STMPA.PA -5%, IFX.DE -4%, ENR.DE -3%, BRBY.L -3%) are unreachable on a long-only basket \u2014 no mechanism to express a short or pair-trade.\n\n\u2022 Most instructive miss: STMPA.PA (-4.55%) \u2014 No confirmed company-specific news for 2026-12-08 found; likely part of a broad semiconductor/European tech selloff (unverified, no dated source). Why we passed: Outside any active strategy's universe: STMPA.PA is a large-cap Paris-listed European semiconductor, likely excluded by the uk-eu universe's listing or exchange scope. A sector-driven -4.55% drop with no catalyst also gives no signal for a news-reactive bot.",
+  "top_movers": [
+    {
+      "ticker": "GLE.PA",
+      "move_pct": 2.889,
+      "close": 69.81,
+      "in_universe_of": [],
+      "was_traded_by": [],
+      "catalyst": "No company-specific news found for 2026-12-08; the +2.89% looks like a sector-wide move in French banks, tied to sentiment on French sovereign debt and rate expectations.",
+      "miss_reason": "Outside any active strategy's universe: GLE.PA is a CAC 40 large-cap bank (about \u20ac48bn market cap) that no strategy's universe includes. With no stock-specific catalyst, a news-reactive filter would not have flagged it either.",
+      "suggestion": "Add CAC 40 / Euro Stoxx Banks constituents to the momentum-trader universe, with a sector-relative strength trigger (e.g. bank-index gain \u2265 +1.5% and ticker above its 20-day average), instead of requiring a stock-level news gate.",
+      "failed": false
+    },
+    {
+      "ticker": "AUTO.L",
+      "move_pct": 2.809,
+      "close": 5.71,
+      "in_universe_of": [],
+      "was_traded_by": [],
+      "catalyst": "No obvious news catalyst found for Auto Trader Group (AUTO.L) on 2026-12-08. Half-year results came out on 5 Nov, so this looks like a technical rebound or a UK mid-cap move.",
+      "miss_reason": "Outside any active strategy's universe. AUTO.L is a FTSE 100 online car-marketplace stock, a large-cap UK internet name, and no strategy lists it. A +2.81% move on no news is also too small for gap-up or news-reactive triggers.",
+      "suggestion": "No actionable change. A +2.8% no-news drift is within normal range. If UK coverage matters, add FTSE 100 constituents to the momentum universe, gated by a \u2265+3% move on \u22651.5\u00d7 average volume.",
+      "failed": false
+    },
+    {
+      "ticker": "BTRW.L",
+      "move_pct": 2.484,
+      "close": 2.971,
+      "in_universe_of": [],
+      "was_traded_by": [],
+      "catalyst": "No obvious news catalyst. I found no BTRW-specific news dated 2026-12-08, so this is likely a UK housebuilder sector move (rate or gilt-yield sentiment).",
+      "miss_reason": "Outside any active strategy's universe. BTRW.L is a FTSE 100 UK housebuilder and no strategy's universe includes it. A +2.48% move with no company news also wouldn't trigger news-reactive or gap-up filters.",
+      "suggestion": "No actionable change for this name. If UK-sector coverage is wanted, add FTSE 100 housebuilders (BTRW.L, PSN.L, TW.L) to the momentum universe with a sector-relative strength filter, not a single-stock gap filter.",
+      "failed": false
+    },
+    {
+      "ticker": "VOD.L",
+      "move_pct": 2.448,
+      "close": 1.088,
+      "in_universe_of": [],
+      "was_traded_by": [],
+      "catalyst": "no obvious news catalyst \u2014 searches found no Vodafone-specific news for 2026-12-08, only routine buyback notices. Likely a sector or market move, or a rebound after the post-results weakness in May.",
+      "miss_reason": "Outside any active strategy's universe: VOD.L is a large-cap UK telecom, a low-beta defensive name. A +2.45% move is modest and probably wouldn't clear momentum or gap-up thresholds, and with no news catalyst a news-reactive strategy had no trigger.",
+      "suggestion": "(no actionable change \u2014 a +2.45% move on no catalyst in a defensive large-cap doesn't justify widening the universe; if wanted, add UK telecoms to the mean-reversion universe and test it before enabling.)",
+      "failed": false
+    },
+    {
+      "ticker": "MUV2.DE",
+      "move_pct": 2.135,
+      "close": 583.6,
+      "in_universe_of": [],
+      "was_traded_by": [],
+      "catalyst": "No obvious news catalyst found for 2026-12-08 \u2014 likely a sector move (European insurers/reinsurers rising) or a rebound toward the 52-week high of about 575.6, which the stock has now passed.",
+      "miss_reason": "Outside any active strategy's universe: Munich Re is a large-cap German reinsurer (DAX), and no strategy includes it. A +2.1% move with no gap or news catalyst also wouldn't trip momentum or news-reactive triggers.",
+      "suggestion": "Add DAX/Euro Stoxx 50 financials and insurers to the momentum-trader universe, with a new-52-week-high breakout trigger (close > 252-day high on \u22651.2\u00d7 average volume), so low-volatility large-cap trends are caught.",
+      "failed": false
+    },
+    {
+      "ticker": "PRX.AS",
+      "move_pct": 2.045,
+      "close": 31.185,
+      "in_universe_of": [],
+      "was_traded_by": [],
+      "catalyst": "No obvious news catalyst found for 2026-12-08. The move is likely a Tencent or China-tech sentiment move or buyback support, since Prosus trades as a proxy for its Tencent stake.",
+      "miss_reason": "Outside any active strategy's universe. PRX.AS is a large-cap Amsterdam-listed holding company (Tencent/e-commerce proxy) that no strategy's ticker list includes. A +2.04% move on no news would also fall below typical gap and momentum thresholds.",
+      "suggestion": "Add large-cap AEX/Euronext names such as PRX.AS to the momentum universe, with a Tencent (0700.HK) daily-move correlation input. Keep the entry threshold at \u22652% on \u22651.2\u00d7 average volume so low-signal drift isn't chased.",
+      "failed": false
+    },
+    {
+      "ticker": "STMPA.PA",
+      "move_pct": -4.548,
+      "close": 37.99,
+      "in_universe_of": [],
+      "was_traded_by": [],
+      "catalyst": "No confirmed company-specific news for 2026-12-08 found; likely part of a broad semiconductor/European tech selloff (unverified, no dated source).",
+      "miss_reason": "Outside any active strategy's universe: STMPA.PA is a large-cap Paris-listed European semiconductor, likely excluded by the uk-eu universe's listing or exchange scope. A sector-driven -4.55% drop with no catalyst also gives no signal for a news-reactive bot.",
+      "suggestion": "Add Euronext Paris large-cap semis (STMPA.PA, ASML.AS) to the mean-reversion universe, gated on a sector-wide drop (e.g. SOX or SX7E \u2264 -3%) so only sector-driven selloffs trigger entries.",
+      "failed": false
+    },
+    {
+      "ticker": "IFX.DE",
+      "move_pct": -4.157,
+      "close": 45.075,
+      "in_universe_of": [],
+      "was_traded_by": [],
+      "catalyst": "No obvious news catalyst found for 2026-12-08. The move looks like a sector-wide European semiconductor selloff, probably an AI-trade wobble, rather than anything Infineon-specific.",
+      "miss_reason": "Outside any active strategy's universe: IFX.DE is a large-cap German (Xetra) semiconductor and no strategy includes it. A -4% sector-driven drop with no company news would also fail a news-reactive filter, and the bot is probably long-only, so it couldn't short.",
+      "suggestion": "Add a sector-beta watchlist (IFX.DE, STM, ASML, ASM) to the mean-reversion universe, gated on a \u22653% one-day drop with no earnings or news flag. Long-only, so the bot can buy the dip but not short.",
+      "failed": false
+    },
+    {
+      "ticker": "ENR.DE",
+      "move_pct": -3.245,
+      "close": 125.82,
+      "in_universe_of": [],
+      "was_traded_by": [],
+      "catalyst": "No obvious news catalyst found for 2026-12-08. Searches returned nothing dated that day, so this is likely a sector move or profit-taking in AI/power-infrastructure names after a strong run.",
+      "miss_reason": "Outside any active strategy's universe: ENR.DE (Siemens Energy) is a large-cap DAX industrial that no strategy lists. A -3.25% drift with no news also wouldn't trip a news-reactive or gap filter.",
+      "suggestion": "Add large-cap DAX/EuroStoxx energy-infrastructure names (ENR.DE, SIE.DE) to the mean-reversion universe, gated on a -3% day with no earnings flag. First check that this adds edge in backtest.",
+      "failed": false
+    },
+    {
+      "ticker": "BRBY.L",
+      "move_pct": -3.121,
+      "close": 11.33,
+      "in_universe_of": [],
+      "was_traded_by": [],
+      "catalyst": "no obvious news catalyst found \u2014 searches returned only older Burberry profit-warning stories, so this is likely a luxury-sector or technical move (-3.1% on the day).",
+      "miss_reason": "Outside any active strategy's universe: BRBY.L is a UK mid-cap luxury name, and no strategy includes it. A -3.1% drift with no identified news also wouldn't trip a gap, volume or news-reactive trigger. I couldn't verify the cause.",
+      "suggestion": "Add UK luxury/consumer-discretionary names like BRBY.L to the uk-eu mean-reversion universe, gated on a \u22653% close-to-close drop with no news flag. Avoid momentum entries, since the cause is unverified.",
+      "failed": false
+    }
+  ],
+  "generated_at": "2026-12-08T16:02:23.814328+00:00"
+}
