@@ -1,0 +1,122 @@
+{
+  "date": "2026-12-09",
+  "region": "us",
+  "universes_checked": [
+    "sp500"
+  ],
+  "n_tickers_checked": 503,
+  "summary": "Held 0 of today's 10 biggest US movers.\n\n\u2022 6 upside misses \u2014 CHTR +11%, APP +11%, FTNT +10%, CMCSA +9%, DDOG +8%. These cleared the universe screen but no strategy picked them up; the morning brief either filtered them on a catalyst/RSI/earnings rule or had nothing positive to trigger an entry.\n\n\u2022 4 downside moves (AZO -7%, JKHY -6%, ALB -6%, OTIS -5%) are unreachable on a long-only basket \u2014 no mechanism to express a short or pair-trade.\n\n\u2022 Most instructive miss: CHTR (+11.48%) \u2014 No confirmed Dec 9 catalyst found; CHTR has been in a monthlong rally (+8.2% on Nov 25, +3.8% on Dec 2 with no news), so this looks like continued momentum or short covering. Why we passed: Outside any active strategy's universe: CHTR is a large-cap US cable/telecom name that no strategy's universe includes. With no news catalyst, a news-reactive trigger would not have fired either.",
+  "top_movers": [
+    {
+      "ticker": "CHTR",
+      "move_pct": 11.48,
+      "close": 178.39,
+      "in_universe_of": [],
+      "was_traded_by": [],
+      "catalyst": "No confirmed Dec 9 catalyst found; CHTR has been in a monthlong rally (+8.2% on Nov 25, +3.8% on Dec 2 with no news), so this looks like continued momentum or short covering.",
+      "miss_reason": "Outside any active strategy's universe: CHTR is a large-cap US cable/telecom name that no strategy's universe includes. With no news catalyst, a news-reactive trigger would not have fired either.",
+      "suggestion": "Add a daily 'unlisted mover' scan that promotes any US large-cap (market cap above ~$10B) with a 3-day cumulative gain of at least +10% and volume at least 1.5x its 20-day average into the momentum-trader universe.",
+      "failed": false
+    },
+    {
+      "ticker": "APP",
+      "move_pct": 11.397,
+      "close": 433.38,
+      "in_universe_of": [],
+      "was_traded_by": [],
+      "catalyst": "No obvious news catalyst found for 2026-12-09; searches surfaced no dated reports for that day. Likely a sector or technical move (ad-tech/AI software), unverified.",
+      "miss_reason": "Outside any active strategy's universe: APP is a large-cap (~$140B) ad-tech/software name that no strategy's universe includes. With no identifiable news catalyst, a news-reactive filter would also not have fired.",
+      "suggestion": "Add large-cap high-beta Nasdaq software/ad-tech names like APP to the momentum-trader universe, gated by a \u2265+5% gap with \u22651.5\u00d7 avg volume. Otherwise no change: a no-news +11% move is weak evidence.",
+      "failed": false
+    },
+    {
+      "ticker": "FTNT",
+      "move_pct": 9.603,
+      "close": 184.56,
+      "in_universe_of": [],
+      "was_traded_by": [],
+      "catalyst": "No company-specific news; FTNT rose with a sector-wide cybersecurity rally (rebound from an AI-led software selloff, post-quantum encryption demand, Scotiabank upgrade Dec 4), extending a ~20% two-day run.",
+      "miss_reason": "Outside any active strategy's universe: FTNT is a large-cap Nasdaq-100 cybersecurity name that no strategy covers. It also ran up ~20% in the prior two days with no discrete catalyst, so a gap or RSI filter would likely have excluded it anyway.",
+      "suggestion": "Add a sector-momentum basket (CIBR/HACK constituents incl. FTNT, CRWD, PANW) to the momentum-trader universe, triggered when \u22653 members gain >5% in one session, rather than relying on single-name news.",
+      "failed": false
+    },
+    {
+      "ticker": "CMCSA",
+      "move_pct": 8.545,
+      "close": 27.31,
+      "in_universe_of": [],
+      "was_traded_by": [],
+      "catalyst": "Wolfe Research upgraded CMCSA to Outperform after the CFO outlined an NBCUniversal/Sky split by mid-2027, and AT&T CEO comments on telecom M&A lifted the sector. Volume ran about 1.7x average.",
+      "miss_reason": "Outside any active strategy's universe: CMCSA is a large-cap media/cable name that no strategy's universe includes. It was also a catalyst-driven gap (upgrade plus spinoff news) that a post-open momentum filter would see as too extended.",
+      "suggestion": "Add large-cap media/telecom names to the momentum-trader universe. Add an analyst-upgrade/corporate-action news trigger that admits a name when the gap is \u2265+5% on \u22651.5x average volume, even if it is not in the base list.",
+      "failed": false
+    },
+    {
+      "ticker": "DDOG",
+      "move_pct": 8.154,
+      "close": 188.88,
+      "in_universe_of": [],
+      "was_traded_by": [],
+      "catalyst": "No obvious news catalyst found. Searches returned no Datadog-specific news dated 2026-12-09, so this is likely a software/observability sector move or AI-infrastructure sentiment, not a confirmed driver.",
+      "miss_reason": "Outside any active strategy's universe: DDOG is a mid/large-cap software (observability/SaaS) name that no strategy includes. With no pre-market catalyst, a momentum or news-reactive filter would also have had no trigger before the +8% move.",
+      "suggestion": "Add a software/cloud-infrastructure sector basket (DDOG, SNOW, NET, MDB) to the momentum-trader universe, and have it flag intraday gains \u2265+5% on \u22651.5\u00d7 average volume to catch the next analogue.",
+      "failed": false
+    },
+    {
+      "ticker": "HPE",
+      "move_pct": 7.3,
+      "close": 47.18,
+      "in_universe_of": [],
+      "was_traded_by": [],
+      "catalyst": "No clear same-day catalyst found. HPE reported a Q4 FY26 beat and raised FY27 guidance on Nov 23 (stock +17% that day), so Dec 9's +7.3% is likely AI-infrastructure momentum or a sector move.",
+      "miss_reason": "Outside any active strategy's universe: HPE is a large-cap enterprise hardware/AI-server name that no strategy includes. With no discrete news trigger today, a news-reactive or gap filter would not have fired anyway.",
+      "suggestion": "Add large-cap AI-infrastructure names (HPE, DELL, SMCI) to the momentum-trader universe, and add a post-earnings-drift rule that keeps a \u2265+10% earnings-gap name on the watchlist for ~20 trading days.",
+      "failed": false
+    },
+    {
+      "ticker": "AZO",
+      "move_pct": -6.738,
+      "close": 3018.95,
+      "in_universe_of": [],
+      "was_traded_by": [],
+      "catalyst": "No confirmed same-day news found. The move likely coincides with AutoZone's fiscal Q1 FY27 report (quarter ended late Nov, usually released ~2nd week of Dec), but I couldn't verify results or guidance.",
+      "miss_reason": "Outside any active strategy's universe: AZO is a ~$50B mid/large-cap retailer with a ~$3,000 share price, and likely fell outside the price/universe filter. If it was an earnings gap-down, a long-only bot wouldn't take it anyway.",
+      "suggestion": "Check whether a max-share-price cap in universe construction excludes high-priced names like AZO, and if so, size by dollar notional (fractional) instead. Otherwise no change: a long-only bot can't express a gap-down.",
+      "failed": false
+    },
+    {
+      "ticker": "JKHY",
+      "move_pct": -6.474,
+      "close": 162.39,
+      "in_universe_of": [],
+      "was_traded_by": [],
+      "catalyst": "No obvious news catalyst found for 2026-12-09; searches surfaced only undated items. Likely sector rotation out of financial/bank-tech software and valuation compression (stock down ~25% YTD).",
+      "miss_reason": "Outside any active strategy's universe: JKHY is a mid/large-cap fintech software name that no strategy includes. With no clear catalyst, a news-reactive bot had no trigger, and a -6.5% drop with no gap signal wouldn't fit momentum filters.",
+      "suggestion": "Add a sector-relative laggard scan: flag names with a daily move \u2264 -5% on \u22651.5\u00d7 20-day average volume and no earnings flag, and add them to the mean-reversion universe as watch-only until a backtest supports trading them.",
+      "failed": false
+    },
+    {
+      "ticker": "ALB",
+      "move_pct": -5.579,
+      "close": 79.71,
+      "in_universe_of": [],
+      "was_traded_by": [],
+      "catalyst": "No confirmed Dec 9 catalyst found; searches returned no dated news for the day. Likely lithium-price weakness / sector selling in lithium names, but unverified.",
+      "miss_reason": "Outside any active strategy's universe: ALB is a mid-cap specialty-chemicals/lithium name that no strategy includes. A -5.6% drift with no identified catalyst would also fail news-reactive triggers, and the bot is long-only so it can't express a fall.",
+      "suggestion": "Add a small materials/lithium watchlist (ALB, SQM, LTHM) to the mean-reversion universe, with entries gated on RSI(14) < 30 after a \u22655% drop and no earnings in the window.",
+      "failed": false
+    },
+    {
+      "ticker": "OTIS",
+      "move_pct": -5.415,
+      "close": 73.54,
+      "in_universe_of": [],
+      "was_traded_by": [],
+      "catalyst": "No obvious news catalyst found for 12/9; searches turned up no dated Dec 9 reporting. Likely a continuation of the post-earnings slide (margin concerns, downgrades) or a sector/technical move.",
+      "miss_reason": "Outside any active strategy's universe: OTIS is a mid/large-cap industrial (elevators) that no strategy includes. With no fresh catalyst, a gradual drift lower would also fail gap and volume-spike filters.",
+      "suggestion": "No actionable change: the move is a -5.4% drift with no identifiable catalyst, and long-only constraints rule out shorting it. Optionally add large-cap industrials to the mean-reversion universe, though that is low priority.",
+      "failed": false
+    }
+  ],
+  "generated_at": "2026-12-09T20:31:53.393419+00:00"
+}
