@@ -1,0 +1,122 @@
+{
+  "date": "2026-12-09",
+  "region": "uk-eu",
+  "universes_checked": [
+    "uk_eu_blue_chips"
+  ],
+  "n_tickers_checked": 203,
+  "summary": "Held 0 of today's 10 biggest UK/EU movers.\n\n\u2022 6 upside misses \u2014 CAP.PA +3%, DSFIR.AS +2%, MRO.L +2%, GLEN.L +2%, BRBY.L +2%. These cleared the universe screen but no strategy picked them up; the morning brief either filtered them on a catalyst/RSI/earnings rule or had nothing positive to trigger an entry.\n\n\u2022 4 downside moves (GAW.L -9%, STLAP.PA -6%, SBRY.L -5%, MTLN.L -3%) are unreachable on a long-only basket \u2014 no mechanism to express a short or pair-trade.\n\n\u2022 Most instructive miss: GAW.L (-8.74%) \u2014 No confirmed catalyst for 2026-12-09: searches found no same-day news. Only the July 2026 tariff and plastic-cost warning turned up, so this is likely a sector or technical move. Why we passed: Outside any active strategy's universe: GAW.L is a FTSE 100 large-cap in consumer discretionary / leisure products, and no strategy lists it. With no clear news driver, a news-reactive filter would not have flagged it anyway.",
+  "top_movers": [
+    {
+      "ticker": "CAP.PA",
+      "move_pct": 2.618,
+      "close": 129.35,
+      "in_universe_of": [],
+      "was_traded_by": [],
+      "catalyst": "no obvious news catalyst found for 2026-12-09 \u2014 likely a technical rebound or an IT-services sector move. Searches returned no dated company news.",
+      "miss_reason": "Outside any active strategy's universe: CAP.PA is a large-cap Euronext Paris IT-services name, and no strategy includes it. A +2.62% move without a catalyst is also below typical gap/momentum thresholds, so a news-reactive filter would not have fired.",
+      "suggestion": "Add CAP.PA and other CAC40/Stoxx 600 IT-services names to the uk-eu momentum universe, and require a sector-relative strength trigger (e.g. +2% on \u22651.3\u00d7 20-day average volume) instead of relying on news gates.",
+      "failed": false
+    },
+    {
+      "ticker": "DSFIR.AS",
+      "move_pct": 2.306,
+      "close": 117.55,
+      "in_universe_of": [],
+      "was_traded_by": [],
+      "catalyst": "No obvious news catalyst found for 2026-12-09 (searches returned only older buyback and SIX dual-listing items) \u2014 likely a technical, sector-wide or defensive-rotation move.",
+      "miss_reason": "Outside any active strategy's universe: DSFIR.AS is a large-cap Euronext Amsterdam name (flavours/nutrition) that no strategy lists. A +2.31% drift with no news also wouldn't trip gap, volume or news-reactive triggers.",
+      "suggestion": "Add a low-priority 'unlisted large-cap momentum' scan over Euronext AEX/AMX constituents that flags names with a +2% close and volume of at least 1.2x the 20-day average, without adding them to live universes.",
+      "failed": false
+    },
+    {
+      "ticker": "MRO.L",
+      "move_pct": 2.13,
+      "close": 5.4067,
+      "in_universe_of": [],
+      "was_traded_by": [],
+      "catalyst": "no obvious news catalyst \u2014 likely technical / sector move (aerospace/industrials strength); searches found no Melrose-specific news dated 2026-12-09, only routine buyback notices.",
+      "miss_reason": "Outside any active strategy's universe: Melrose is a UK mid/large-cap aerospace supplier (FTSE 100) that no strategy lists. A +2.13% move with no news is also too small for gap-up or news-reactive triggers.",
+      "suggestion": "Add an LSE-listed liquid-names universe (e.g. FTSE 100 constituents with 20d avg volume \u2265 1M shares) to momentum-trader, so a +2% no-news sector move is scored by the existing RSI and relative-strength filters.",
+      "failed": false
+    },
+    {
+      "ticker": "GLEN.L",
+      "move_pct": 1.7,
+      "close": 4.8465,
+      "in_universe_of": [],
+      "was_traded_by": [],
+      "catalyst": "no obvious news catalyst found for 2026-12-09; a search returned only older Glencore items. Likely a sector-wide move in miners/commodities rather than a stock-specific event.",
+      "miss_reason": "Outside any active strategy's universe: GLEN.L is a FTSE 100 large-cap diversified miner/commodity trader that no strategy includes. A +1.70% drift with no news also wouldn't trip gap-up or volume-spike filters.",
+      "suggestion": "(no actionable change \u2014 a +1.7% sector-beta move with no catalyst is below any sensible gap threshold; optionally add GLEN.L to the commodity strategy's universe only if it already trades other UK miners.)",
+      "failed": false
+    },
+    {
+      "ticker": "BRBY.L",
+      "move_pct": 1.637,
+      "close": 11.485,
+      "in_universe_of": [],
+      "was_traded_by": [],
+      "catalyst": "No obvious news catalyst found. Searches turned up no BRBY-specific news for 2026-12-09, so the +1.64% looks like a technical or luxury-sector move.",
+      "miss_reason": "Outside any active strategy's universe: BRBY.L is a UK mid-cap luxury-goods name that no strategy includes. A +1.64% move without a catalyst would also fall below typical gap-up and volume-surge thresholds, so it would have been filtered out even if it were included.",
+      "suggestion": "(no actionable change \u2014 a +1.64% non-catalyst drift is below momentum thresholds; only consider adding a UK/EU luxury sector basket to a strategy universe if that sector shows repeated misses.)",
+      "failed": false
+    },
+    {
+      "ticker": "AAF.L",
+      "move_pct": 1.565,
+      "close": 2.856,
+      "in_universe_of": [],
+      "was_traded_by": [],
+      "catalyst": "No obvious news catalyst found for 2026-12-09. Airtel Africa's buyback tranche (started 5 Nov, runs to 22 Dec) may be adding mild bid support, so this is likely a technical or sector move.",
+      "miss_reason": "Outside any active strategy's universe: AAF.L is a FTSE 250 mid-cap, Africa-focused telecom listed in London, and no strategy lists it. A +1.56% drift with no news gives a news-reactive or gap-up filter nothing to trigger on.",
+      "suggestion": "(no actionable change) A +1.56% no-news move is below any sensible gap or momentum threshold, so widening the universe to FTSE 250 telecoms for this alone isn't justified.",
+      "failed": false
+    },
+    {
+      "ticker": "GAW.L",
+      "move_pct": -8.742,
+      "close": 154.5,
+      "in_universe_of": [],
+      "was_traded_by": [],
+      "catalyst": "No confirmed catalyst for 2026-12-09: searches found no same-day news. Only the July 2026 tariff and plastic-cost warning turned up, so this is likely a sector or technical move.",
+      "miss_reason": "Outside any active strategy's universe: GAW.L is a FTSE 100 large-cap in consumer discretionary / leisure products, and no strategy lists it. With no clear news driver, a news-reactive filter would not have flagged it anyway.",
+      "suggestion": "Add FTSE 100 constituents to the mean-reversion universe, gated by a rule such as a one-day drop \u22658% with no earnings flag and RSI(14) <30, so that large-cap drops with no news become candidates for review.",
+      "failed": false
+    },
+    {
+      "ticker": "STLAP.PA",
+      "move_pct": -6.232,
+      "close": 2.9565,
+      "in_universe_of": [],
+      "was_traded_by": [],
+      "catalyst": "No obvious news catalyst found for 2026-12-09; searches turned up no same-day Stellantis story. Likely a continuation of the autos sell-off (Jeep weakness, cautious EU outlook) or a sector move.",
+      "miss_reason": "Outside any active strategy's universe: STLAP.PA is the Paris line of Stellantis, a large-cap European auto maker, and no strategy lists it. A -6% drop on no clear news would also look like noise to a news-reactive filter.",
+      "suggestion": "Add primary European large-cap listings (STLAP.PA, plus Milan and Amsterdam lines) to the uk-eu universe, or add a sector-relative screen that flags any name down \u22655% on \u22651.5\u00d7 20-day average volume for review.",
+      "failed": false
+    },
+    {
+      "ticker": "SBRY.L",
+      "move_pct": -4.551,
+      "close": 3.251,
+      "in_universe_of": [],
+      "was_traded_by": [],
+      "catalyst": "no obvious news catalyst found for 2026-12-09 \u2014 likely a UK supermarket/sector move or broker-driven; searches surfaced no Sainsbury's-specific announcement that day.",
+      "miss_reason": "Outside any active strategy's universe: SBRY.L is a FTSE 100 defensive grocer, a large-cap low-beta consumer staple. A -4.5% drop with no catalyst looks like a sector or technical move that momentum and news-reactive filters would not flag.",
+      "suggestion": "(no actionable change \u2014 a no-news, sector-driven drop in a staple outside the universe doesn't justify widening it; optionally add UK food retailers to a sector-relative-weakness watchlist, with no trading attached.)",
+      "failed": false
+    },
+    {
+      "ticker": "MTLN.L",
+      "move_pct": -3.155,
+      "close": 40.21,
+      "in_universe_of": [],
+      "was_traded_by": [],
+      "catalyst": "No obvious news catalyst found for 2026-12-09; searches turned up only older Metlen items (earnings warning, delayed results, cost overruns). Likely a technical or sector move, or continued weakness after those.",
+      "miss_reason": "Outside any active strategy's universe: MTLN.L is a mid/large-cap Athens-heritage energy and metals name with a London listing, and no strategy covers it. A -3.15% drift with no fresh news also wouldn't trip a typical gap or volume trigger.",
+      "suggestion": "No actionable change: a -3.15% move without a catalyst is within normal noise, and the bot has no short capability. If coverage is wanted, add MTLN.L to the universe with a min-gap filter of at least 4%.",
+      "failed": false
+    }
+  ],
+  "generated_at": "2026-12-09T16:02:28.952587+00:00"
+}
