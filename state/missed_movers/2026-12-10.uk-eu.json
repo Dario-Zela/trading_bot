@@ -1,0 +1,122 @@
+{
+  "date": "2026-12-10",
+  "region": "uk-eu",
+  "universes_checked": [
+    "uk_eu_blue_chips"
+  ],
+  "n_tickers_checked": 203,
+  "summary": "Held 0 of today's 10 biggest UK/EU movers.\n\n\u2022 6 upside misses \u2014 MRO.L +21%, STJ.L +5%, WEIR.L +5%, MTX.DE +4%, SAF.PA +4%. These cleared the universe screen but no strategy picked them up; the morning brief either filtered them on a catalyst/RSI/earnings rule or had nothing positive to trigger an entry.\n\n\u2022 4 downside moves (ASM.AS -3%, GAW.L -2%, RTO.L -2%, IMB.L -2%) are unreachable on a long-only basket \u2014 no mechanism to express a short or pair-trade.\n\n\u2022 Most instructive miss: MRO.L (+21.39%) \u2014 Advent/Bain consortium proposed a ~\u00a38.8B cash takeover of Melrose at up to 705.4p (31% premium); the board said it is minded to recommend. The firm-offer deadline is 6 Jan. The jump was reported 9 Dec, so the 10 Dec close may be a follow-through. Why we passed: Outside any active strategy's universe (a FTSE 100 aerospace/engineering mid-cap). The move was a gap-up on a bid, which is a catalyst the bot can't pre-position for. The price is now pinned near the offer, so momentum and mean-reversion filters would likely reject it.",
+  "top_movers": [
+    {
+      "ticker": "MRO.L",
+      "move_pct": 21.388,
+      "close": 6.5631,
+      "in_universe_of": [],
+      "was_traded_by": [],
+      "catalyst": "Advent/Bain consortium proposed a ~\u00a38.8B cash takeover of Melrose at up to 705.4p (31% premium); the board said it is minded to recommend. The firm-offer deadline is 6 Jan. The jump was reported 9 Dec, so the 10 Dec close may be a follow-through.",
+      "miss_reason": "Outside any active strategy's universe (a FTSE 100 aerospace/engineering mid-cap). The move was a gap-up on a bid, which is a catalyst the bot can't pre-position for. The price is now pinned near the offer, so momentum and mean-reversion filters would likely reject it.",
+      "suggestion": "Add an M&A-news-reactive rule: on an RNS or wire 'possible offer' headline for a universe name, buy only if the price is still \u22655% below the offer, with a stop at the pre-bid close. Skip names already within ~5% of the offer.",
+      "failed": false
+    },
+    {
+      "ticker": "STJ.L",
+      "move_pct": 4.876,
+      "close": 10.97,
+      "in_universe_of": [],
+      "was_traded_by": [],
+      "catalyst": "no obvious news catalyst found for STJ.L (St James's Place) on 2026-12-10; searches turned up no same-day driver, so likely a sector or technical move, possibly a broker upgrade or UK financials rally.",
+      "miss_reason": "Outside any active strategy's universe: STJ.L is a FTSE 100 wealth manager, a UK mid/large-cap financial. Without a dated catalyst, a +4.88% drift would not have triggered a news-reactive entry, and no momentum or mean-reversion strategy had it as a candidate.",
+      "suggestion": "Add UK/EU financials (FTSE 100 wealth managers and asset managers) to the momentum-trader's universe, or add a dynamic 'top-decile 1-day gainer with volume \u22651.5\u00d7 20-day average' scan so out-of-universe movers become candidates.",
+      "failed": false
+    },
+    {
+      "ticker": "WEIR.L",
+      "move_pct": 4.561,
+      "close": 23.84,
+      "in_universe_of": [],
+      "was_traded_by": [],
+      "catalyst": "No confirmed catalyst for 10 Dec. Searches found only an undated Betaville takeover-speculation item and no dated news or results. Likely a sector or technical move in mining-equipment engineers.",
+      "miss_reason": "Outside any active strategy's universe. Weir is a FTSE 100 mining-equipment engineer, and no strategy lists it. A +4.6% move with no pre-market catalyst would also fail a gap-up or news-trigger entry filter.",
+      "suggestion": "Add FTSE 100 industrials and mining-equipment names such as WEIR.L to the momentum universe, with a volume floor of 1.5x the 20-day average. Add a rule that flags any universe name moving more than 4% on no news, so it is reviewed.",
+      "failed": false
+    },
+    {
+      "ticker": "MTX.DE",
+      "move_pct": 3.718,
+      "close": 351.5,
+      "in_universe_of": [],
+      "was_traded_by": [],
+      "catalyst": "No confirmed company-specific news for 2026-12-10. The move looks like a sector rally in European civil aerospace (Safran, Rolls-Royce, Airbus), plausibly on US-Iran de-escalation hopes. I couldn't date that sector news to today.",
+      "miss_reason": "Outside any active strategy's universe: MTU is a German mid/large-cap aero-engine supplier (MDAX) that no strategy's universe includes. A +3.7% sector-beta move with no stock-specific catalyst also wouldn't trip a news-reactive or gap filter.",
+      "suggestion": "Add MDAX/European aerospace & defence names (MTX.DE, SAF.PA, RR.L, AIR.PA) to the momentum universe, plus a sector-breadth trigger that fires when \u22653 peers gain \u22653% on the same day.",
+      "failed": false
+    },
+    {
+      "ticker": "SAF.PA",
+      "move_pct": 3.648,
+      "close": 318.2,
+      "in_universe_of": [],
+      "was_traded_by": [],
+      "catalyst": "No confirmed same-day driver found. Likely aerospace sector strength (possibly Airbus delivery data or Safran\u2013Theon deal talk), but the searches did not date these items to 2026-12-10.",
+      "miss_reason": "Outside any active strategy's universe: SAF.PA is a large-cap Euronext Paris aerospace/defence name, and no uk-eu strategy includes it. A +3.65% sector-driven move would also have been too small for a gap-up filter.",
+      "suggestion": "Add large-cap CAC 40 / Euro Stoxx 50 aerospace and defence names (SAF.PA, AIR.PA, HO.PA) to the momentum universe, gated by the existing volume and RSI filters, so sector-wide moves like this are covered.",
+      "failed": false
+    },
+    {
+      "ticker": "BGEO.L",
+      "move_pct": 3.566,
+      "close": 127.8,
+      "in_universe_of": [],
+      "was_traded_by": [],
+      "catalyst": "no obvious news catalyst found for 2026-12-10. Search returned only routine Bank of Georgia buyback RNS filings. The stated close of 127.8 doesn't match the ~11,000p quote I saw, so the ticker mapping is unverified.",
+      "miss_reason": "Outside any active strategy's universe. This is a mid/large-cap LSE-listed Georgian bank (FTSE 250-type, frontier-market exposure), and uk-eu strategies likely don't cover it. With no news catalyst, a +3.57% move would also fall below typical gap and volume triggers.",
+      "suggestion": "Add a uk-eu 'unscreened movers' watchlist: admit LSE names with market cap above \u00a31B and a daily move of at least +3% on 1.5x average volume to the momentum universe. First confirm BGEO.L's price/ticker mapping, since 127.8 conflicts with the ~11,000p quote.",
+      "failed": false
+    },
+    {
+      "ticker": "ASM.AS",
+      "move_pct": -2.65,
+      "close": 617.2,
+      "in_universe_of": [],
+      "was_traded_by": [],
+      "catalyst": "No obvious news catalyst found for 2026-12-10 \u2014 likely a sector-wide semiconductor-equipment pullback, with European chip names weak alongside ASML and BESI. Not confirmed by a dated source.",
+      "miss_reason": "Outside any active strategy's universe: ASM International is a mid/large-cap Dutch semicap on Euronext Amsterdam, and no strategy lists it. A -2.65% sector-beta drift with no gap or volume spike would also fall below momentum and news-reactive thresholds.",
+      "suggestion": "Add a sector-relative screen that flags a name when it falls \u22652.5% together with at least 3 semicap peers (ASML, BESI, ASM). Feed it to mean-reversion as a candidate, and only add ASM.AS to the universe if backtests show the rebound is reliable.",
+      "failed": false
+    },
+    {
+      "ticker": "GAW.L",
+      "move_pct": -2.423,
+      "close": 150.7571,
+      "in_universe_of": [],
+      "was_traded_by": [],
+      "catalyst": "No obvious news catalyst found for 2026-12-10. Searches turned up only older Games Workshop drops (July 2026 tariff and plastic-cost warning), so this looks like a technical or sector move.",
+      "miss_reason": "Outside any active strategy's universe: GAW.L is a UK mid/large-cap consumer-discretionary name that no strategy includes. A -2.4% drift with no news is also below typical gap or momentum trigger thresholds.",
+      "suggestion": "Add GAW.L and similar FTSE 100/250 consumer names to the mean-reversion universe, with a trigger such as a \u22652% one-day drop on no news while still above its 50-day MA. Otherwise this is a no-op.",
+      "failed": false
+    },
+    {
+      "ticker": "RTO.L",
+      "move_pct": -1.829,
+      "close": 3.811,
+      "in_universe_of": [],
+      "was_traded_by": [],
+      "catalyst": "no obvious news catalyst \u2014 searches found no RTO.L-specific news for 2026-12-10, so likely a technical or sector move (UK support-services/pest-control weakness).",
+      "miss_reason": "Outside any active strategy's universe: RTO.L is a UK FTSE 100 support-services name that no strategy lists. A -1.83% drift with no news is also too small for gap or momentum triggers, and a long-only bot can't short it.",
+      "suggestion": "(no actionable change \u2014 a -1.83% move with no catalyst is within normal noise and would need short capability. Consider adding RTO.L to the mean-reversion universe only if the move extends past about -3% on 1.5x average volume.)",
+      "failed": false
+    },
+    {
+      "ticker": "IMB.L",
+      "move_pct": -1.801,
+      "close": 35.44,
+      "in_universe_of": [],
+      "was_traded_by": [],
+      "catalyst": "no obvious news catalyst found for 2026-12-10. Searches turned up only older items (Jefferies downgrade to hold in Oct, a weak Oct trading update), so this is likely sector or tobacco-defensive drift.",
+      "miss_reason": "Outside any active strategy's universe: IMB.L is a UK large-cap tobacco stock (FTSE 100) that no strategy lists. A -1.8% move with no fresh catalyst would probably also fail a gap or volume-spike filter.",
+      "suggestion": "No actionable change. A -1.8% move with no catalyst is within normal noise, and the bot has no short capability to trade it. Only consider adding a UK defensives/tobacco sleeve to the mean-reversion universe if one is wanted.",
+      "failed": false
+    }
+  ],
+  "generated_at": "2026-12-10T16:02:40.351422+00:00"
+}
