@@ -1,0 +1,122 @@
+{
+  "date": "2026-12-10",
+  "region": "us",
+  "universes_checked": [
+    "sp500"
+  ],
+  "n_tickers_checked": 503,
+  "summary": "Held 0 of today's 10 biggest US movers.\n\n\u2022 6 upside misses \u2014 SNPS +8%, COIN +8%, MU +8%, CMG +6%, UAL +5%. These cleared the universe screen but no strategy picked them up; the morning brief either filtered them on a catalyst/RSI/earnings rule or had nothing positive to trigger an entry.\n\n\u2022 4 downside moves (NTRS -6%, OKTA -6%, ADBE -5%, MSFT -5%) are unreachable on a long-only basket \u2014 no mechanism to express a short or pair-trade.\n\n\u2022 Most instructive miss: SNPS (+8.45%) \u2014 Reaction to Q4 FY26 results: record $2.612B revenue, ~$14B backlog, FY27 revenue guide of ~$11.15B. Analysts saw the business stabilizing. I couldn't find a dated report of the stock move itself. Why we passed: Outside any active strategy's universe: SNPS is a large-cap EDA software name that no strategy's universe includes. The move was also an earnings gap, so the entry window had already passed by the time any post-results signal fired.",
+  "top_movers": [
+    {
+      "ticker": "SNPS",
+      "move_pct": 8.454,
+      "close": 455.3,
+      "in_universe_of": [],
+      "was_traded_by": [],
+      "catalyst": "Reaction to Q4 FY26 results: record $2.612B revenue, ~$14B backlog, FY27 revenue guide of ~$11.15B. Analysts saw the business stabilizing. I couldn't find a dated report of the stock move itself.",
+      "miss_reason": "Outside any active strategy's universe: SNPS is a large-cap EDA software name that no strategy's universe includes. The move was also an earnings gap, so the entry window had already passed by the time any post-results signal fired.",
+      "suggestion": "Add large-cap Nasdaq-100 tech names such as SNPS and CDNS to the momentum universe. Also add a post-earnings-gap rule that admits a name with a gap of at least +5% on volume of at least 1.5x its 20-day average.",
+      "failed": false
+    },
+    {
+      "ticker": "COIN",
+      "move_pct": 8.099,
+      "close": 106.6612,
+      "in_universe_of": [],
+      "was_traded_by": [],
+      "catalyst": "No obvious news catalyst found. Searches turned up no COIN coverage dated 2026-12-10, so this is likely a crypto-beta or sector move that tracked Bitcoin.",
+      "miss_reason": "Outside any active strategy's universe: COIN is a mid/large-cap crypto-exchange equity that no strategy lists. A +8% beta move with no earnings or M&A trigger would also have no news signal for a news-reactive strategy to act on.",
+      "suggestion": "Add a crypto-proxy basket (COIN, MSTR, MARA) to the momentum universe, entered only when BTC is up \u22654% on the day and the stock's volume is \u22651.5\u00d7 its 20-day average. (Unverified: this assumes the move was BTC-driven.)",
+      "failed": false
+    },
+    {
+      "ticker": "MU",
+      "move_pct": 7.81,
+      "close": 717.1,
+      "in_universe_of": [],
+      "was_traded_by": [],
+      "catalyst": "No obvious news catalyst found for 2026-12-10. Searches turned up nothing dated that day. This looks like a continuation of the AI memory (HBM/DRAM) demand rally and a rebound after the Dec 7 drop (about -7.6%).",
+      "miss_reason": "Outside any active strategy's universe. MU is a large-cap semiconductor with a ~$717 share price, and no strategy lists it. The move was also a sector/volatility swing with no discrete catalyst, so a news-reactive bot had no trigger.",
+      "suggestion": "Add high-beta AI-semis (MU, SNDK, WDC, STX) to the momentum strategy's universe. Allow entry on a \u2265+5% close after a \u2265-5% prior-day drop with volume \u22651.5\u00d7 the 20-day average. Cap per-name risk because the price is high.",
+      "failed": false
+    },
+    {
+      "ticker": "CMG",
+      "move_pct": 6.225,
+      "close": 40.525,
+      "in_universe_of": [],
+      "was_traded_by": [],
+      "catalyst": "Upbeat JPMorgan and Bernstein research after management meetings: JPM raised Q4 comp forecast to +3% from +1.5%, and Bernstein flagged traffic momentum and a possibly strong FY27 outlook.",
+      "miss_reason": "Outside any active strategy's universe. CMG is a large-cap restaurant stock trading near $40 after its 50-for-1 split, and no strategy lists it. The move came from analyst notes, not earnings, so a news or gap-up filter had no hard catalyst to trigger on.",
+      "suggestion": "Add large-cap S&P 500 consumer-discretionary names to the momentum-trader universe. Also add an analyst-action trigger that enters on a \u2265+4% move with \u22651.5\u00d7 average volume and a broker upgrade or target raise the same day.",
+      "failed": false
+    },
+    {
+      "ticker": "UAL",
+      "move_pct": 5.185,
+      "close": 106.3,
+      "in_universe_of": [],
+      "was_traded_by": [],
+      "catalyst": "No obvious news catalyst found for 2026-12-10; searches returned nothing dated that day. The +5.18% move was likely a sector-wide airline rally (fuel, macro or analyst-driven), not company-specific.",
+      "miss_reason": "Outside any active strategy's universe: UAL is a large-cap airline, and no strategy includes it, so no momentum, gap or news filter was ever applied. With no single-name catalyst, a news-reactive trigger had nothing to fire on.",
+      "suggestion": "Add a sector-basket screen for large-cap transports (airlines: UAL, DAL, AAL, LUV) to the momentum universe. It would fire when \u22653 members gap up \u22653% on \u22651.5\u00d7 average volume. That catches sector-driven rallies without needing a news catalyst.",
+      "failed": false
+    },
+    {
+      "ticker": "NCLH",
+      "move_pct": 4.876,
+      "close": 19.035,
+      "in_universe_of": [],
+      "was_traded_by": [],
+      "catalyst": "No company-specific news found for 2026-12-10. The move looks like a sector-wide cruise/travel rally, probably tied to oil prices or macro, but I couldn't confirm that from search.",
+      "miss_reason": "Outside any active strategy's universe. NCLH is a mid-cap, high-beta cruise operator with a ~$19 share price, and no strategy lists it. A sympathy move of about 5% with no stock-specific catalyst wouldn't have tripped news-reactive triggers either.",
+      "suggestion": "Add a sector-basket rule to the momentum universe. Include CCL, RCL and NCLH, and admit the whole basket when at least 2 of 3 are up 3% or more on volume at least 1.3x average. That would catch peer moves like this one.",
+      "failed": false
+    },
+    {
+      "ticker": "NTRS",
+      "move_pct": -6.363,
+      "close": 158.5,
+      "in_universe_of": [],
+      "was_traded_by": [],
+      "catalyst": "No confirmed news catalyst found for NTRS on 2026-12-10. Searches turned up no dated article. The likely driver is a company-specific or sector selloff, possibly guidance or conference commentary on net interest income or fees.",
+      "miss_reason": "Outside any active strategy's universe: NTRS is a mid/large-cap custody bank and no strategy's universe includes it. A -6.4% move with no pre-market catalyst signal also wouldn't have triggered the momentum or news-reactive filters.",
+      "suggestion": "Add large-cap financials (custody and trust banks such as NTRS, STT and BK) to the mean-reversion universe, with a \u2265-5% single-day drop trigger gated on no earnings within 2 days. This is a low-priority change, since the cause is unverified.",
+      "failed": false
+    },
+    {
+      "ticker": "OKTA",
+      "move_pct": -6.081,
+      "close": 209.88,
+      "in_universe_of": [],
+      "was_traded_by": [],
+      "catalyst": "No obvious news catalyst found for 2026-12-10. Searches returned nothing dated that day, so this is likely a software-sector or valuation-driven pullback, possibly an analyst downgrade. That is unconfirmed.",
+      "miss_reason": "Outside any active strategy's universe. OKTA is a mid-cap cybersecurity/identity SaaS name that no strategy's universe includes. The bot also appears long-only, so it would not have shorted a -6% decline even if the name were in scope.",
+      "suggestion": "Add mid-cap software/cybersecurity names such as OKTA to the mean-reversion strategy's universe, and gate entries on a \u22655% single-day drop with no earnings in the prior 3 days, to catch sector-driven dips.",
+      "failed": false
+    },
+    {
+      "ticker": "ADBE",
+      "move_pct": -5.393,
+      "close": 208.685,
+      "in_universe_of": [],
+      "was_traded_by": [],
+      "catalyst": "Software-sector selloff ahead of Q4 results, then a weak FY2027 sales guide (~$28B vs ~$29B est) from new CEO Chakravarthy, who said AI is a headwind. A Bernstein downgrade followed.",
+      "miss_reason": "Outside any active strategy's universe. ADBE is a large-cap software name that no strategy's universe includes. The drop was a guidance-driven gap, with the earnings reaction landing after the close and overnight, so intraday signals would have lagged it. The bot is also likely long-only, so it can't short a loser.",
+      "suggestion": "Add large-cap software (ADBE, CRM, NOW, WDAY) to the news-reactive universe, with an earnings-gate that flags a post-guide gap of at least -5%. Even without shorting, it could use that flag to block long entries in the sector.",
+      "failed": false
+    },
+    {
+      "ticker": "MSFT",
+      "move_pct": -4.571,
+      "close": 455.08,
+      "in_universe_of": [],
+      "was_traded_by": [],
+      "catalyst": "Likely continuation of a broad software/AI selloff on OpenAI revenue-miss worries and an analyst warning on Copilot demand and AI capex. A 24/7 Wall St. piece from 12/10 flags Microsoft spending worries. I couldn't confirm a single same-day trigger.",
+      "miss_reason": "Outside any active strategy's universe: MSFT is a mega-cap tech name that no strategy lists. The move was a sector-wide drift over several sessions, with no gap or earnings event for a momentum or news-reactive filter to catch.",
+      "suggestion": "Add mega-cap tech (MSFT, ORCL, NVDA) to the mean-reversion universe, gated on a \u22654% one-day drop with the 20-day trend intact. Alternatively add a software-sector (IGV) drawdown regime flag for sector-level risk-off signals.",
+      "failed": false
+    }
+  ],
+  "generated_at": "2026-12-10T20:32:24.518057+00:00"
+}
