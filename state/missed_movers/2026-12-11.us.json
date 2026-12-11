@@ -1,0 +1,122 @@
+{
+  "date": "2026-12-11",
+  "region": "us",
+  "universes_checked": [
+    "sp500"
+  ],
+  "n_tickers_checked": 503,
+  "summary": "Held 0 of today's 10 biggest US movers.\n\n\u2022 6 upside misses \u2014 AVGO +6%, CPRT +6%, AZO +3%, SKYD +2%, BG +2%. These cleared the universe screen but no strategy picked them up; the morning brief either filtered them on a catalyst/RSI/earnings rule or had nothing positive to trigger an entry.\n\n\u2022 4 downside moves (CIEN -12%, URI -9%, PFG -8%, OKTA -7%) are unreachable on a long-only basket \u2014 no mechanism to express a short or pair-trade.\n\n\u2022 Most instructive miss: CIEN (-11.65%) \u2014 No Ciena-specific news found for 12/11. Most likely an AI-optical sector selloff, probably tied to Broadcom's earnings and AI-funding worries. Peers such as Lumentum and Coherent fell in similar episodes. Why we passed: Outside any active strategy's universe: CIEN is a ~$30B+ optical-networking name that no strategy's universe includes. The drop was also a sector-wide gap-down with no stock-specific signal, and the bot is long-only, so it couldn't profit from it.",
+  "top_movers": [
+    {
+      "ticker": "AVGO",
+      "move_pct": 5.897,
+      "close": 327.39,
+      "in_universe_of": [],
+      "was_traded_by": [],
+      "catalyst": "No Dec 11 article found. Likely a continued rally after the Dec 9 FQ4 beat: AI chip revenue +245% to $22.3B, FQ1 guide of $38.7B, a $20B buyback and an 11% dividend hike.",
+      "miss_reason": "Outside any active strategy's universe: AVGO is a ~$1.5T mega-cap semiconductor name, probably excluded by a mid-cap or liquidity-tier filter. The catalyst also came 2 days earlier, so a gap or news-reactive signal had faded by Dec 11.",
+      "suggestion": "Add mega-cap AI/semis (AVGO, NVDA, TSM) to the momentum universe. Also add a post-earnings-drift rule: allow entry up to 3 sessions after a beat when the stock closes above its post-earnings high on volume \u22651.5\u00d7 the 20-day average.",
+      "failed": false
+    },
+    {
+      "ticker": "CPRT",
+      "move_pct": 5.545,
+      "close": 32.07,
+      "in_universe_of": [],
+      "was_traded_by": [],
+      "catalyst": "No obvious news catalyst found for 2026-12-11. Searches returned no dated Copart news, so this is likely a technical rebound or sector move. Context only: the ACV acquisition and the CEO change back to Jay Adair.",
+      "miss_reason": "Outside any active strategy's universe: CPRT is a mid/large-cap Nasdaq industrial/auto-auction name that no strategy's universe includes. With no pre-market catalyst, a +5.5% drift would also have been invisible to news-reactive logic.",
+      "suggestion": "Add a broad-universe scan (e.g. all S&P 500/Nasdaq-100 names with \u2265+4% close and \u22651.5\u00d7 20-day average volume) that feeds the momentum-trader's watchlist, instead of limiting it to hand-picked universes.",
+      "failed": false
+    },
+    {
+      "ticker": "AZO",
+      "move_pct": 2.97,
+      "close": 3154.2949,
+      "in_universe_of": [],
+      "was_traded_by": [],
+      "catalyst": "No confirmed Dec 11 news found; likely a sector-wide bid in auto-parts retailers (ORLY/AAP/GPC) after AZO's early-December earnings, not a stock-specific event.",
+      "miss_reason": "Outside any active strategy's universe: AZO is a ~$50B large cap with a ~$3,150 share price, so a high-priced-stock or position-sizing cutoff likely excludes it. A +3% sector drift also gives no gap or volume spike to trigger momentum or news filters.",
+      "suggestion": "Add a sector-relative momentum screen that admits large-cap retailers when the sector is up \u22652% on above-average volume, and have the sizer handle prices above $1,000 (fractional or notional-based shares).",
+      "failed": false
+    },
+    {
+      "ticker": "SKYD",
+      "move_pct": 2.381,
+      "close": 7.095,
+      "in_universe_of": [],
+      "was_traded_by": [],
+      "catalyst": "no obvious news catalyst \u2014 likely technical / sector move. Searches found no SKYD news dated 2026-12-11 and no scheduled catalyst. The stock has drifted below its 50-day and 200-day averages, so this looks like a modest bounce.",
+      "miss_reason": "Outside any active strategy's universe: SKYD is a low-priced (~$7) NYSE small-cap with a bearish analyst skew. A +2.38% move is also too small to pass a momentum or gap filter, and there was no news for a news-reactive strategy to trade.",
+      "suggestion": "No actionable change: a +2.4% no-news bounce in a downtrending sub-$10 name is noise. Adding it would mean lowering the universe's min-price and min-market-cap floors, which would admit far more low-quality names.",
+      "failed": false
+    },
+    {
+      "ticker": "BG",
+      "move_pct": 2.28,
+      "close": 89.94,
+      "in_universe_of": [],
+      "was_traded_by": [],
+      "catalyst": "No obvious news catalyst found for 2026-12-11. A +2.3% move looks like a technical or agribusiness sector move. The latest dated news was the Q3 beat and FY guidance raise on Oct 29.",
+      "miss_reason": "Outside any active strategy's universe. BG is a mid-cap agribusiness/commodity processor (Bunge) that no strategy lists. A +2.3% drift with no catalyst would also fall below typical gap and volume-spike thresholds.",
+      "suggestion": "Add a low-priority 'ag/commodity processors' sector watchlist (BG, ADM, CTVA) to the momentum universe. Gate entries on a \u22652% move with volume \u22651.5\u00d7 the 20-day average, so only confirmed moves qualify.",
+      "failed": false
+    },
+    {
+      "ticker": "HUM",
+      "move_pct": 2.279,
+      "close": 431.7,
+      "in_universe_of": [],
+      "was_traded_by": [],
+      "catalyst": "No confirmed same-day catalyst found; likely a managed-care sector move tied to Medicare Advantage sentiment, since the 2027 rate finalization was in April.",
+      "miss_reason": "Outside any active strategy's universe: HUM is a ~$40B large-cap health insurer, probably excluded by sector or universe lists. A +2.3% move with no gap or news is also too modest for momentum or news-reactive triggers.",
+      "suggestion": "Add managed-care names (HUM, UNH, CVS, ELV, CNC) as a sector basket to the momentum universe, entered only when \u22653 members each rise \u22652% on volume \u22651.3\u00d7 the 20-day average.",
+      "failed": false
+    },
+    {
+      "ticker": "CIEN",
+      "move_pct": -11.653,
+      "close": 231.31,
+      "in_universe_of": [],
+      "was_traded_by": [],
+      "catalyst": "No Ciena-specific news found for 12/11. Most likely an AI-optical sector selloff, probably tied to Broadcom's earnings and AI-funding worries. Peers such as Lumentum and Coherent fell in similar episodes.",
+      "miss_reason": "Outside any active strategy's universe: CIEN is a ~$30B+ optical-networking name that no strategy's universe includes. The drop was also a sector-wide gap-down with no stock-specific signal, and the bot is long-only, so it couldn't profit from it.",
+      "suggestion": "Add high-beta AI-optical names (CIEN, LITE, COHR, CRDO, AAOI) to the mean-reversion universe. Gate entries on a sector-basket drop of \u22658% in one session, so the next analogue is evaluated rather than ignored.",
+      "failed": false
+    },
+    {
+      "ticker": "URI",
+      "move_pct": -8.576,
+      "close": 1059.79,
+      "in_universe_of": [],
+      "was_traded_by": [],
+      "catalyst": "No obvious news catalyst found for 2026-12-11. Searches turned up no URI-specific news that day, so this is likely a sector or technical move. URI also fell 8.1% on 2026-11-20 with no company news.",
+      "miss_reason": "Outside any active strategy's universe. URI is a roughly $70B large-cap industrial equipment rental name, priced above $1,000 a share, and no strategy lists it. With no clear news trigger, a news-reactive filter would have had nothing to fire on.",
+      "suggestion": "Add large-cap cyclical industrials such as URI to the mean-reversion universe, with a share-price cap of about $1,500 for sizing. Gate entries on a 1-day drop of at least 6% with no earnings in the last 3 days.",
+      "failed": false
+    },
+    {
+      "ticker": "PFG",
+      "move_pct": -7.901,
+      "close": 98.675,
+      "in_universe_of": [],
+      "was_traded_by": [],
+      "catalyst": "No obvious news catalyst found for PFG's -7.9% drop on 2026-12-11. No earnings, regulatory or company-specific headline turned up, so it was likely a sector or technical move in life insurers and asset managers.",
+      "miss_reason": "Outside any active strategy's universe: PFG is a mid-cap life insurer and asset manager. With no identifiable catalyst, a long-only momentum or news-reactive bot would have had no signal to trade, and the drop would have looked like noise.",
+      "suggestion": "No actionable change: the bot is long-only and can't short, and there was no catalyst to trade. Optionally, add mid-cap financials to the mean-reversion universe and require a \u2265-6% no-news drop with a volume spike before it buys.",
+      "failed": false
+    },
+    {
+      "ticker": "OKTA",
+      "move_pct": -7.199,
+      "close": 194.77,
+      "in_universe_of": [],
+      "was_traded_by": [],
+      "catalyst": "No confirmed same-day news found for OKTA. The -7.2% drop is probably part of the recurring 2026 software/cybersecurity selloff, driven by AI-disruption fears and valuation worries.",
+      "miss_reason": "Outside any active strategy's universe: OKTA is a mid-cap SaaS/identity-security name that no strategy includes. The drop looks sector-driven with no discrete catalyst, so a news-reactive bot had no trigger, and the bot can't short anyway.",
+      "suggestion": "Add a cybersecurity/software sector-basket (e.g. CRWD, PANW, OKTA, ZS) to the mean-reversion universe, with a trigger when \u22653 members fall >5% in one day on no earnings news. Otherwise no change: the bot is long-only and can't short.",
+      "failed": false
+    }
+  ],
+  "generated_at": "2026-12-11T20:31:55.822798+00:00"
+}
