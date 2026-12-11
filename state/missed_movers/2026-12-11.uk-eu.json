@@ -1,0 +1,122 @@
+{
+  "date": "2026-12-11",
+  "region": "uk-eu",
+  "universes_checked": [
+    "uk_eu_blue_chips"
+  ],
+  "n_tickers_checked": 203,
+  "summary": "Held 0 of today's 10 biggest UK/EU movers.\n\n\u2022 6 upside misses \u2014 CCH.L +4%, RHM.DE +3%, HO.PA +2%, VOD.L +2%, BAB.L +1%. These cleared the universe screen but no strategy picked them up; the morning brief either filtered them on a catalyst/RSI/earnings rule or had nothing positive to trigger an entry.\n\n\u2022 4 downside moves (INVP.L -5%, EXPN.L -4%, WPP.L -4%, CTEC.L -4%) are unreachable on a long-only basket \u2014 no mechanism to express a short or pair-trade.\n\n\u2022 Most instructive miss: INVP.L (-5.23%) \u2014 No obvious news catalyst found. Searches turned up no Investec (INVP.L) news for 2026-12-11, so this is likely a sector or technical move, possibly tied to UK financials or the South African rand. Why we passed: Outside any active strategy's universe. INVP.L is a mid-cap FTSE 250 specialist bank and wealth manager with a dual UK/South Africa listing, which a large-cap-focused universe filter likely excludes. With no identifiable catalyst, a momentum or news-reactive bot would have had no signal.",
+  "top_movers": [
+    {
+      "ticker": "CCH.L",
+      "move_pct": 3.941,
+      "close": 45.755,
+      "in_universe_of": [],
+      "was_traded_by": [],
+      "catalyst": "No obvious news catalyst found. Searches returned nothing dated 2026-12-11 for Coca-Cola HBC, so this is likely a sector or technical move, such as a defensive rotation into staples or analyst target changes.",
+      "miss_reason": "Outside any active strategy's universe. CCH.L is a FTSE 100 large-cap consumer-staples bottler, a low-beta defensive name that universe screens focused on high-beta momentum or news-reactive names probably don't include. A +3.9% move with no catalyst also wouldn't trip a news trigger.",
+      "suggestion": "Add a low-priority 'large-cap staples/FTSE 100 watchlist' to the uk-eu momentum universe, entering only when a +3% daily move comes with volume \u22651.5\u00d7 the 20-day average. Skip it if there is no news or volume confirmation.",
+      "failed": false
+    },
+    {
+      "ticker": "RHM.DE",
+      "move_pct": 3.017,
+      "close": 812.6,
+      "in_universe_of": [],
+      "was_traded_by": [],
+      "catalyst": "No dated news found for 2026-12-11. Likely a rebound in European defence names after a >50% drawdown, possibly on Ukraine ceasefire or peace-talk headlines or on German procurement and order news. Unconfirmed.",
+      "miss_reason": "Outside any active strategy's universe: RHM.DE is a large-cap German defence name that no strategy lists. The +3% move is modest and sector-driven, with no earnings gap. A momentum filter would also likely reject it, since it sits in a deep downtrend, well below its 50-day and 200-day moving averages.",
+      "suggestion": "Add a sector-basket rule to the uk-eu universe: if at least 3 European defence names (RHM.DE, BA.L, LDO.MI, SAF.PA) rise 2% or more on 1.5\u00d7 average volume, admit the basket for a mean-reversion long. Otherwise no actionable change.",
+      "failed": false
+    },
+    {
+      "ticker": "HO.PA",
+      "move_pct": 2.28,
+      "close": 273.6,
+      "in_universe_of": [],
+      "was_traded_by": [],
+      "catalyst": "No obvious news catalyst found for Thales (HO.PA) on 2026-12-11, so this is likely a technical or European defence-sector move. Searches turned up no company-specific news for the day.",
+      "miss_reason": "Outside any active strategy's universe. HO.PA is a large-cap Euronext Paris defence name that no strategy's universe includes. With no news catalyst, a +2.28% drift wouldn't trip a news-reactive or gap-up filter even if the stock were in the universe.",
+      "suggestion": "Add large-cap CAC40/Stoxx600 defence and aerospace names (HO.PA, AIR.PA, RHM.DE, BA.L) to the momentum universe. Gate entry on a sector-relative-strength rule such as a 5-day return in the top quintile of its sector.",
+      "failed": false
+    },
+    {
+      "ticker": "VOD.L",
+      "move_pct": 2.183,
+      "close": 1.1235,
+      "in_universe_of": [],
+      "was_traded_by": [],
+      "catalyst": "No obvious news catalyst found for 11 Dec. The +2.18% looks like a continuation of an early-December rebound after a weak November, with no company-specific release for the day.",
+      "miss_reason": "Outside any active strategy's universe: VOD.L is a large-cap UK telecom that no strategy's universe includes. A +2.2% drift on no news also wouldn't pass a typical gap or volume-spike filter.",
+      "suggestion": "Add FTSE 100 defensive large-caps such as VOD.L to the mean-reversion universe, with a trigger of a \u22652% close after a 5-session losing streak and 20-day volume \u22651\u00d7 average. Run it in paper mode first to measure the hit rate.",
+      "failed": false
+    },
+    {
+      "ticker": "BAB.L",
+      "move_pct": 1.297,
+      "close": 12.105,
+      "in_universe_of": [],
+      "was_traded_by": [],
+      "catalyst": "No obvious news catalyst found. Searches turned up no Babcock International (BAB.L) announcement dated 2026-12-11, so the +1.30% looks like a technical or sector move, possibly UK defence names rising together.",
+      "miss_reason": "Outside any active strategy's universe. BAB.L is a FTSE 100 UK defence and engineering mid/large-cap that no strategy lists. A +1.3% move with no catalyst would also fall below typical momentum, gap-up and news-reactive thresholds.",
+      "suggestion": "",
+      "failed": false
+    },
+    {
+      "ticker": "CNA.L",
+      "move_pct": 1.291,
+      "close": 1.6293,
+      "in_universe_of": [],
+      "was_traded_by": [],
+      "catalyst": "No obvious news catalyst found. Searches turned up nothing dated 2026-12-11 for Centrica (CNA.L), so the +1.29% looks like a technical or UK utilities/energy sector move.",
+      "miss_reason": "Outside any active strategy's universe. CNA.L is a UK large-cap utility (Centrica) that no strategy includes. A +1.29% move with no catalyst would also fall below typical momentum gap and volume thresholds, and mean-reversion and news-reactive signals wouldn't fire either.",
+      "suggestion": "No actionable change. A +1.29% move on no news is within normal noise. If UK utilities should be covered, add CNA.L to the universe, but gate entries on a minimum move such as \u22653% on \u22651.5\u00d7 average volume.",
+      "failed": false
+    },
+    {
+      "ticker": "INVP.L",
+      "move_pct": -5.234,
+      "close": 5.5533,
+      "in_universe_of": [],
+      "was_traded_by": [],
+      "catalyst": "No obvious news catalyst found. Searches turned up no Investec (INVP.L) news for 2026-12-11, so this is likely a sector or technical move, possibly tied to UK financials or the South African rand.",
+      "miss_reason": "Outside any active strategy's universe. INVP.L is a mid-cap FTSE 250 specialist bank and wealth manager with a dual UK/South Africa listing, which a large-cap-focused universe filter likely excludes. With no identifiable catalyst, a momentum or news-reactive bot would have had no signal.",
+      "suggestion": "Add a UK/EU mid-cap financials sleeve (FTSE 250 banks and asset managers) to the mean-reversion universe, gated by an ATR-based drop of at least 5% on above-average volume. Since the bot is long-only, this means buying the dip, not shorting.",
+      "failed": false
+    },
+    {
+      "ticker": "EXPN.L",
+      "move_pct": -4.412,
+      "close": 31.89,
+      "in_universe_of": [],
+      "was_traded_by": [],
+      "catalyst": "No obvious news catalyst found for 2026-12-11. The move looks like a continuation of the 2026 AI-disruption selloff in data and analytics names, which has left Experian down more than 24% year to date.",
+      "miss_reason": "Outside any active strategy's universe: EXPN.L is a large-cap FTSE 100 data/credit-bureau stock (Jersey-domiciled, USD-reporting) that no strategy lists. With no catalyst, a -4.4% drift move would also not trip a news-reactive filter.",
+      "suggestion": "Add a sector-basket rule that puts FTSE 100 data/software names (EXPN, REL, LSEG) into the mean-reversion universe when the basket falls more than 3% in a day. Otherwise no change is needed, since the bot is long-only and has no short capability.",
+      "failed": false
+    },
+    {
+      "ticker": "WPP.L",
+      "move_pct": -3.973,
+      "close": 4.181,
+      "in_universe_of": [],
+      "was_traded_by": [],
+      "catalyst": "no obvious news catalyst found for 2026-12-11. Likely a continuation of the ad-sector and AI-disruption derating that has hit WPP since its 2025 guidance cuts and strategic review.",
+      "miss_reason": "Outside any active strategy's universe: WPP.L is a UK mid-cap advertising stock, and no strategy includes it. A -3.97% drift with no fresh catalyst would also fall short of gap and volume triggers, and WPP's persistent downtrend gives mean-reversion no clean entry.",
+      "suggestion": "Add UK FTSE 250 / FTSE 100 constituents with ADV above \u00a320M to the momentum universe, and add a short-side or relative-weakness filter (e.g. 20-day return below -10% with no news) so persistent decliners like WPP.L are flagged.",
+      "failed": false
+    },
+    {
+      "ticker": "CTEC.L",
+      "move_pct": -3.845,
+      "close": 2.826,
+      "in_universe_of": [],
+      "was_traded_by": [],
+      "catalyst": "No obvious news catalyst found for 2026-12-11. Searches returned only older Convatec items (2025 US skin-substitute payment cuts, Novo Holdings placing), so the drop is likely technical or sector-driven.",
+      "miss_reason": "Outside any active strategy's universe. CTEC.L is a UK mid-cap medtech (FTSE 100/250 boundary) that no strategy includes. With no news catalyst, a -3.85% drift would also be unlikely to trip a gap or volume trigger.",
+      "suggestion": "No actionable change. If UK mid-cap healthcare coverage is wanted, add a small FTSE 250 medtech watchlist to the mean-reversion universe, and require a -3% move on at least 1.5x average volume before entry.",
+      "failed": false
+    }
+  ],
+  "generated_at": "2026-12-11T16:02:30.226177+00:00"
+}
