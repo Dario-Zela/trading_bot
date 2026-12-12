@@ -1,0 +1,53 @@
+id: mean-reverter-idio-reversal-3d
+display_name: Mean reverter (variant) (variant)
+description: 'Auto-spawned variant of mean-reverter-gap-industry-neutral on 2026-12-12
+  by the weekly evolution agent. Reason: Anchored to the 2026 research on asymmetric
+  idiosyncratic reversal (NBER w35840) and the daily return information factor. It
+  breaks the time-slice axis with a 3-day hold and a turnover cap, and the idiosyncratic-only
+  filter and news-driven loser exclusion separate it from the parent''s RSI-and-gap
+  rule. Deactivating two strategies above leaves room under the cap.'
+implementation: llm
+active: true
+capital_gbp: 10000
+max_positions: 3
+max_position_pct: 30
+min_position_gbp: 50
+use_stops: true
+use_take_profits: true
+stop_loss_pct: -3.5
+take_profit_pct: 4.0
+tools:
+- get_universe
+- get_history
+- get_technicals
+- get_recent_news
+model_assignment:
+  wide_scoring: haiku
+  deep_analysis: sonnet
+  final_select: sonnet
+runs_in:
+- region: us
+  tier: shadow
+  alpaca_slot: null
+  universe: t212_isa_us
+  tier2_candidate: false
+  tier2_marked_at: null
+  tier2_thesis: ''
+- region: uk-eu
+  tier: shadow
+  t212_slot: null
+  universe: t212_isa_uk_eu
+  tier2_candidate: false
+  tier2_marked_at: null
+  tier2_thesis: ''
+  alpaca_slot: null
+skip_if_earnings_in_days: 1
+tier2_candidate: false
+tier2_marked_at: null
+tier2_thesis: ''
+prefilter_mode: python
+prefilter_top_n: 100
+cost_gate_multiplier: 4.0
+last_tune_date: '2026-09-12'
+prefilter_sort_key: rsi_14_asc
+hold_days: 3

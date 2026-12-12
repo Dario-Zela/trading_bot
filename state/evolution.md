@@ -712,3 +712,29 @@
 - **mean-reverter-residual-return-weekly@uk-eu** · `unmark-tier2-candidate` · ✅ applied — IC has faded from 0.124 to 0.08 and it has 0 trades on 653 predictions. It is out-competed by the us-region leaders.
 - **mean-reverter-largecap-gap-reversal@us** · `keep` · ✅ applied — On Alpaca slot 2. It does not yet meet the demotion criteria (n=122 is below 150), so re-evaluate next week if IC stays near zero.
 - **news-reactive-agent-top-n@us** · `keep` · ✅ applied — On Alpaca slot 1 with IC 0.179 and decile spread 3.4. Its P&L is slightly negative on 7 trades, which is too small a sample to judge.
+
+## Weekly evolution — 2026-12-12
+
+- **mean-reverter-largecap-gap-reversal@us** · `demote` · ✅ applied — IC -0.087 on n=236 with decile spread -6.06 and a negative trade. The signal is inverted in US, so the slot goes to a better contender.
+  - details: `{"from_tier": "alpaca-paper", "slot_cleared": true, "previous_slot": 2, "slot_kind": "alpaca"}`
+- **mean-reverter-gap-industry-neutral@us** · `promote` · ⏭️ skipped — Does not meet promotion criteria
+  - details: `{"metrics": {"n_trades": 0, "hit_rate": 0.0, "total_pnl_gbp": 0.0, "avg_pnl_pct": 0.0, "max_drawdown_pct": 0.0, "n_predictions_graded": 520, "ic": 0.082, "decile_spread": 0.878}}`
+- **mean-reverter-residual-return-weekly@us** · `promote` · ⏭️ skipped — Does not meet promotion criteria
+  - details: `{"metrics": {"n_trades": 1, "hit_rate": 0.0, "total_pnl_gbp": -62.18, "avg_pnl_pct": -3.0, "max_drawdown_pct": -0.62, "n_predictions_graded": 337, "ic": 0.069, "decile_spread": -0.997}}`
+- **mean-reverter-residual-return-weekly@uk-eu** · `promote` · ⏭️ skipped — Does not meet promotion criteria
+  - details: `{"metrics": {"n_trades": 0, "hit_rate": 0.0, "total_pnl_gbp": 0.0, "avg_pnl_pct": 0.0, "max_drawdown_pct": 0.0, "n_predictions_graded": 998, "ic": 0.052, "decile_spread": 0.524}}`
+- **news-reactive-agent-top-n@us** · `keep` · ✅ applied — It has the best IC in the field (0.103, n=568, decile spread +1.63). Demotion criteria are flagged, but n=12 trades is below the n>=20 hit-rate threshold and the P&L is a small sample. It is the current leader but not yet a tier-2 candidate (IC < 0.25).
+- **news-reactive-agent-top-n@uk-eu** · `keep` · ✅ applied — Shadow tier, IC -0.012; monitor.
+- **news-reactive-buzz-fade** · `deactivate` · ✅ applied — IC is 0.024 (US) and -0.002 (UK-EU) on over 1,100 graded predictions per region, with negative decile spreads and a losing P&L. It has no edge and takes up a slot under the active cap (15 of 10).
+  - details: `{"deactivated_at": "2026-12-12", "freed_slots": []}`
+- **ml-challenger** · `deactivate` · ⏭️ skipped — Strategy is evolution_frozen (experiment control) — 'deactivate' refused. (IC is -0.041 (US) and -0.005 (UK-EU) on over 100k graded predictions. Net P&L is negative in both regions (-278 and -509 GBP), with drawdowns of -7.8% and -5.1%. The signal is proven absent, and the active count is well over the cap.)
+- **mean-reverter-gap-industry-neutral** · `spawn-variant` · ✅ applied — Anchored to the 2026 research on asymmetric idiosyncratic reversal (NBER w35840) and the daily return information factor. It breaks the time-slice axis with a 3-day hold and a turnover cap, and the idiosyncratic-only filter and news-driven loser exclusion separate it from the parent's RSI-and-gap rule. Deactivating two strategies above leaves room under the cap.
+  - details: `{"variant_id": "mean-reverter-idio-reversal-3d", "addendum_applied": true}`
+- **news-reactive-sentiment-gate@us** · `keep` · ✅ applied — IC 0.065 on n=935 is the next best on the bench behind the promoted strategies; hold as the first replacement.
+- **sector-rotator-abs-trend@uk-eu** · `keep` · ✅ applied — IC 0.008 and no trades, but it is the only active ETF-universe strategy and gives the slate some diversity. Re-check next week.
+- **(none)@us** · `promote` · ⏭️ skipped — empty-slot backstop: no eligible shadow US candidate (IC>=0.03, n>=150, trades>=5) — leaving Alpaca slot 2 idle
+  - details: `{"slot_kind": "alpaca", "alpaca_slot": 2, "enforcement": true}`
+- **(none)@us** · `promote` · ⏭️ skipped — empty-slot backstop: no eligible shadow US candidate (IC>=0.03, n>=150, trades>=5) — leaving Alpaca slot 3 idle
+  - details: `{"slot_kind": "alpaca", "alpaca_slot": 3, "enforcement": true}`
+- **(none)@uk-eu** · `promote` · ⏭️ skipped — empty-slot backstop: no eligible shadow UK-EU candidate (IC>=0.03, n>=150, trades>=5) — leaving T212 slot idle
+  - details: `{"slot_kind": "trading212", "enforcement": true}`

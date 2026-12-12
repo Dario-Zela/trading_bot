@@ -1,0 +1,41 @@
+{
+  "week_iso": "2026-W50",
+  "generated_at": "2026-12-12T09:02:24.022608+00:00",
+  "headline": "Research this week centres on momentum-crash and regime gating, the faster decay of LLM-readable news alpha, and short-horizon reversal being unified into a single asymmetric or daily-return-information effect.",
+  "themes": [
+    {
+      "theme": "Regime-aware gating and momentum-crash control",
+      "summary": "Explainable Regime Aware Investing (arXiv 2603.04441, Feb 2026) reports that a regime-driven allocation cut equity exposure during the April 2025 selloff and limited peak-to-trough loss. A CFA Institute summary of Baltussen et al. (2026) reports that volatility-managed momentum earned about 18% annualised at volatility similar to plain momentum, with drawdowns roughly halved. I only saw search-result summaries, not the full texts, so treat these numbers as unverified.",
+      "implication": "fits existing: momentum-trader (add a volatility-scaling or regime-gate on position size), and macro-aligned (reuse the regime labels)"
+    },
+    {
+      "theme": "LLM news alpha is decaying, but 'pure news' may still carry signal",
+      "summary": "Lopez-Lira and Tang (arXiv 2304.07619) found that GPT-4 readings of overnight news earned about 34bp/day before costs, with returns shrinking as LLM adoption rose. A broker-hosted April 2026 essay argues that LLMs shorten the time it takes the market to copy an alpha. A May 2026 working paper by Didisheim, Kelly et al. says news with its predictable content removed has more than double the return predictability of raw news, persisting up to 18 months. I did not verify that paper directly.",
+      "implication": "fits existing: news-reactive (rank on the surprise component of news, not raw sentiment, and expect a faster half-life)"
+    },
+    {
+      "theme": "Short-term reversal unified: asymmetric idiosyncratic reversal and a daily return information factor",
+      "summary": "NBER w35840 (2026) argues that asymmetric idiosyncratic reversal is the main driver of short-term return predictability. The Cakici et al. daily return information factor (Jan 2026, per an Alpha Architect summary) is said to subsume most short-horizon anomalies, including reversal, MAX and lottery effects. The old overnight/intraday reversal Sharpe of 24 (Della Corte et al., 2015) is gross, with about 100% daily turnover, so it is not tradable at retail costs.",
+      "implication": "spawn-candidate: reversal variant that fades only idiosyncratic (market- and sector-adjusted) losers with a 1-3 day hold and a turnover cap, tested against mean-reverter's RSI<30 rule"
+    },
+    {
+      "theme": "Overnight versus intraday return decomposition",
+      "summary": "FMG Discussion Paper 961 (July 2026) finds a novel signal that negatively forecasts both the overnight and intraday parts of close-to-close returns. It also finds that smoothed intraday returns positively forecast the overnight part. A Risks (MDPI, April 2026) paper tests overnight versus daytime patterns in US sector ETFs, but I did not see its results.",
+      "implication": "fits existing: sector-rotator (test entering at the close and exiting at the open against full-day holds). Pure intraday execution is out of scope."
+    }
+  ],
+  "body_md": "## Research this week centres on momentum-crash and regime gating, the faster decay of LLM-readable news alpha, and short-horizon reversal being unified into a single asymmetric or daily-return-information effect.\n\n### Regime-aware gating and momentum-crash control\n\nExplainable Regime Aware Investing (arXiv 2603.04441, Feb 2026) reports that a regime-driven allocation cut equity exposure during the April 2025 selloff and limited peak-to-trough loss. A CFA Institute summary of Baltussen et al. (2026) reports that volatility-managed momentum earned about 18% annualised at volatility similar to plain momentum, with drawdowns roughly halved. I only saw search-result summaries, not the full texts, so treat these numbers as unverified.\n\n**Implication:** fits existing: momentum-trader (add a volatility-scaling or regime-gate on position size), and macro-aligned (reuse the regime labels)\n\n### LLM news alpha is decaying, but 'pure news' may still carry signal\n\nLopez-Lira and Tang (arXiv 2304.07619) found that GPT-4 readings of overnight news earned about 34bp/day before costs, with returns shrinking as LLM adoption rose. A broker-hosted April 2026 essay argues that LLMs shorten the time it takes the market to copy an alpha. A May 2026 working paper by Didisheim, Kelly et al. says news with its predictable content removed has more than double the return predictability of raw news, persisting up to 18 months. I did not verify that paper directly.\n\n**Implication:** fits existing: news-reactive (rank on the surprise component of news, not raw sentiment, and expect a faster half-life)\n\n### Short-term reversal unified: asymmetric idiosyncratic reversal and a daily return information factor\n\nNBER w35840 (2026) argues that asymmetric idiosyncratic reversal is the main driver of short-term return predictability. The Cakici et al. daily return information factor (Jan 2026, per an Alpha Architect summary) is said to subsume most short-horizon anomalies, including reversal, MAX and lottery effects. The old overnight/intraday reversal Sharpe of 24 (Della Corte et al., 2015) is gross, with about 100% daily turnover, so it is not tradable at retail costs.\n\n**Implication:** spawn-candidate: reversal variant that fades only idiosyncratic (market- and sector-adjusted) losers with a 1-3 day hold and a turnover cap, tested against mean-reverter's RSI<30 rule\n\n### Overnight versus intraday return decomposition\n\nFMG Discussion Paper 961 (July 2026) finds a novel signal that negatively forecasts both the overnight and intraday parts of close-to-close returns. It also finds that smoothed intraday returns positively forecast the overnight part. A Risks (MDPI, April 2026) paper tests overnight versus daytime patterns in US sector ETFs, but I did not see its results.\n\n**Implication:** fits existing: sector-rotator (test entering at the close and exiting at the open against full-day holds). Pure intraday execution is out of scope.\n\n### Sources\n\n- https://arxiv.org/abs/2603.04441\n- https://arxiv.org/abs/2601.08571v1\n- https://arxiv.org/abs/2601.10732\n- https://rpc.cfainstitute.org/blogs/enterprising-investor/2025/momentum-investing-a-stronger-more-resilient-framework-for-long-term-allocators\n- https://arxiv.org/abs/2304.07619\n- https://www.interactivebrokers.com/campus/ibkr-quant-news/llms-and-the-shortening-shelf-life-of-copyable-alpha/\n- https://www.nber.org/papers/w35840\n- https://alphaarchitect.com/daily-stock-returns/\n- https://www.fmg.ac.uk/sites/default/files/2026-07/DP961.pdf\n- https://www.mdpi.com/2227-9091/14/4/84/htm\n- https://www.cxoadvisory.com/technical-trading/overnightintraday-return-reversal-trading/",
+  "sources": [
+    "https://arxiv.org/abs/2603.04441",
+    "https://arxiv.org/abs/2601.08571v1",
+    "https://arxiv.org/abs/2601.10732",
+    "https://rpc.cfainstitute.org/blogs/enterprising-investor/2025/momentum-investing-a-stronger-more-resilient-framework-for-long-term-allocators",
+    "https://arxiv.org/abs/2304.07619",
+    "https://www.interactivebrokers.com/campus/ibkr-quant-news/llms-and-the-shortening-shelf-life-of-copyable-alpha/",
+    "https://www.nber.org/papers/w35840",
+    "https://alphaarchitect.com/daily-stock-returns/",
+    "https://www.fmg.ac.uk/sites/default/files/2026-07/DP961.pdf",
+    "https://www.mdpi.com/2227-9091/14/4/84/htm",
+    "https://www.cxoadvisory.com/technical-trading/overnightintraday-return-reversal-trading/"
+  ]
+}
